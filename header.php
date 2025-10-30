@@ -4,12 +4,12 @@ error_reporting(E_ALL); ?>
     <head>
     <meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="../header.css">
     <title>Clinique Vétérinaire</title>
   </head>
             <header>
                 <nav>
-                    <img src="imageSite\logo.png" class="logo">
+                    <img src="../imageSite\logo.png" class="logo">
                     <ul>
                         <li><a href="index.php">Accueil</a></li>
                         <li><a href="pageBoutique.php">Boutique</a></li>

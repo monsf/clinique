@@ -1,0 +1,80 @@
+
+/*
+
+
+--  Nom complet d un ustilisateur
+CREATE FUNCTION getNomComplet(in_id INT)
+RETURNS VARCHAR(255)
+DETERMINISTIC
+READS SQL DATA
+RETURN (
+    SELECT CONCAT(prenom, ' ', nom)
+    FROM Utilisateur
+    WHERE id_utilisateur = in_id
+    LIMIT 1
+);
+
+--  Nombre d animeaux d un utilisateur
+CREATE FUNCTION countAnimauxClient(in_idClient INT)
+RETURNS INT
+DETERMINISTIC
+READS SQL DATA
+RETURN (
+    SELECT COUNT(*)
+    FROM Animal
+    WHERE id_proprietaire = in_idClient
+);
+
+--  Dernier rdv d un animal
+CREATE FUNCTION getDernierRDVAnimal(in_idAnimal INT)
+RETURNS VARCHAR(255)
+DETERMINISTIC
+READS SQL DATA
+RETURN (
+    SELECT CONCAT(
+        DATE_FORMAT(date_rdv, '%Y-%m-%d'),
+        ' à ',
+        TIME_FORMAT(heure_rdv, '%H:%i'),
+        ' avec vétérinaire ',
+        id_veterinaire
+    )
+    FROM Rendez_Vous
+    WHERE id_animal = in_idAnimal
+    ORDER BY date_rdv DESC, heure_rdv DESC
+    LIMIT 1
+);
+
+--  Total d une commande 
+CREATE FUNCTION getTotalCommande(in_idCommande INT)
+RETURNS DECIMAL(10,2)
+DETERMINISTIC
+READS SQL DATA
+RETURN (
+    SELECT IFNULL(SUM(quantite * prix_unitaire), 0.00)
+    FROM Ligne_Commande
+    WHERE id_commande = in_idCommande
+);
+
+--  Nombre rdv d un vétérinaire
+CREATE FUNCTION countRDVVeterinaire(in_idVet INT)
+RETURNS INT
+DETERMINISTIC
+READS SQL DATA
+RETURN (
+    SELECT COUNT(*)
+    FROM Rendez_Vous
+    WHERE id_veterinaire = in_idVet
+);
+
+*/
+
+
+
+
+
+
+SELECT getNomComplet(1) AS Nom_Client;
+SELECT countAnimauxClient(1) AS Nb_Animaux_Client;
+SELECT getDernierRDVAnimal(1) AS Dernier_RDV_Rex;
+SELECT getTotalCommande(1) AS Total_Commande_1;
+SELECT countRDVVeterinaire(2) AS Nb_RDV_Dr_Martin;

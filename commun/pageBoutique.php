@@ -6,7 +6,7 @@
     </section>
     <section class="categories">
 
-    </section>
+    </section>7
 
     <section class="affichage">
 

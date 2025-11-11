@@ -1,0 +1,96 @@
+.titre-etapes {
+    text-align: center;          
+    max-width: 800px;            
+    margin: 0 auto 50px auto;    
+}
+
+.etapes {
+    display: flex;
+    align-items: center;      
+    justify-content: space-between; 
+    max-width: 800px;         
+    margin: 20px auto;        
+}
+
+.etapes p {
+    margin: 0;
+    padding: 10px 15px;
+    border-radius: 25px;
+    text-align: center;
+    flex: 1; /* espace équitable */
+    display: inline-block; 
+}
+
+.etapes p:nth-of-type(2) { 
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+
+    /* Dégradé texte */
+    background: linear-gradient(100deg, #00C64C 0%, #001FCE 100%);
+    background-size: 100% 100%; /* force le dégradé sur toute la zone */
+    background-repeat: no-repeat;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* compatibilité Firefox */
+    background-clip: text;
+    color: transparent;
+
+}
+
+.etapes hr {
+  border: none;         
+  height: 1px;           
+  background-color:grey; 
+  width: 75px;           
+  margin: 0 10px;        
+}
+
+.bloc-choix {
+    border: 1px solid black;      
+    padding: 20px;
+    border-radius: 15px;         /* coins arrondis */
+    text-align: center;          
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+    background-color: white;
+    max-width: 500px;            
+    margin: 0 auto 50px auto;    
+    display: flex;
+    flex-direction: column; 
+    gap: 20px;
+}
+
+.choix {
+    list-style: none;
+    padding: 0;
+    margin: 20px auto 0 auto;
+    display: flex;
+    flex-direction: column;  
+    align-items: center;     
+    gap: 15px;               
+}
+
+.crenau {
+    text-align: center;       
+    border: 1px solid #ccc;   
+    border-radius: 10px;
+    padding: 10px 20px;
+    width: 200px;             
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.choix a {
+    text-decoration: none;
+    color : black;
+}
+
+.bloc-choix .btn-retour {
+    color : black;
+    align-self: flex-start; 
+    border : 1px solid black; 
+    margin-left: 20px;      /* décale légèrement vers la droite */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* horizontal, vertical, flou, couleur */
+}
+
+

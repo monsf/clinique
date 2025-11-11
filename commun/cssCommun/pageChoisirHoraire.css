@@ -93,4 +93,15 @@
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* horizontal, vertical, flou, couleur */
 }
 
+.bloc-choix select {
+    text-align: center;       
+    border: 1px solid #ccc;   
+    border-radius: 10px;
+    padding: 7px;
+    width: 200px;             
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+
 

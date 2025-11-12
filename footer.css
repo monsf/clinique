@@ -1,0 +1,22 @@
+/* Footer centré indépendamment */
+footer {
+  margin: 0;
+  display: flex;              
+  flex-direction: column;     /* empile logo et texte verticalement */
+  align-items: center;        /* centre horizontalement logo et texte */
+  padding: 10px 40px;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  font-family: 'Poppins', sans-serif;
+  text-align: center;        
+}
+
+footer img {
+  height: 50px;
+  margin-bottom: 10px;        /* espace entre logo et texte */
+}
+
+footer p {
+  margin: 0;
+  font-size: 14px;
+}

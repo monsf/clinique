@@ -1,6 +1,8 @@
 <?php require_once "../header.php"?>
+<link rel="stylesheet" href="cssCommun/pageConexion.css">
 
-<h1>Connectez vous</h1>
+
+<h2>Connectez vous</h2>
 <form method="POST">
     <label for="mail">Email ou nom d'utilisateur</label>
     <input name="mail" type="text" required/>

@@ -32,17 +32,17 @@ try {
 
 try {
     function verif_email(PDO $connexion, $mail){
-        $sql = "SELECT a.email a.id_utilisateur FROM Utilisateur as a Where a.email = :mail"
-        
+        $sql = "SELECT a.email a.id_utilisateur FROM Utilisateur as a Where a.email = :mail";
         $stmt = $connexion->prepare($sql);
         $stmt->bindvalue(':mail', $mail, PDO::PARAM_STR);
         $stmt->execute();
         
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
-    function verif_mdp(PDO $connexion, $mdp){
-        $sql = "SELECT a.mot_de_passe a.id_utilisateur FROM Utilisateur as a Where a.mot_de_passe = :mdp"
 
+    function verif_mdp(PDO $connexion, $mdp){
+        // TODO : remettre un coup de cryptage sur le $mdp passer en paramètre pour vérifier correctement le mdp une fois ceux de l'inscription cryptée
+        $sql = "SELECT a.mot_de_passe a.id_utilisateur FROM Utilisateur as a Where a.mot_de_passe = :mdp";
         $stmt = $connexion->prepare($sql);
         $stmt->bindvalue(':mdp', $mdp, PDO::PARAM_STR);
         $stmt->execute();
@@ -55,13 +55,13 @@ try {
         $result_mail = verif_email($connexion,$mail);
         $result_mdp = verif_mdp($connexion,$mdp);
         if($result_mail === null || $result_mdp === null){
-            return null
+            return null;
         }
         else if($result_mail['id_utilisateur'] === $result_mdp['id_utilisateur']){
-            return true
+            return true;
         }
         else{
-            return null
+            return null;
         }
     }
 

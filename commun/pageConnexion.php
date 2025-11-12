@@ -1,4 +1,7 @@
-<?php require_once "../header.php"?>
+<?php 
+require_once "../header.php";
+require_once "../Connection-Back.php";
+?>
 
 <h1>Connectez vous</h1>
 <form method="POST">

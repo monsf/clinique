@@ -14,4 +14,20 @@
     <a href="pageCreeCompte.php" class="btn btn-creer">Créer un compte</a>
 
 
-<?php include "../footer.php"?>
+<?php 
+if(isset($_POST['mail'])){
+    $connected = verif_co($connexion,$_POST['mail'], $_POST['mdp']);
+    if($connected === true){
+        header('Location: index.php');
+        exit();
+    }
+    else {
+        echo "<p>connexion échouée </p>";
+    }
+}
+
+
+
+
+include "../footer.php"
+?>

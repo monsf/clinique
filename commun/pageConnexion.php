@@ -3,6 +3,7 @@
 
 
 <h2>Connectez vous</h2>
+<section class="contenu">
 <form method="POST">
     <label for="mail">Email ou nom d'utilisateur</label>
     <input name="mail" type="text" required/>
@@ -14,6 +15,7 @@
 </form>
     <p>Vous n'avez pas de compte ?</p>
     <a href="pageCreeCompte.php" class="btn btn-creer">Créer un compte</a>
+</section>
 
 
 <?php include "../footer.php"?>

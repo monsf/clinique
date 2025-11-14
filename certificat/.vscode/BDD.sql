@@ -3,15 +3,27 @@
 -- Désactive temporaire vérif pour éviter conflits
 SET FOREIGN_KEY_CHECKS = 0;
 
+
 CREATE TABLE Utilisateur (
     id_utilisateur INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(100) NOT NULL,
-    prenom VARCHAR(100) NOT NULL,
+    nom VARCHAR(100) NULL,
+    prenom VARCHAR(100) NULL,
     email VARCHAR(150) UNIQUE NOT NULL,
-    telephone VARCHAR(20),
+    telephone VARCHAR(20) NULL,
     mot_de_passe VARCHAR(255) NOT NULL,
     role ENUM('client', 'veterinaire', 'admin') NOT NULL
 );
+
+CREATE TABLE Specialisation_Veterinaire (
+    id_specialisation INT AUTO_INCREMENT PRIMARY KEY,
+    id_veterinaire INT NOT NULL,
+    specialisation VARCHAR(150) NOT NULL,
+    date_obtention DATE,
+    description TEXT,
+    FOREIGN KEY (id_veterinaire) REFERENCES Utilisateur(id_utilisateur)
+        ON DELETE CASCADE ON UPDATE CASCADE
+);
+
 
 
 CREATE TABLE Maladie (
@@ -115,6 +127,9 @@ CREATE TABLE Notification (
     FOREIGN KEY (id_utilisateur) REFERENCES Utilisateur(id_utilisateur)
         ON DELETE CASCADE ON UPDATE CASCADE
 );
+
+
+
 
 -- Réactivation des vérif
 SET FOREIGN_KEY_CHECKS = 1;

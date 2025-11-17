@@ -1,6 +1,6 @@
 <?php
 try {
-    $caPath = __DIR__ . '/certificat/ca.pem';
+    $caPath = __DIR__ . '/../certificat/ca.pem';
     
     // Vérifier que le certificat existe
     if (!file_exists($caPath)) {

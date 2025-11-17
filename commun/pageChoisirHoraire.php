@@ -1,4 +1,11 @@
-<?php require_once "../header.php"?>
+<?php
+require_once "../header.php";
+require_once "../Back-End/pdo.php";
+require_once "../Back-End/Back-Choix-Horraire.php";
+
+if(isset($_GET['id_vet'])){
+    $id_vet = (int)$_GET['id_vet'];
+}?>
 <link rel="stylesheet" href="cssCommun/pageChoisirHoraire.css">
 <section class="titre-etapes">
 <h1>Réservez votre créneau en quelques étapes simples</h1>
@@ -18,12 +25,13 @@
     <form name="horairechoix">
         <label for="date">Date : </label>
         <select id="date">
-            <option value="date1">Vendredi 10 août 2025</option>
-            <option value="date2">Vendredi 10 août 2025</option>
-            <option value="date3">Vendredi 10 août 2025</option>
+            <?php
+            renderDispoDay($connexion,$id_vet);
+            ?>
         </select>
         <br><br>
         <label for="choix">Crénaux disponibles :</label>
+<!-- TODO : Les créneaux selon si la journée prise-->
         <ul class="choix" id="listeCrenau">
 
             <a href="pageInfoRDV.php">

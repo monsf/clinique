@@ -17,13 +17,10 @@ try {
         }
 
         $hashed = password_hash($mdp, PASSWORD_DEFAULT);
-        $sql = "INSERT INTO Utilisateur (`email`, `mot_de_passe`,`nom`,`prenom`,`telephone`,`role`) VALUES (:email, :mot_de_passe, :nom, :prenom,:telephone,:role)";
+        $sql = "INSERT INTO Utilisateur (`email`, `mot_de_passe`,`role`) VALUES (:email, :mot_de_passe,:role)";
         $stmt = $connexion->prepare($sql);
         $stmt->bindValue(':email', $email, PDO::PARAM_STR);
         $stmt->bindValue(':mot_de_passe', $hashed, PDO::PARAM_STR);
-        $stmt->bindValue(':nom', "john", PDO::PARAM_STR);
-        $stmt->bindValue(':prenom', "doe", PDO::PARAM_STR);
-        $stmt->bindValue(':telephone', "06-12-12-12-12", PDO::PARAM_STR);
         $stmt->bindValue(':role', "client", PDO::PARAM_STR);
         $stmt->execute();
     }

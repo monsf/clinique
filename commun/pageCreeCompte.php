@@ -1,7 +1,7 @@
 <?php 
 require_once "../header.php";
-require_once "../Connection-Back.php";
-require_once "../Inscription-Back.php";
+require_once "../Back-End/Connection-Back.php";
+require_once "../Back-End/Inscription-Back.php";
 ?>
 <main>
 <!-- TODO :  Refaire la page d'inscription pour y supprimer les entrée de formulaire relatif aux nom prénom et téléphone-->

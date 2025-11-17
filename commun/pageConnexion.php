@@ -1,6 +1,6 @@
 <?php 
 require_once "../header.php";
-require_once "../Connection-Back.php";
+require_once "../Back-End/Connection-Back.php";
 ?>
 <link rel="stylesheet" href="cssCommun/pageConexion.css">
 

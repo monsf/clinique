@@ -1,4 +1,7 @@
-<?php require_once "../header.php"?>
+<?php 
+require_once "../header.php";
+require_once "../Connection-Back.php";
+?>
 <link rel="stylesheet" href="cssCommun/pageConexion.css">
 
 
@@ -18,4 +21,20 @@
 </section>
 
 
-<?php include "../footer.php"?>
+<?php 
+if(isset($_POST['mail'])){
+    $connected = verif_co($connexion,$_POST['mail'], $_POST['mdp']);
+    if($connected === true){
+        header('Location: index.php');
+        exit();
+    }
+    else {
+        echo "<p>connexion échouée </p>";
+    }
+}
+
+
+
+
+include "../footer.php"
+?>

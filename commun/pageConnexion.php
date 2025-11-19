@@ -1,6 +1,12 @@
-<?php require_once "../header.php"?>
+<?php 
+require_once "../header.php";
+require_once "../Back-End/Connection-Back.php";
+?>
+<link rel="stylesheet" href="cssCommun/pageConexion.css">
 
-<h1>Connectez vous</h1>
+
+<h2>Connectez vous</h2>
+<section class="contenu">
 <form method="POST">
     <label for="mail">Email ou nom d'utilisateur</label>
     <input name="mail" type="text" required/>
@@ -12,6 +18,23 @@
 </form>
     <p>Vous n'avez pas de compte ?</p>
     <a href="pageCreeCompte.php" class="btn btn-creer">Créer un compte</a>
+</section>
 
 
-<?php include "../footer.php"?>
+<?php 
+if(isset($_POST['mail'])){
+    $connected = verif_co($connexion,$_POST['mail'], $_POST['mdp']);
+    if($connected === true){
+        header('Location: index.php');
+        exit();
+    }
+    else {
+        echo "<p>connexion échouée </p>";
+    }
+}
+
+
+
+
+include "../footer.php"
+?>

@@ -1,80 +1,57 @@
+-- Nombre total d utilisateurs
+SELECT COUNT(*) AS total FROM Utilisateur;
 
-/*
+-- Repartition par role
+SELECT role, COUNT(*) AS nombre 
+FROM Utilisateur 
+GROUP BY role;
 
+-- Liste des veterinaires avec leurs specialisations
+SELECT u.nom, u.prenom, s.specialisation
+FROM Utilisateur u
+LEFT JOIN Specialisation_Veterinaire s ON u.id_utilisateur = s.id_veterinaire
+WHERE u.role = 'veterinaire';
 
---  Nom complet d un ustilisateur
-CREATE FUNCTION getNomComplet(in_id INT)
-RETURNS VARCHAR(255)
-DETERMINISTIC
-READS SQL DATA
-RETURN (
-    SELECT CONCAT(prenom, ' ', nom)
-    FROM Utilisateur
-    WHERE id_utilisateur = in_id
-    LIMIT 1
-);
+-- Animaux et leurs proprietaires
+SELECT a.nom AS animal, a.espece, u.nom AS proprietaire
+FROM Animal a
+JOIN Utilisateur u ON a.id_proprietaire = u.id_utilisateur;
 
---  Nombre d animeaux d un utilisateur
-CREATE FUNCTION countAnimauxClient(in_idClient INT)
-RETURNS INT
-DETERMINISTIC
-READS SQL DATA
-RETURN (
-    SELECT COUNT(*)
-    FROM Animal
-    WHERE id_proprietaire = in_idClient
-);
+-- Animaux avec leurs maladies
+SELECT a.nom, a.espece, m.nom_maladie
+FROM Animal a
+JOIN Animal_Maladie am ON a.id_animal = am.id_animal
+JOIN Maladie m ON am.id_maladie = m.id_maladie;
 
---  Dernier rdv d un animal
-CREATE FUNCTION getDernierRDVAnimal(in_idAnimal INT)
-RETURNS VARCHAR(255)
-DETERMINISTIC
-READS SQL DATA
-RETURN (
-    SELECT CONCAT(
-        DATE_FORMAT(date_rdv, '%Y-%m-%d'),
-        ' à ',
-        TIME_FORMAT(heure_rdv, '%H:%i'),
-        ' avec vétérinaire ',
-        id_veterinaire
-    )
-    FROM Rendez_Vous
-    WHERE id_animal = in_idAnimal
-    ORDER BY date_rdv DESC, heure_rdv DESC
-    LIMIT 1
-);
+-- Rendez-vous a venir
+SELECT u.nom AS veterinaire, a.nom AS animal, rv.date_rdv, rv.heure_rdv
+FROM Rendez_Vous rv
+JOIN Utilisateur u ON rv.id_veterinaire = u.id_utilisateur
+JOIN Animal a ON rv.id_animal = a.id_animal
+WHERE rv.statut = 'prévu';
 
---  Total d une commande 
-CREATE FUNCTION getTotalCommande(in_idCommande INT)
-RETURNS DECIMAL(10,2)
-DETERMINISTIC
-READS SQL DATA
-RETURN (
-    SELECT IFNULL(SUM(quantite * prix_unitaire), 0.00)
-    FROM Ligne_Commande
-    WHERE id_commande = in_idCommande
-);
+-- Total des commandes par client
+SELECT u.nom, u.prenom, COUNT(c.id_commande) AS nb_commandes, SUM(c.total) AS montant_total
+FROM Utilisateur u
+JOIN Commande c ON u.id_utilisateur = c.id_client
+GROUP BY u.id_utilisateur, u.nom, u.prenom;
 
---  Nombre rdv d un vétérinaire
-CREATE FUNCTION countRDVVeterinaire(in_idVet INT)
-RETURNS INT
-DETERMINISTIC
-READS SQL DATA
-RETURN (
-    SELECT COUNT(*)
-    FROM Rendez_Vous
-    WHERE id_veterinaire = in_idVet
-);
+-- Produits les plus commandes
+SELECT p.nom, COUNT(lc.id_produit) AS fois_commande
+FROM Produit p
+JOIN Ligne_Commande lc ON p.id_produit = lc.id_produit
+GROUP BY p.id_produit, p.nom
+ORDER BY fois_commande DESC;
 
-*/
+-- Veterinaires et nombre d animaux suivis
+SELECT u.nom, u.prenom, COUNT(a.id_animal) AS nb_animaux
+FROM Utilisateur u
+LEFT JOIN Animal a ON u.id_utilisateur = a.id_veterinaire
+WHERE u.role = 'veterinaire'
+GROUP BY u.id_utilisateur, u.nom, u.prenom;
 
-
-
-
-
-
-SELECT getNomComplet(1) AS Nom_Client;
-SELECT countAnimauxClient(1) AS Nb_Animaux_Client;
-SELECT getDernierRDVAnimal(1) AS Dernier_RDV_Rex;
-SELECT getTotalCommande(1) AS Total_Commande_1;
-SELECT countRDVVeterinaire(2) AS Nb_RDV_Dr_Martin;
+-- Notifications non lues
+SELECT u.nom, u.prenom, n.message, n.date_envoi
+FROM Notification n
+JOIN Utilisateur u ON n.id_utilisateur = u.id_utilisateur
+WHERE n.lu = FALSE;

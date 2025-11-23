@@ -1,6 +1,7 @@
 <?php 
 require_once "../header.php";
 require_once "../Back-End/Connection-Back.php";
+require_once "../Back-End/RecuperationInformation-Back.php";
 ?>
 <link rel="stylesheet" href="cssCommun/pageConexion.css">
 
@@ -25,6 +26,15 @@ require_once "../Back-End/Connection-Back.php";
 if(isset($_POST['mail'])){
     $connected = verif_co($connexion,$_POST['mail'], $_POST['mdp']);
     if($connected === true){
+        //Je test
+        $userInfos = getInfosUtilisateur($connexion,$_POST['mail']);
+        $_SESSION['mail']=$_POST['mail'];
+        $_SESSION['role']=$userInfos['role'];
+        
+        if ($_SESSION['role']=="admin") {
+            header('Location: ../admin/index.php');
+            exit();
+        }
         header('Location: index.php');
         exit();
     }

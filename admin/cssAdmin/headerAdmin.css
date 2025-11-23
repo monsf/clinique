@@ -1,0 +1,156 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: row;
+    /* met en ligne header / main */
+}
+
+main {
+    flex: 1;
+    padding: 40px;
+}
+
+.contenu {
+    display: flex;
+    height: 100vh;
+}
+
+/* Style général du header */
+
+header {
+    width: 270px;
+    background: white;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Pousse la déconnexion tout en bas */
+nav .deconnexion {
+    margin-top: auto;
+}
+
+.menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu ul li a {
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+nav .logo {
+    height: 50px;
+}
+
+
+
+/* Liens du menu */
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul a {
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+    font-size: 18px;
+}
+
+nav ul a:hover {
+    background-color: #e3f5ff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    border-radius: 20px;
+    padding: 8px 18px;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+/* Boutons à droite */
+nav section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.btn {
+    border-radius: 20px;
+    padding: 8px 18px;
+    text-decoration: none;
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: 0.2s;
+    background-color: white;
+    color: black;
+}
+
+
+.btn-deconnexion {
+    background-color: white;
+    border: 1px solid #000;
+    color: black;
+}
+
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+body {
+    margin: 0;
+    background-color: #DEF5FF;
+}
+
+h1 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+
+    /* Dégradé texte */
+    background: linear-gradient(100deg, #00C64C 0%, #001FCE 100%);
+    background-size: 100% 100%;
+    /* force le dégradé sur toute la zone */
+    background-repeat: no-repeat;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    /* compatibilité Firefox */
+    background-clip: text;
+    color: transparent;
+
+    display: inline-block;
+}
+
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: bold;
+    color: black;
+}

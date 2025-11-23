@@ -1,21 +1,27 @@
-html, body {
+html,
+body {
   height: 100%;
   margin: 0;
   display: flex;
-  flex-direction: column; /* empile header / main / footer */
+  flex-direction: column;
+  /* empile header / main / footer */
 }
 
 main {
-  flex: 1; /* pousse le footer vers le bas */
+  flex: 1;
+  /* pousse le footer vers le bas */
 }
+
 /* Style général du header */
 header {
   background-color: white;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   padding: 10px 40px;
-  position: relative; /* pour faire marcher le z-index */
-  z-index: 10;        /* met le header au-dessus du background */
-  
+  position: relative;
+  /* pour faire marcher le z-index */
+  z-index: 10;
+  /* met le header au-dessus du background */
+
 }
 
 nav {
@@ -28,8 +34,10 @@ nav {
 
 nav .menu {
   display: flex;
-  flex: 1;                  /* prend l'espace restant entre logo et boutons */
-  justify-content: center;   /* centre le <ul> */
+  flex: 1;
+  /* prend l'espace restant entre logo et boutons */
+  justify-content: center;
+  /* centre le <ul> */
 }
 
 nav .logo {
@@ -53,16 +61,21 @@ nav ul a {
   color: #000;
   font-weight: 500;
   font-size: 18px;
+
+  /* AJOUT pour éviter le déplacement */
+  padding: 8px 18px;
+  border-radius: 20px;
+  transition: 0.2s;
 }
 
 nav ul a:hover {
-  background-color : #e3f5ff;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  background-color: #e3f5ff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   border-radius: 20px;
-  padding: 8px 18px;
   text-decoration: none;
   font-weight: 500;
 }
+
 
 /* Boutons à droite */
 nav section {
@@ -76,10 +89,10 @@ nav section {
   padding: 8px 18px;
   text-decoration: none;
   font-weight: 500;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
   transition: 0.2s;
   background-color: white;
-  color : black;
+  color: black;
 }
 
 .btn-prendre {
@@ -99,7 +112,7 @@ nav section {
 }
 
 body {
-  margin : 0;
+  margin: 0;
   background-color: #DEF5FF;
 }
 
@@ -109,7 +122,8 @@ h1 {
 
   /* Dégradé texte */
   background: linear-gradient(100deg, #00C64C 0%, #001FCE 100%);
-  background-size: 100% 100%; /* force le dégradé sur toute la zone */
+  background-size: 100% 100%;
+  /* force le dégradé sur toute la zone */
   background-repeat: no-repeat;
 
   -webkit-background-clip: text;
@@ -119,7 +133,7 @@ h1 {
   background-clip: text;
   color: transparent;
 
-  display: inline-block; 
+  display: inline-block;
 }
 
 h2 {

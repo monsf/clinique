@@ -1,4 +1,5 @@
-<?php require_once "../header.php"?>
+<?php require_once "../header.php"
+?>
 <link rel="stylesheet" href="cssCommun/pageChoisirVet.css">
 <section class="titre-etapes">
 <h1>Réservez votre créneau en quelques étapes simples</h1>

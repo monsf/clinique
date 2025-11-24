@@ -1,0 +1,57 @@
+-- Nombre total d utilisateurs
+SELECT COUNT(*) AS total FROM Utilisateur;
+
+-- Repartition par role
+SELECT role, COUNT(*) AS nombre 
+FROM Utilisateur 
+GROUP BY role;
+
+-- Liste des veterinaires avec leurs specialisations
+SELECT u.nom, u.prenom, s.specialisation
+FROM Utilisateur u
+LEFT JOIN Specialisation_Veterinaire s ON u.id_utilisateur = s.id_veterinaire
+WHERE u.role = 'veterinaire';
+
+-- Animaux et leurs proprietaires
+SELECT a.nom AS animal, a.espece, u.nom AS proprietaire
+FROM Animal a
+JOIN Utilisateur u ON a.id_proprietaire = u.id_utilisateur;
+
+-- Animaux avec leurs maladies
+SELECT a.nom, a.espece, m.nom_maladie
+FROM Animal a
+JOIN Animal_Maladie am ON a.id_animal = am.id_animal
+JOIN Maladie m ON am.id_maladie = m.id_maladie;
+
+-- Rendez-vous a venir
+SELECT u.nom AS veterinaire, a.nom AS animal, rv.date_rdv, rv.heure_rdv
+FROM Rendez_Vous rv
+JOIN Utilisateur u ON rv.id_veterinaire = u.id_utilisateur
+JOIN Animal a ON rv.id_animal = a.id_animal
+WHERE rv.statut = 'prévu';
+
+-- Total des commandes par client
+SELECT u.nom, u.prenom, COUNT(c.id_commande) AS nb_commandes, SUM(c.total) AS montant_total
+FROM Utilisateur u
+JOIN Commande c ON u.id_utilisateur = c.id_client
+GROUP BY u.id_utilisateur, u.nom, u.prenom;
+
+-- Produits les plus commandes
+SELECT p.nom, COUNT(lc.id_produit) AS fois_commande
+FROM Produit p
+JOIN Ligne_Commande lc ON p.id_produit = lc.id_produit
+GROUP BY p.id_produit, p.nom
+ORDER BY fois_commande DESC;
+
+-- Veterinaires et nombre d animaux suivis
+SELECT u.nom, u.prenom, COUNT(a.id_animal) AS nb_animaux
+FROM Utilisateur u
+LEFT JOIN Animal a ON u.id_utilisateur = a.id_veterinaire
+WHERE u.role = 'veterinaire'
+GROUP BY u.id_utilisateur, u.nom, u.prenom;
+
+-- Notifications non lues
+SELECT u.nom, u.prenom, n.message, n.date_envoi
+FROM Notification n
+JOIN Utilisateur u ON n.id_utilisateur = u.id_utilisateur
+WHERE n.lu = FALSE;

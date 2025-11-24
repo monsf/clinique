@@ -1,5 +1,12 @@
 <?php session_start();
-error_reporting(E_ALL); ?>
+error_reporting(E_ALL); 
+if (empty($_SESSION['role']) || $_SESSION['role']!='admin') { 
+
+header('Location: ../commun/index.php');
+        exit();
+
+    }
+?>
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -21,7 +28,7 @@ error_reporting(E_ALL); ?>
 
             <section class="menu"> 
                 <ul>
-                    <li><a href="index.php">Rendez-vous de la clinique</a></li>
+                    <li><a href="index.php">Tous les rendez vous</a></li>
                     <li><a href="pageGererEquipe.php">Gérer l'équipe</a></li>
                     <li><a href="pageGererBoutique.php">Gérer la boutique</a></li>
                     <li><a href="pageListeClient.php">Voir les clients</a></li>

@@ -1,0 +1,36 @@
+.bloc {
+    display: flex;
+    justify-content: space-between;
+    /* étale les blocs sur toute la largeur */
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 100%;
+    /* obligatoire pour s'étaler */
+    box-sizing: border-box;
+    margin-bottom: 50px;
+}
+
+.rdv {
+    /* 2 colonnes qui s'étalent */
+    max-width: 60%;
+    /* pour éviter 50% juste bord à bord */
+    border: 1px solid black;
+    padding: 20px;
+    border-radius: 15px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+
+
+}
+
+.rdv-info {
+    /* 2 colonnes qui s'étalent */
+    max-width: 60%;
+    /* pour éviter 50% juste bord à bord */
+    border: 1px solid black;
+    padding: 20px;
+    border-radius: 15px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}

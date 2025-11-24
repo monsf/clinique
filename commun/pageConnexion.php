@@ -27,7 +27,7 @@ if(isset($_POST['mail'])){
     $connected = verif_co($connexion,$_POST['mail'], $_POST['mdp']);
     if($connected === true){
         //Je test
-        $userInfos = getInfosUtilisateur($connexion,$_POST['mail']);
+        $userInfos = getInfosUtilisateurMail($connexion,$_POST['mail']);
         $_SESSION['mail']=$_POST['mail'];
         $_SESSION['role']=$userInfos['role'];
         
@@ -35,6 +35,7 @@ if(isset($_POST['mail'])){
             header('Location: ../admin/index.php');
             exit();
         }
+        //fini
         header('Location: index.php');
         exit();
     }

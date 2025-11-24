@@ -1,5 +1,22 @@
 <?php session_start();
-error_reporting(E_ALL); ?>
+error_reporting(E_ALL);
+if (isset($_SESSION['role'])) {
+
+ if ($_SESSION['role']=='admin') { 
+
+        header('Location: ../admin/index.php');
+        exit();
+
+    }
+
+    if ($_SESSION['role']=='veterinaire') { 
+
+        header('Location: ../veterinaire/index.php');
+        exit();
+
+    }
+
+} ?>
 <!DOCTYPE html>
 <html lang="fr">
     <head>
@@ -18,13 +35,29 @@ error_reporting(E_ALL); ?>
                     <section class="menu"> 
                     <ul>
                         <li><a href="index.php">Accueil</a></li>
+
+                        <?php if (isset($_SESSION['role']) && $_SESSION['role']=='client') { ?>
+
+                        <li><a href="../client/pageSuivis.php">Vos animaux</a></li>
+
+                        <?php } ?>
+
                         <li><a href="pageBoutique.php">Boutique</a></li>
                         <li><a href="pageContact.php">Contact</a></li>
                     </ul>
                     </section>
                     <section>
                         <a href="pageChoisirVet.php" class="btn btn-prendre">Prendre rendez-vous</a>
+                        
+                        <?php if (isset($_SESSION['role']) && $_SESSION['role']=='client') { ?>
+
+                        <a href="pageProfil.php" class="btn btn-profil">Profil</a>
+                        <a href="deconnexion.php" class="btn btn-deconnexion">Déconnexion</a>
+
+                        <?php } else { ?>
                         <a href="pageConnexion.php" class="btn btn-connexion">Se connecter</a>
+
+                        <?php } ?>
                     </section>
                 </nav>
     </header>

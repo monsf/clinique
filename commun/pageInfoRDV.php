@@ -1,4 +1,9 @@
-<?php require_once "../header.php"?>
+<?php require_once "../header.php";
+require_once "../Back-End/Back-Info-RDV.php";
+require_once "../Back-End/pdo.php";
+$creneau = $_GET['id_creneau'];
+
+?>
 <link rel="stylesheet" href="cssCommun/pageInfoRDV.css">
 <section class="titre-etapes">
 <h1>Réservez votre créneau en quelques étapes simples</h1>
@@ -15,42 +20,55 @@
 
 <section class="bloc-choix">
     <h2>Entrez vos informations</h2>
-    <form name="infosClient">
+    <form name="infosClient" method="POST">
         <label>Nom
-        <input type="text" name="nom"/>
+        <input type="text" name="nom" <?php if(isset($_SESSION['User_Name'])) {echo 'value="'. $_SESSION['User_Name'].'"';} ?>/>
         </label>
 
         <label>Prénom
-        <input type="text" name="prenom"/>
+        <input type="text" name="prenom" <?php if(isset($_SESSION['User_prenom'])) {echo 'value="'.$_SESSION['User_prenom'].'"';} ?>/>
         </label>
 
         <label>Téléphonne
-        <input type="text" name="tel"/>
+        <input type="text" name="tel" <?php if(isset($_SESSION['User_phone'])) {echo 'value="'.$_SESSION['User_phone'].'"';} ?> />
         </label>
 
         <label>Email
-        <input type="text" name="mail"/>
+        <input type="text" name="mail" <?php if(isset($_SESSION['User_Mail'])) {echo 'value="'.$_SESSION['User_Mail'].'"';} ?> />
         </label>
 
 
-        <label>Type de consultation
-        <select name="listeTypeConsultation">
-            <option value="test1">Test 1</option>
-            <option value="test2">Test 2</option>
-            <option value="autres">Autres</option>
+        <label> Motif
+        <select name="listeMotif">
+            <?php
+            renderMotifRDV($connexion);
+            ?>
         </select>
         </label>
 
         
-        <label>Motif
-        <textarea rows="5" cols="36" name="motif"></textarea>
+        <label>Commentaire
+        <textarea rows="5" cols="36" name="commentaire"></textarea>
         </label>
 
         <section class="contenu">
             <a class="btn btn-retour" href="pageChoisirVet.php">Retour</a>
-            <button class="btn btn-confirmer" type="submit">Confirmer</button>
+            <button class="btn btn-confirmer" name="Envoie" type="submit">Confirmer</button>
         </section>
     </form>
 </section>
+
+<?php 
+if(isset($_POST['Envoie'])){
+    save_Information($connexion, $_POST['nom'], $_POST['prenom'], $_POST['tel'], $_POST['mail']);
+    
+    $_SESSION['User_Name'] = $_POST['nom'];
+    $_SESSION['User_prenom'] = $_POST['prenom'];
+    $_SESSION['User_phone'] = $_POST['tel'];
+    
+    save_rdv($connexion,$_POST['listeMotif'], $_POST['commentaire'], $creneau);
+    header("Location: pageConfirmation.php");
+}
+?>
 
 <?php include "../footer.php"?>

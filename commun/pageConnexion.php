@@ -25,6 +25,7 @@ require_once "../Back-End/Connection-Back.php";
 if(isset($_POST['mail'])){
     $connected = verif_co($connexion,$_POST['mail'], $_POST['mdp']);
     if($connected === true){
+        verif_other_info($connexion,$_POST['mail']);
         header('Location: index.php');
         exit();
     }

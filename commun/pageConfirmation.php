@@ -1,4 +1,8 @@
-<?php require_once "../header.php"?>
+<?php require_once "../header.php";
+require_once "../Back-End/PDO.php";
+require_once "../Back-End/Back-Confirmation.php";
+$id_rdv = $_GET['id_rdv'];
+?>
 <link rel="stylesheet" href="cssCommun/pageConfirmation.css">
 <section class="titre-etapes">
 <h1>Réservez votre créneau en quelques étapes simples</h1>
@@ -19,22 +23,30 @@
 
         <section class="infoRDV">
             <p>Date</p>
-            <p>Vendredi 10 août 2025</p>
+            <?php
+            renderDate($connexion, $id_rdv);
+            ?>
         </section>
 
         <section class="infoRDV">
             <p>Heure</p>
-            <p>15h10</p>
+            <?php 
+            renderHour($connexion,$id_rdv);
+            ?>
         </section>
 
         <section class="infoRDV">
             <p>Type de consultation</p>
-            <p>Vaccin</p>
+            <?php 
+            renderMotif($connexion, $id_rdv);
+            ?>
         </section>
 
         <section class="infoRDV">
             <p>Vétérinaire</p>
-            <p>Dr. Machin</p>
+            <?php 
+            renderVet($connexion, $id_rdv);
+            ?>
         </section>     
         <a class="btn btn-retour" href="index.php">Retour à la page d'accueil</a>
 </section>

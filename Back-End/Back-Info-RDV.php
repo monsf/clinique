@@ -42,9 +42,13 @@ function save_rdv(PDO $connexion, string $motif, string $commentaire,int $id_cre
     $stmt->bindValue(":statut", "prévu", PDO::PARAM_STR);
     $stmt->execute();
 
+    $id_rdv = $connexion->lastInsertId();
+
     $sql="UPDATE Disponibilite_Veterinaire Set est_disponible = 0 WHERE id_disponibilite = :id_creneau";
     $stmt = $connexion->prepare($sql);
     $stmt->bindValue(":id_creneau", $id_creneau,PDO::PARAM_INT);
     $stmt->execute();
+
+    return $id_rdv;
 }
 ?>

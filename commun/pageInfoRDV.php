@@ -66,8 +66,8 @@ if(isset($_POST['Envoie'])){
     $_SESSION['User_prenom'] = $_POST['prenom'];
     $_SESSION['User_phone'] = $_POST['tel'];
     
-    save_rdv($connexion,$_POST['listeMotif'], $_POST['commentaire'], $creneau);
-    header("Location: pageConfirmation.php");
+    $id_rdv = save_rdv($connexion,$_POST['listeMotif'], $_POST['commentaire'], $creneau);
+    header("Location: pageConfirmation.php?id_rdv=" . $id_rdv);
 }
 ?>
 

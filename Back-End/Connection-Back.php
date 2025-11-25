@@ -44,6 +44,24 @@ try {
         }
     }
 
+    function verif_other_info(PDO $connexion,$mail){
+        $sql = "SELECT a.nom, a.prenom, a.telephone, a.email FROM Utilisateur as a WHERE a.email = :mail";
+        $stmt = $connexion->prepare($sql);
+        $stmt->bindValue(":mail", $mail,PDO::PARAM_STR);
+        $stmt->execute();
+        $info = $stmt->fetch(PDO::FETCH_ASSOC);
+        if($info['nom'] != null){
+            $_SESSION['User_Name'] = $info['nom'];
+        }
+        if($info['prenom'] != null){
+            $_SESSION['User_prenom'] = $info['prenom'];
+        }
+        if($info['telephone'] != null){
+            $_SESSION['User_phone'] = $info['telephone'];
+        }
+        $_SESSION['User_Mail'] = $info['email'];
+    }
+
 }catch (Exception $e ){
     echo "Erreur : " . $e->getMessage() . "<br>";
     echo "Code : " . $e->getCode() . "<br>";

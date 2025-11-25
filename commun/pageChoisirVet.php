@@ -1,4 +1,7 @@
-<?php require_once "../header.php"
+<?php 
+require_once "../header.php";
+require_once "../Back-End/Back-Choix-Vet.php";
+require_once "../Back-End/pdo.php"
 ?>
 <link rel="stylesheet" href="cssCommun/pageChoisirVet.css">
 <section class="titre-etapes">
@@ -34,40 +37,10 @@
             </li>
             </a>
 
-            <a href="pageChoisirHoraire.php">
-            <li class="infoVet">
-                <span class="nomVet">Vet 1</span>
-                <span class="specVet">Spécialisation</span>
-            </li>
-            </a>
+            <?php 
+            renduVetDispo($connexion); 
+            ?>
 
-            <a href="pageChoisirHoraire.php">
-            <li class="infoVet">
-                <span class="nomVet">Vet 2</span>
-                <span class="specVet">Spécialisation</span>
-            </li>
-            </a>
-
-            <a href="pageChoisirHoraire.php">
-            <li class="infoVet">
-                <span class="nomVet">Vet 3</span>
-                <span class="specVet">Spécialisation</span>
-            </li>
-            </a>
-
-            <a href="pageChoisirHoraire.php">
-            <li class="infoVet">
-                <span class="nomVet">Vet 4</span>
-                <span class="specVet">Spécialisation</span>
-            </li>
-            </a>
-
-            <a href="pageChoisirHoraire.php">
-            <li class="infoVet">
-                <span class="nomVet">Vet 5</span>
-                <span class="specVet">Spécialisation</span>
-            </li>
-            </a>
         </ul>
     </form>
 </section>

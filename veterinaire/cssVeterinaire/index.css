@@ -1,0 +1,148 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f0f8ff;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin: 30px 0;
+    font-size: 2em;
+}
+
+h2 {
+    color: #333;
+    margin: 30px 0 20px 0;
+    font-size: 1.5em;
+    text-align: center;
+}
+
+/* Statistiques */
+.statistiques {
+    max-width: 1000px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.carte-stat {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border: 2px solid #d0e8f2;
+}
+
+.carte-stat h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.1em;
+    color: #555;
+}
+
+.carte-stat .nombre {
+    font-size: 2.5em;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #2a7da6;
+}
+
+.btn-stat {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: white;
+    color: #2a7da6;
+    text-decoration: none;
+    border-radius: 25px;
+    border: 2px solid #2a7da6;
+    transition: all 0.3s;
+}
+
+.btn-stat:hover {
+    background-color: #2a7da6;
+    color: white;
+}
+
+/* Prochains rendez-vous */
+.prochains-rdv {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.carte-rdv-mini {
+    background-color: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    border-left: 4px solid #2a7da6;
+}
+
+.rdv-date {
+    background-color: #2a7da6;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 70px;
+}
+
+.rdv-date .jour {
+    display: block;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.rdv-date .mois {
+    display: block;
+    font-size: 0.9em;
+    text-transform: uppercase;
+}
+
+.rdv-info {
+    flex: 1;
+}
+
+.rdv-info h3 {
+    color: #333;
+    margin: 0 0 10px 0;
+    font-size: 1.2em;
+}
+
+.rdv-info p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.voir-plus {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.voir-plus a {
+    color: #2a7da6;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.voir-plus a:hover {
+    text-decoration: underline;
+}
+
+.aucun-resultat {
+    text-align: center;
+    color: #999;
+    font-size: 1.1em;
+    margin: 40px 0;
+    padding: 30px;
+    background-color: white;
+    border-radius: 10px;
+}

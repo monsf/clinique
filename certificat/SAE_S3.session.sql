@@ -1,0 +1,1 @@
+SELECT id_utilisateur, email, role FROM Utilisateur WHERE role = 'veterinaire';

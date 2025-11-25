@@ -1,0 +1,128 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f0f8ff;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin: 30px 0;
+    font-size: 2em;
+}
+
+.filtres {
+    background-color: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 1000px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.filtres form {
+    display: flex;
+    gap: 20px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.filtres fieldset {
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid #d0e8f2;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.filtres legend {
+    color: #2a7da6;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+.filtres select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.btn-reset {
+    padding: 10px 20px;
+    background-color: white;
+    color: #2a7da6;
+    text-decoration: none;
+    border-radius: 5px;
+    border: 2px solid #2a7da6;
+}
+
+.btn-reset:hover {
+    background-color: #2a7da6;
+    color: white;
+}
+
+.liste-animaux {
+    max-width: 1000px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.carte-animal {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.carte-animal h3 {
+    color: #2a7da6;
+    margin-top: 0;
+    font-size: 1.3em;
+    border-bottom: 2px solid #d0e8f2;
+    padding-bottom: 10px;
+}
+
+.carte-animal p {
+    margin: 10px 0;
+    color: #555;
+}
+
+.info-proprietaire, .maladies {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #eee;
+}
+
+.info-proprietaire h4, .maladies h4 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.maladies ul {
+    list-style: none;
+    padding: 0;
+}
+
+.maladies li {
+    background-color: #ffeaea;
+    color: #c74444;
+    padding: 5px 10px;
+    margin: 5px 0;
+    border-radius: 5px;
+    display: inline-block;
+    font-size: 0.9em;
+}
+
+.aucun-resultat {
+    text-align: center;
+    color: #999;
+    font-size: 1.1em;
+    margin: 50px 0;
+}

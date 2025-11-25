@@ -25,6 +25,8 @@ $selectedDate = isset($_GET['date']) ? $_GET['date'] : null;
     </section>
 </section>
 
+<!--TODO : Modifier le front pour le nouveau bouton -->
+
 <section class="bloc-choix">
     <h2>Choisissez une date et une heure</h2>
     <form name="horairechoix" method="post">

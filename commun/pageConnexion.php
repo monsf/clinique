@@ -25,7 +25,17 @@ require_once "../Back-End/RecuperationInformation-Back.php";
 <?php 
 if(isset($_POST['mail'])){
     $connected = verif_co($connexion,$_POST['mail'], $_POST['mdp']);
+    
     if($connected === true){
+        $userInfos = getInfosUtilisateurMail($connexion,$_POST['mail']);
+        $_SESSION['mail']=$_POST['mail'];
+        $_SESSION['role']=$userInfos['role'];
+        
+        if ($_SESSION['role']=="admin") {
+            header('Location: ../admin/index.php');
+            exit();
+        }
+
         verif_other_info($connexion,$_POST['mail']);
         header('Location: index.php');
         exit();

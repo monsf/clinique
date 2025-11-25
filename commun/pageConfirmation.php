@@ -44,10 +44,10 @@ $id_rdv = $_GET['id_rdv'];
 
         <section class="infoRDV">
             <p>Vétérinaire</p>
-            <?php 
+            <?php
             renderVet($connexion, $id_rdv);
             ?>
-        </section>     
+        </section>
         <a class="btn btn-retour" href="index.php">Retour à la page d'accueil</a>
 </section>
 

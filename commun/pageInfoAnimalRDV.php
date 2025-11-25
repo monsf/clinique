@@ -1,4 +1,14 @@
-<?php require_once "../header.php"?>
+<?php 
+require_once "../header.php";
+require_once "../Back-End/pdo.php";
+require_once "../Back-End/Back-Info-Animal-RDV.php";
+
+if (!isset($_GET['id_rdv']) || empty($_GET['id_rdv'])) {
+    die("Erreur : id_rdv manquant");
+}
+
+$id_rdv = $_GET['id_rdv'];
+?>
 <link rel="stylesheet" href="cssCommun/pageInfoAnimalRDV.css">
 <section class="titre-etapes">
 <h1>Réservez votre créneau en quelques étapes simples</h1>
@@ -15,16 +25,16 @@
 
 <section class="bloc-choix">
     <h2>Entrez les informations de votre animal</h2>
-    <form name="infosClient">
+    <form name="infosClient" method="POST">
         <label>Nom
         <input type="text" name="nom"/>
         </label>
 
         <label>Espèce
         <select name="listeEspece">
-            <option value="test1">Chien</option>
-            <option value="test2">Chat</option>
-            <option value="autres">Hamster</option>
+            <?php 
+            renduEspeceAnimal($connexion);
+            ?>
         </select>
         </label>
 
@@ -38,9 +48,19 @@
 
         <section class="contenu">
             <a class="btn btn-retour" href="pageInfosRDV.php">Retour</a>
-            <button class="btn btn-confirmer" type="submit">Confirmer</button>
+            <button class="btn btn-confirmer" name="Submit" type="submit">Confirmer</button>
         </section>
     </form>
 </section>
 
-<?php include "../footer.php"?>
+<?php 
+if(isset($_POST['Submit'])){
+    if (!empty($_POST['nom']) && !empty($_POST['race']) && !empty($_POST['dateNaiss']) && !empty($_POST['listeEspece'])) {
+        $id_animal = add_animal($connexion,$_POST['nom'],$_POST['race'], $_POST['dateNaiss'], $_POST['listeEspece']);
+        addAnimalRDV($connexion,$id_rdv,$id_animal);
+        header("Location: pageConfirmation.php?id_rdv=". $id_rdv);
+        exit();
+    }
+}
+
+include "../footer.php"?>

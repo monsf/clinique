@@ -29,7 +29,9 @@ require_once "../Back-End/RecuperationInformation-Back.php";
             ?><section class="rdv-info"> <?php
             echo "
             <p>Docteur {$vetInfos['nom']} {$vetInfos['prenom']}<p>
-            <p>{$nomSpec}<p>
+            <p>Spécialisation : {$nomSpec}<p>
+            <p>Motif : {$rdv['motif']}<p>
+            <p>Commentaire : {$rdv['commentaire']}<p>
             <p>Animal : {$rdv['nom']}<br>
             <p>Propriétaire : {$proprietaireInfos['nom']} {$proprietaireInfos['prenom']}</p>";
             ?></section> <?php
@@ -61,9 +63,12 @@ require_once "../Back-End/RecuperationInformation-Back.php";
             ?><section class="rdv-info"> <?php
             echo "
             <p>Docteur {$vetInfos['nom']} {$vetInfos['prenom']}<p>
-            <p>{$nomSpec}<p>
+            <p>Spécialisation : {$nomSpec}<p>
+            <p>Motif : {$rdv['motif']}<p>
+            <p>Commentaire : {$rdv['commentaire']}<p>
             <p>Animal : {$rdv['nom']}<br>
             <p>Propriétaire : {$proprietaireInfos['nom']} {$proprietaireInfos['prenom']}</p>";
+            
             ?></section> <?php
         }
         

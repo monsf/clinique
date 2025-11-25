@@ -42,7 +42,7 @@ if (isset($_GET['modifier']) && isset($_GET['id'])) {
 
 <section class="gestion-dispo">
     
-    <!-- Formulaire d'ajout ou modification -->
+    
     <section class="formulaire-dispo">
         <h2><?php echo $dispo_a_modifier ? 'Modifier une disponibilité' : 'Ajouter une disponibilité'; ?></h2>
         <form method="POST" action="">
@@ -72,7 +72,7 @@ if (isset($_GET['modifier']) && isset($_GET['id'])) {
         </form>
     </section>
 
-    <!-- Liste des disponibilités -->
+
     <section class="liste-disponibilites">
         <h2>Mes disponibilités</h2>
         <?php if (count($disponibilites) > 0) { ?>

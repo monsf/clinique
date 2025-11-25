@@ -27,7 +27,6 @@ $total_disponibilites = count($disponibilites);
 
 <h1>Bienvenue, Docteur !</h1>
 
-<!-- Section statistiques -->
 <section class="statistiques">
     <section class="carte-stat">
         <h3>Rendez-vous à venir</h3>

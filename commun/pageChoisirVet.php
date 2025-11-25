@@ -1,7 +1,7 @@
 <?php 
 require_once "../header.php";
 require_once "../Back-End/Back-Choix-Vet.php";
-require_once "../Back-End/pdo.php"
+require_once "../Back-End/pdo.php";
 ?>
 <link rel="stylesheet" href="cssCommun/pageChoisirVet.css">
 <section class="titre-etapes">
@@ -20,28 +20,42 @@ require_once "../Back-End/pdo.php"
 
 <section class="bloc-choix">
     <h2>Choisissez un vétérinaire</h2>
-    <form name="vetchoix">
+    <form method="post" name="vetchoix">
         <label for="listeTypeVet">Type de vétérinaire </label>
-        <select id="listeTypeVet">
-            <option value="chirurgien">Chirurgien</option>
-            <option value="généraliste">Généraliste</option>
-            <option value="dentiste">Dentiste</option>
+        <select name="Specialisation" id="listeTypeVet">
+            <?php 
+            renduSpecialisation($connexion);
+            ?>
         </select>
+        <input name="Specialisation_Input" type ="submit"></input>
         <br><br>
         <label for="listeVet">Vétérinaire</label>
         <ul class="choix" id="listeVet">
-
-            <a href="pageChoisirHoraire.php">
-            <li class="infoVet">
-                <span class="nimporteVet">N'importe</span>
-            </li>
-            </a>
-
             <?php 
-            renduVetDispo($connexion); 
+            if(isset($_SESSION['specia_choosen'])){
+                
+                renduVetDispoSpecia($connexion, $_SESSION['specia_choosen']);
+                unset($_SESSION['specia_choosen']);
+            }
+            else{
+                renduVetDispo($connexion);
+            }
             ?>
 
         </ul>
     </form>
 </section>
-<?php include "../footer.php"?>
+<?php
+if(isset($_POST['Specialisation_Input'])){
+    if($_POST['Specialisation'] != 0){
+        $_SESSION['specia_choosen'] = $_POST['Specialisation'];
+        header("Location: pageChoisirVet.php");
+    }
+    else {
+        unset($_SESSION['specia_choosen']);
+        header("Location: pageChoisirVet.php");
+    }
+    
+}
+
+include "../footer.php"?>

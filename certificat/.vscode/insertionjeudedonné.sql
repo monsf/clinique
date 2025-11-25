@@ -54,6 +54,8 @@ INSERT INTO Disponibilite_Veterinaire (id_veterinaire, date_dispo, heure_debut, 
 (5, '2025-11-17', '08:30:00', '12:30:00', TRUE),
 (5, '2025-11-18', '08:30:00', '16:00:00', TRUE);
 
+-- TODO : Ajouter de nouvelle disponibilité pour permettre plus de test, ou remettre les anciennes a true
+
 
 -- 7. INSERTION DES RENDEZ-VOUS
 INSERT INTO Rendez_Vous (id_veterinaire, id_animal, date_rdv, heure_rdv, motif, commentaire, statut) VALUES

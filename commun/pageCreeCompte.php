@@ -92,6 +92,7 @@ if (isset($_POST['mail'])) {
         $connected = verif_co($connexion, $mail, $mdp);
 
         if ($connected === true) {
+            verif_other_info($connexion,$mail);
             header("Location: index.php");
             exit();
         }

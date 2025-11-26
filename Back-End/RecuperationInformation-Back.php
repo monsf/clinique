@@ -131,8 +131,6 @@ function getInfosRDV(PDO $conn, ?int $id_vet = null, ?string $statut = null): ar
         ':telephone' => $telephone,
         ':mot_de_passe' => password_hash($motdepasse, PASSWORD_DEFAULT)
     ]);
-
-    return (int)$conn->lastInsertId();
 }
 
 

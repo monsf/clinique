@@ -1,54 +1,105 @@
 <?php 
-require_once "../header.php";
-require_once "../Back-End/Connection-Back.php";
-require_once "../Back-End/Inscription-Back.php";
+require_once "../header.php"; 
+require_once "../Back-End/Connection-Back.php"; 
+require_once "../Back-End/Inscription-Back.php"; 
 ?>
-<main>
-<!-- TODO :  Refaire la page d'inscription pour y supprimer les entrée de formulaire relatif aux nom prénom et téléphone-->
-<h1>Créez un compte</h1>
-<form method="POST">
-    <label for="nom">Nom</label>
-    <input name="nom" type="text"/>
-    <br/>
-    <label for="prenom">Prénom</label>
-    <input name="prenom" type="text"/>
-    <br/>
-    <label for="user">Nom d'utilisateur</label>
-    <input name="user" type="text"/>
-    <br/>
-    <label for="mail">Email</label>
-    <input name="mail" type="text" required/>
-    <br/>
-    <label for="tel" >Téléphonne</label>
-    <input name="tel" type="text"/>
-    <br/>
-    <label for="mdp">Mot de passe</label>
-    <input name="mdp" type="password" required/>
-    <br/>
-    <label for="mdp2">Saisir à nouveau le mot de passe</label>
-    <input name="mdp2" type="password" required/>
-    <br/>
-    <button type="submit">Créer</button>
-</form>
-    <p>Vous avez un compte ?</p>
-    <a href="pageConnexion.php" class="btn btn-creer">Se connecter</a>
+
+<link rel="stylesheet" href="cssCommun/pagecreationcompte.css">
+
+<main class="inscription-container">
+
+    <div class="form-card">
+        <h1>Créer un compte</h1>
+
+        <form method="POST">
+
+            <div class="input-group">
+                <label for="nom">Nom (optionnel)</label>
+                <input name="nom" type="text">
+            </div>
+
+            <div class="input-group">
+                <label for="prenom">Prénom (optionnel)</label>
+                <input name="prenom" type="text">
+            </div>
+
+            <div class="input-group">
+                <label for="mail">Email *</label>
+                <input name="mail" type="email" required>
+            </div>
+
+            <div class="input-group">
+                <label for="tel">Téléphone (optionnel)</label>
+                <input name="tel" type="text">
+            </div>
+
+            <div class="input-group">
+                <label for="mdp">Mot de passe *</label>
+                <input name="mdp" type="password" required>
+            </div>
+
+            <div class="input-group">
+                <label for="mdp2">Confirmer le mot de passe *</label>
+                <input name="mdp2" type="password" required>
+            </div>
+
+            <button type="submit" class="btn-submit">Créer mon compte</button>
+        </form>
+
+        <p class="login-text">Déjà un compte ? 
+            <a href="pageConnexion.php">Se connecter</a>
+        </p>
+    </div>
 
 </main>
-<?php 
 
-if(isset($_POST['mail'])){
-    if($_POST['mdp'] == $_POST['mdp2']){
-        inscription($connexion,$_POST['mail'],$_POST['mdp']);
-        $connected = verif_co($connexion,$_POST['mail'],$_POST['mdp']);
-        if($connected == true){
-            header('Location: index.php');
+<?php
+
+
+
+if (isset($_POST['mail'])) {
+
+    $mail = $_POST['mail'];
+    $mdp = $_POST['mdp'];
+    $mdp2 = $_POST['mdp2'];
+
+    // 1. Vérification correspondance
+    if ($mdp !== $mdp2) {
+        echo "<p class='error-msg'>Les mots de passe ne correspondent pas.</p>";
+        return;
+    }
+
+    // 2. Vérification complexité du mot de passe
+    $regex = "/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/";
+
+    if (!preg_match($regex, $mdp)) {
+        echo "<p class='error-msg'>
+         Le mot de passe doit contenir :
+        <br>- 8 caractères minimum
+        <br>- 1 majuscule
+        <br>- 1 minuscule
+        <br>- 1 chiffre
+        <br>- 1 caractère spécial
+        </p>";
+        return;
+    }
+
+    try {
+        // 3. Création du compte (rôle = client automatiquement)
+        inscription($connexion, $mail, $mdp);
+
+        // 4. Connexion automatique
+        $connected = verif_co($connexion, $mail, $mdp);
+
+        if ($connected === true) {
+            header("Location: index.php");
             exit();
         }
-    }
-    else {
-        echo "Mot de passe Invalide";
+
+    } catch (Exception $e) {
+        echo "<p class='error-msg'>Erreur : " . $e->getMessage() . "</p>";
     }
 }
 
-
-include "../footer.php"?>
+include "../footer.php";
+?>

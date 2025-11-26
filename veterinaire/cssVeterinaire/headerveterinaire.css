@@ -1,0 +1,171 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f0f8ff;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: linear-gradient(135deg, #2a7da6 0%, #1f5d7a 100%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 80px;
+}
+
+/* ===== LOGO ===== */
+.logo {
+    height: 60px;
+    width: auto;
+    transition: transform 0.3s;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+/* ===== MENU NAVIGATION ===== */
+.menu {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.menu ul {
+    list-style: none;
+    display: flex;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li {
+    margin: 0;
+}
+
+.menu a {
+    display: block;
+    padding: 12px 24px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    border-radius: 25px;
+    transition: all 0.3s;
+    position: relative;
+}
+
+.menu a:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.menu a:active {
+    transform: translateY(0);
+}
+
+/* ===== BOUTON DÉCONNEXION ===== */
+.deconnexion {
+    display: flex;
+    align-items: center;
+}
+
+.btn-deconnexion {
+    padding: 10px 25px;
+    background-color: white;
+    color: #2a7da6;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 14px;
+    border: 2px solid white;
+    transition: all 0.3s;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-deconnexion:hover {
+    background-color: transparent;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-deconnexion:active {
+    transform: translateY(0);
+}
+
+/* ===== CONTENU PRINCIPAL ===== */
+.contenu {
+    width: 100%;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: calc(100vh - 80px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 968px) {
+    nav {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .logo {
+        height: 50px;
+    }
+
+    .menu ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .menu a {
+        padding: 10px 18px;
+        font-size: 14px;
+    }
+
+    .deconnexion {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-deconnexion {
+        width: 100%;
+        max-width: 300px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu ul {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .menu a {
+        width: 100%;
+        text-align: center;
+    }
+}

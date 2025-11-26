@@ -1,0 +1,98 @@
+/* ---- GLOBAL ---- */
+body {
+    background: #e6f6ff;
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+}
+
+/* ---- CONTAINER ---- */
+.inscription-container {
+    display: flex;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+/* ---- CARD ---- */
+.form-card {
+    background: white;
+    padding: 40px;
+    border-radius: 18px;
+    width: 450px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.form-card h1 {
+    text-align: center;
+    color: #0077b6;
+    margin-bottom: 25px;
+}
+
+/* ---- INPUTS ---- */
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #003049;
+    font-size: 14px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #b0c4d8;
+    background: #f7fbff;
+    font-size: 15px;
+    transition: 0.2s ease;
+}
+
+.input-group input:focus {
+    border-color: #0077b6;
+    box-shadow: 0 0 5px rgba(0, 119, 182, 0.3);
+}
+
+/* ---- BUTTON ---- */
+.btn-submit {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: #0096c7;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.25s;
+}
+
+.btn-submit:hover {
+    background: #0077b6;
+}
+
+/* ---- LOGIN LINK ---- */
+.login-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.login-text a {
+    color: #0096c7;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.login-text a:hover {
+    text-decoration: underline;
+}
+
+/* ---- ERROR MESSAGE ---- */
+.error-msg {
+    text-align: center;
+    margin-top: 15px;
+    color: #d00000;
+    font-weight: bold;
+}

@@ -1,0 +1,165 @@
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f0f8ff;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin: 30px 0;
+    font-size: 2em;
+}
+
+.filtres {
+    background-color: white;
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 1000px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.filtres form {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.filtres fieldset {
+    flex: 1;
+    min-width: 220px;
+    border: 1px solid #d0e8f2;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.filtres legend {
+    color: #2a7da6;
+    font-weight: bold;
+    padding: 0 10px;
+}
+
+.filtres label {
+    display: block;
+    margin: 10px 0;
+    cursor: pointer;
+    color: #555;
+}
+
+.filtres input[type="radio"] {
+    margin-right: 10px;
+}
+
+.filtres select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.btn-reset {
+    padding: 10px 20px;
+    background-color: white;
+    color: #2a7da6;
+    text-decoration: none;
+    border-radius: 5px;
+    border: 2px solid #2a7da6;
+    align-self: flex-end;
+}
+
+.btn-reset:hover {
+    background-color: #2a7da6;
+    color: white;
+}
+
+.liste-rdv {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.carte-rdv {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    border-left: 4px solid #2a7da6;
+}
+
+.carte-rdv.terminé {
+    border-left-color: #999;
+}
+
+.carte-rdv.annulé {
+    border-left-color: #c74444;
+}
+
+.rdv-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.rdv-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 1.3em;
+}
+
+.statut-badge {
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 0.85em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.statut-badge.prévu {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.statut-badge.terminé {
+    background-color: #e2e3e5;
+    color: #383d41;
+}
+
+.statut-badge.annulé {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.rdv-info, .info-animal, .info-proprietaire {
+    margin: 15px 0;
+}
+
+.rdv-info p, .info-animal p, .info-proprietaire p {
+    margin: 8px 0;
+    color: #555;
+}
+
+.info-animal, .info-proprietaire {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+}
+
+.info-animal h4, .info-proprietaire h4 {
+    color: #2a7da6;
+    margin-bottom: 10px;
+    font-size: 1em;
+}
+
+.aucun-resultat {
+    text-align: center;
+    color: #999;
+    font-size: 1.1em;
+    margin: 50px 0;
+}

@@ -45,12 +45,12 @@ try {
     }
 
     function verif_other_info(PDO $connexion,$mail){
-        $sql = "SELECT a.nom, a.prenom, a.telephone, a.email FROM Utilisateur as a WHERE a.email = :mail";
+        $sql = "SELECT a.id_utilisateur, a.nom, a.prenom, a.telephone, a.email FROM Utilisateur as a WHERE a.email = :mail";
         $stmt = $connexion->prepare($sql);
         $stmt->bindValue(":mail", $mail,PDO::PARAM_STR);
         $stmt->execute();
         $info = $stmt->fetch(PDO::FETCH_ASSOC);
-        if($info['nom'] != null){
+        if($info['nom'] !== null){
             $_SESSION['User_Name'] = $info['nom'];
         }
         if($info['prenom'] != null){
@@ -60,6 +60,7 @@ try {
             $_SESSION['User_phone'] = $info['telephone'];
         }
         $_SESSION['User_Mail'] = $info['email'];
+        $_SESSION['User_ID'] = $info['id_utilisateur'];
     }
 
 }catch (Exception $e ){

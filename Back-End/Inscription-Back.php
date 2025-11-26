@@ -10,6 +10,30 @@ try {
         return $stmt->fetch(PDO::FETCH_ASSOC); // returns array or false
     }
 
+    function setTel($connexion, $mail, $tel){
+        $sql = "UPDATE Utilisateur SET telephone = :tel WHERE email = :mail";
+        $stmt = $connexion->prepare($sql);
+        $stmt->bindValue(":tel",$tel,PDO::PARAM_STR);
+        $stmt->bindValue(":mail",$mail,PDO::PARAM_STR);
+        $stmt->execute();
+    }
+
+    function setPrenom($connexion, $mail, $prenom){
+        $sql = "UPDATE Utilisateur SET prenom = :prenom WHERE email = :mail";
+        $stmt = $connexion->prepare($sql);
+        $stmt->bindValue(":prenom",$prenom,PDO::PARAM_STR);
+        $stmt->bindValue(":mail",$mail,PDO::PARAM_STR);
+        $stmt->execute();
+    }
+
+    function setNom($connexion, $mail, $nom){
+        $sql = "UPDATE Utilisateur SET nom = :nom WHERE email = :mail";
+        $stmt = $connexion->prepare($sql);
+        $stmt->bindValue(":nom",$nom,PDO::PARAM_STR);
+        $stmt->bindValue(":mail",$mail,PDO::PARAM_STR);
+        $stmt->execute();
+    }
+
     function inscription(PDO $connexion, $email, $mdp) {
         $UsedMail = usedMail($connexion, $email);
         if ($UsedMail !== false) {

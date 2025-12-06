@@ -21,14 +21,16 @@ if (empty($_SESSION['Role']) || $_SESSION['Role'] != "veterinaire") {
 <header>
     <nav>
         <a href="index.php">
-            <img src="../imageSite/logo.png" class="logo" alt="Logo Clinique Vétérinaire">
+            <img src="../imageSite/logo.png" class="logo" alt="Logo Clinique">
         </a>
         
         <section class="menu">
             <ul>
-                <li><a href="pagelisteanimeau.php">Voir les animaux</a></li>
+                <li><a href="index.php">Tableau de bord</a></li>
+                <li><a href="pagelisteanimeau.php">Animaux</a></li>
                 <li><a href="pageprochainrdv.php">Mon agenda</a></li>
-                <li><a href="pagedisponibilité.php">Mes disponibilités</a></li>
+                <li><a href="pagedisponibilité.php">Disponibilités</a></li>
+                <li><a href="pagePrendreRDV.php">Prendre RDV</a></li>
             </ul>
         </section>
         

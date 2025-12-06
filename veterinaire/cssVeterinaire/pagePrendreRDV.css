@@ -1,0 +1,75 @@
+h1 { text-align: center; color: #2a7da6; margin: 20px 0; }
+h2 { color: #2a7da6; margin-bottom: 15px; font-size: 1.1em; border-bottom: 2px solid #f0f8ff; padding-bottom: 10px; }
+
+.message-success {
+    background: #d4edda;
+    color: #155724;
+    padding: 15px 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+.message-success a { color: #155724; font-weight: bold; }
+
+.prise-rdv {
+    max-width: 800px;
+    margin: 0 auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.etape {
+    margin-bottom: 25px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid #eee;
+}
+
+.etape select, .etape textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+.etape select:focus, .etape textarea:focus { border-color: #2a7da6; outline: none; }
+
+.etape label { display: block; margin-bottom: 8px; color: #666; font-weight: 600; }
+
+.choix-creneau { margin-top: 20px; }
+.liste-creneaux { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.btn-creneau {
+    padding: 12px 20px;
+    background: #f0f8ff;
+    border: 2px solid #d0e8f2;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.95em;
+    transition: all 0.3s;
+}
+.btn-creneau:hover { background: #e0f0fa; border-color: #2a7da6; }
+.btn-creneau.selected { background: #2a7da6; color: white; border-color: #2a7da6; }
+
+.no-creneau { color: #999; font-style: italic; }
+
+.resume { background: #f8f9fa; padding: 20px; border-radius: 10px; border: none; }
+.recap { margin-bottom: 20px; }
+.recap p { margin: 8px 0; color: #555; }
+.recap strong { color: #333; }
+
+.btn-confirmer {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+.btn-confirmer:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(39,174,96,0.3); }

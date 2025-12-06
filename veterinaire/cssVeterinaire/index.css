@@ -1,148 +1,116 @@
-body {
-    font-family: 'Montserrat', sans-serif;
-    background-color: #f0f8ff;
-    margin: 0;
-    padding: 0;
-}
+h1 { text-align: center; color: #2a7da6; margin: 30px 0; font-size: 1.8em; }
+h2 { color: #333; margin: 20px 0 15px; font-size: 1.4em; }
 
-h1 {
-    text-align: center;
-    color: #333;
-    margin: 30px 0;
-    font-size: 2em;
-}
-
-h2 {
-    color: #333;
-    margin: 30px 0 20px 0;
-    font-size: 1.5em;
-    text-align: center;
-}
-
-/* Statistiques */
 .statistiques {
-    max-width: 1000px;
-    margin: 30px auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
-    padding: 0 20px;
+    margin-bottom: 40px;
 }
 
 .carte-stat {
-    background-color: white;
-    padding: 30px;
-    border-radius: 10px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
     text-align: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    border: 2px solid #d0e8f2;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    border-top: 4px solid #2a7da6;
 }
-
-.carte-stat h3 {
-    margin: 0 0 15px 0;
-    font-size: 1.1em;
-    color: #555;
-}
-
-.carte-stat .nombre {
-    font-size: 2.5em;
-    font-weight: bold;
-    margin: 15px 0;
-    color: #2a7da6;
-}
+.carte-stat h3 { color: #666; font-size: 0.95em; margin-bottom: 10px; }
+.carte-stat .nombre { font-size: 2.5em; font-weight: bold; color: #2a7da6; margin: 10px 0; }
+.carte-stat .icone { font-size: 2.5em; margin: 10px 0; }
+.carte-action { border-top-color: #27ae60; }
+.carte-action .btn-action { background-color: #27ae60; border-color: #27ae60; }
 
 .btn-stat {
     display: inline-block;
-    padding: 10px 25px;
-    background-color: white;
+    padding: 8px 20px;
+    background: white;
     color: #2a7da6;
     text-decoration: none;
-    border-radius: 25px;
+    border-radius: 20px;
     border: 2px solid #2a7da6;
+    font-size: 0.9em;
     transition: all 0.3s;
 }
+.btn-stat:hover { background: #2a7da6; color: white; }
 
-.btn-stat:hover {
-    background-color: #2a7da6;
-    color: white;
+/* CALENDRIER */
+.calendrier-section { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); margin-bottom: 30px; }
+.calendrier-section h2 { text-align: center; margin-bottom: 15px; }
+
+.nav-calendrier { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; }
+.btn-nav {
+    padding: 8px 15px;
+    background: #f0f8ff;
+    color: #2a7da6;
+    text-decoration: none;
+    border-radius: 5px;
+    border: 1px solid #d0e8f2;
+    transition: all 0.3s;
 }
+.btn-nav:hover { background: #2a7da6; color: white; }
 
-/* Prochains rendez-vous */
-.prochains-rdv {
-    max-width: 1000px;
-    margin: 50px auto;
-    padding: 0 20px;
+.calendrier {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
 }
-
-.carte-rdv-mini {
-    background-color: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+.jour-header { text-align: center; font-weight: bold; color: #666; padding: 10px; font-size: 0.85em; }
+.jour {
+    aspect-ratio: 1;
     display: flex;
-    gap: 20px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f9f9f9;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    font-size: 0.95em;
+    transition: all 0.2s;
+    position: relative;
+}
+.jour:hover { background: #e8f4fc; transform: scale(1.05); }
+.jour.vide { background: transparent; }
+.jour.aujourdhui { background: #2a7da6; color: white; font-weight: bold; }
+.jour.avec-rdv { border: 2px solid #27ae60; }
+.badge-rdv {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    background: #27ae60;
+    color: white;
+    font-size: 0.7em;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* RDV AUJOURD'HUI */
+.rdv-aujourdhui { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+.liste-rdv-mini { display: flex; flex-direction: column; gap: 10px; }
+.rdv-mini {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr 1fr;
+    gap: 15px;
+    padding: 12px 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
     align-items: center;
     border-left: 4px solid #2a7da6;
 }
+.rdv-mini .heure { font-weight: bold; color: #2a7da6; }
+.rdv-mini .animal { font-weight: 600; }
+.rdv-mini .client { color: #666; }
+.rdv-mini .motif { color: #888; font-size: 0.9em; }
 
-.rdv-date {
-    background-color: #2a7da6;
-    color: white;
-    padding: 15px;
+.aucun-rdv { text-align: center; color: #999; padding: 30px; }
+
+.message-success {
+    background: #d4edda;
+    color: #155724;
+    padding: 15px 20px;
     border-radius: 8px;
+    margin-bottom: 20px;
     text-align: center;
-    min-width: 70px;
-}
-
-.rdv-date .jour {
-    display: block;
-    font-size: 2em;
-    font-weight: bold;
-}
-
-.rdv-date .mois {
-    display: block;
-    font-size: 0.9em;
-    text-transform: uppercase;
-}
-
-.rdv-info {
-    flex: 1;
-}
-
-.rdv-info h3 {
-    color: #333;
-    margin: 0 0 10px 0;
-    font-size: 1.2em;
-}
-
-.rdv-info p {
-    margin: 5px 0;
-    color: #666;
-}
-
-.voir-plus {
-    text-align: center;
-    margin-top: 20px;
-}
-
-.voir-plus a {
-    color: #2a7da6;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.voir-plus a:hover {
-    text-decoration: underline;
-}
-
-.aucun-resultat {
-    text-align: center;
-    color: #999;
-    font-size: 1.1em;
-    margin: 40px 0;
-    padding: 30px;
-    background-color: white;
-    border-radius: 10px;
 }

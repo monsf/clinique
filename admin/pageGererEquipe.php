@@ -69,8 +69,8 @@ $veterinaires = getInfosVeterinaire($connexion);
             <input type="text" name="specialisation"
             value="<?php echo $specialisations[0]['specialisation'] ?? 'Non spécifié'; ?>">
             <button type="submit" class="btn-specialisation" name="btnSpecialisation" value="<?= $vet['id_utilisateur']; ?>">
-    Changer
-</button>
+            Changer
+            </button>
         </form> 
         </section> <?php
             
@@ -78,7 +78,7 @@ $veterinaires = getInfosVeterinaire($connexion);
     ?>
     </section>
 
-    <section class="ajout">
+<section class="ajout">
 <h2>Ajouter un vétérinaire</h2>
 
     <?php if (!empty($erreurAjout)) : ?>

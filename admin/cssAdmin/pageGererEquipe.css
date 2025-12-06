@@ -1,0 +1,101 @@
+.bloc {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 40px 20px;
+
+    /* léger fond général */
+}
+
+/* Bloc info et ajout identiques */
+.info,
+.ajout {
+    background-color: #ffffff;
+    /* fond blanc */
+    border-radius: 30px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    padding: 40px 30px;
+    flex: 1;
+    min-width: 320px;
+    max-width: 500px;
+}
+
+/* Chaque vétérinaire individuel */
+.vet-info {
+    background-color: #f9f9f9;
+    border-radius: 25px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #e0e0e0;
+}
+
+/* Formulaires */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cccccc;
+    border-radius: 25px;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: #4a90a4;
+}
+
+button[type="submit"],
+.btn-specialisation {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: transparent;
+    border: 2px solid #000000;
+    border-radius: 25px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+button[type="submit"]:hover,
+.btn-specialisation:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+
+/* Titres */
+h1,
+h2 {
+    text-align: center;
+    font-weight: bold;
+    color: #333333;
+}
+
+h1 {
+    margin-bottom: 40px;
+    font-size: 32px;
+}
+
+h2 {
+    margin-bottom: 30px;
+    font-size: 26px;
+}
+
+/* Responsive */
+@media (max-widt

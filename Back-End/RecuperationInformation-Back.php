@@ -92,6 +92,16 @@ function getInfosRDV(PDO $conn, ?int $id_vet = null, ?string $statut = null): ar
         return $vet;
     }
 
+    function getInfosVeterinaireParID(PDO $conn, $id_veterinaire): array {
+        $sql = "SELECT  * FROM Utilisateur u
+        WHERE lower(role)='veterinaire' AND id_utilisateur= :id_utilisateur;";
+        $stmt = $conn->prepare($sql);
+        $stmt->bindValue(':id_utilisateur', $id_veterinaire, PDO::PARAM_INT);
+        $stmt->execute();
+        $vet = $stmt->fetch(PDO::FETCH_ASSOC);
+        return $vet;
+    }
+
     function CreeOuMajSpecialisation(PDO $conn, int $id_veterinaire, string $specialisation): bool {
 
     $sql = "SELECT id_specialisation FROM Specialisation_Veterinaire 

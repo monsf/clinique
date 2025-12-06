@@ -26,6 +26,7 @@ header {
     padding: 20px 10px;
     display: flex;
     flex-direction: column;
+    position: sticky;
 }
 
 nav {
@@ -38,7 +39,7 @@ nav {
 nav {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    height: 100vh;
 }
 
 /* Pousse la déconnexion tout en bas */

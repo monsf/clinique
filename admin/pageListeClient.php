@@ -16,15 +16,17 @@ require_once "../Back-End/pdo.php";
             echo "
             <h2>{$c['nom']} {$c['prenom']}</h2>";
             $infosAnimal = getInfosAnimalParProp($connexion,$c['id_utilisateur']);
+            
             ?><h4>Ses animaux</h4><?php
             foreach ($infosAnimal as $a) {
+                $vetInfos = getInfosVeterinaireParID($connexion, $a['id_veterinaire']);
                 if(!empty($a)) {
             ?><section> <?php
             
             echo "
 
             <p>{$a['espece']} {$a['race']} {$a['nom']}<p>
-            <p>Suivis par Docteur {$a['id_veterinaire']}</p>";
+            <p>Suivis par Docteur {$vetInfos['nom']} {$vetInfos['prenom']}</p>";
 
                 }
             ?></section> <?php

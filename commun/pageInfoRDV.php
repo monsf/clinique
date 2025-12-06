@@ -67,7 +67,7 @@ if(isset($_POST['Envoie'])){
     $_SESSION['User_phone'] = $_POST['tel'];
     
     $id_rdv = save_rdv($connexion,$_POST['listeMotif'], $_POST['commentaire'], $creneau);
-    header("Location: pageConfirmation.php?id_rdv=" . $id_rdv);
+    header("Location: pageInfoAnimalRDV.php?id_rdv=" . $id_rdv);
 }
 ?>
 

@@ -129,9 +129,23 @@ CREATE TABLE Notification (
 );
 
 
+CREATE TABLE IF NOT EXISTS Motif_Consultation (
+    id_motif INT AUTO_INCREMENT PRIMARY KEY,
+    nom_motif VARCHAR(150) NOT NULL,
+    duree_estimee INT DEFAULT 30 COMMENT 'Durée estimée en minutes'
+);
+
+
+
+-- Ajout la granularité aux disponibilité
+ALTER TABLE Disponibilite_Veterinaire ADD COLUMN granularite INT DEFAULT 30 COMMENT 'Durée en minutes (15, 30, 45, 60)';
+
 
 
 -- Réactivation des vérif
 SET FOREIGN_KEY_CHECKS = 1;
+
+
+
 
 

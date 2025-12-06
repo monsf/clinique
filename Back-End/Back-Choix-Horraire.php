@@ -5,7 +5,7 @@ require_once "pdo.php";
 
 function getFreeDay(PDO $connexion, int $id_vet_concerned){
     setlocale(LC_TIME, 'fr_FR.UTF-8');
-    $sql = "SELECT DISTINCT dv.date_dispo FROM  Disponibilite_Veterinaire AS dv WHERE dv.id_veterinaire = :idveto";
+    $sql = "SELECT DISTINCT dv.date_dispo FROM  Disponibilite_Veterinaire AS dv WHERE dv.id_veterinaire = :idveto AND dv.est_disponible = 1" ;
     $stmt = $connexion->prepare($sql);
     $stmt ->bindValue(":idveto", $id_vet_concerned,PDO::PARAM_INT);
     $stmt -> execute();
@@ -44,7 +44,7 @@ function unformatDate(string $date){
 }
 
 function getFreeTime(PDO $connexion, int $id_vet_concerned, String $date_concerned){
-    $sql= "SELECT id_disponibilite, heure_debut, heure_fin FROM Disponibilite_Veterinaire as dv where id_veterinaire = :id_vet_concerned AND date_dispo = :date_dispo";
+    $sql= "SELECT id_disponibilite, heure_debut, heure_fin FROM Disponibilite_Veterinaire as dv where id_veterinaire = :id_vet_concerned AND date_dispo = :date_dispo AND est_disponible = 1";
     $stmt = $connexion->prepare($sql);
     $stmt->bindValue(":id_vet_concerned",$id_vet_concerned,PDO::PARAM_INT);
     $stmt->bindValue(":date_dispo", $date_concerned, PDO::PARAM_STR);

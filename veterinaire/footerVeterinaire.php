@@ -1,7 +1,7 @@
 </main>
-</section>
-<footer class="footer-vet">
-    <p>© 2025 Clinique Vétérinaire - Espace Professionnel</p>
+
+<footer class="vet-footer">
+    <p>© 2025 Clinique vétérinaire — Espace professionnel</p>
 </footer>
 </body>
 </html>

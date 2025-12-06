@@ -12,31 +12,28 @@ if (empty($_SESSION['Role']) || $_SESSION['Role'] != "veterinaire") {
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="cssVeterinaire/headerVeterinaire.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
-    <title>Clinique Vétérinaire - Espace Vétérinaire</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="cssVeterinaire/layoutVet.css">
+    <title>Clinique vétérinaire - Espace vétérinaire</title>
 </head>
 <body>
-<section class="contenu">
-<header>
-    <nav>
-        <a href="index.php">
-            <img src="../imageSite/logo.png" class="logo" alt="Logo Clinique">
+<header class="vet-header">
+    <div class="vet-header-inner">
+        <a href="index.php" class="logo-zone">
+            <img src="../imageSite/logo.png" alt="Clinique vétérinaire" class="logo-img">
+            <span class="logo-text">Espace vétérinaire</span>
         </a>
-        
-        <section class="menu">
-            <ul>
-                <li><a href="index.php">Tableau de bord</a></li>
-                <li><a href="pagelisteanimeau.php">Animaux</a></li>
-                <li><a href="pageprochainrdv.php">Mon agenda</a></li>
-                <li><a href="pagedisponibilité.php">Disponibilités</a></li>
-                <li><a href="pagePrendreRDV.php">Prendre RDV</a></li>
-            </ul>
-        </section>
-        
-        <section class="deconnexion">
-            <a href="../commun/deconnexion.php" class="btn-deconnexion">Déconnexion</a>
-        </section>
-    </nav>
+
+        <nav class="vet-nav">
+            <a href="index.php">Tableau de bord</a>
+            <a href="pagelisteanimeau.php">Animaux</a>
+            <a href="pageprochainrdv.php">Mon agenda</a>
+            <a href="pagedisponibilité.php">Disponibilités</a>
+            <a href="pagePrendreRDV.php">Prendre RDV</a>
+        </nav>
+
+        <a href="../commun/deconnexion.php" class="btn-logout">Déconnexion</a>
+    </div>
 </header>
-<main>
+
+<main class="vet-main">

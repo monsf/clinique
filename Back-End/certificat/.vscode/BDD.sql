@@ -129,7 +129,7 @@ CREATE TABLE Notification (
 );
 
 
-CREATE TABLE IF NOT EXISTS Motif_Consultation (
+CREATE TABLE Motif_Consultation (
     id_motif INT AUTO_INCREMENT PRIMARY KEY,
     nom_motif VARCHAR(150) NOT NULL,
     duree_estimee INT DEFAULT 30 COMMENT 'Durée estimée en minutes'

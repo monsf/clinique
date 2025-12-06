@@ -6,236 +6,248 @@ require_once "../Back-End/RecuperationInformation-Back.php";
 
 $id_veterinaire = getInfosUtilisateurMail($connexion, $_SESSION['User_Mail'])['id_utilisateur'];
 
-// Traitement du formulaire
-if (isset($_POST['creer_rdv'])) {
-    $id_animal = (int)$_POST['animal'];
-    $date = $_POST['date'];
-    $heure = $_POST['heure'];
+// Traitement formulaire
+if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['creer_rdv'])) {
+    $client_type = $_POST['client_type'];
+    
+    // Nouveau client ?
+    if ($client_type == 'nouveau') {
+        $nom = $_POST['nouveau_nom'];
+        $prenom = $_POST['nouveau_prenom'];
+        $email = $_POST['nouveau_email'];
+        $telephone = $_POST['nouveau_telephone'] ?? '';
+        
+        // Créer l'utilisateur
+        $sql = "INSERT INTO Utilisateur (nom, prenom, email, telephone, mot_de_passe, role) VALUES (:nom, :prenom, :email, :tel, :mdp, 'client')";
+        $stmt = $connexion->prepare($sql);
+        $stmt->bindValue(':nom', $nom);
+        $stmt->bindValue(':prenom', $prenom);
+        $stmt->bindValue(':email', $email);
+        $stmt->bindValue(':tel', $telephone);
+        $stmt->bindValue(':mdp', password_hash('temp123', PASSWORD_DEFAULT));
+        $stmt->execute();
+        $id_client = $connexion->lastInsertId();
+        
+        // Créer l'animal
+        $animal_nom = $_POST['animal_nom'];
+        $animal_espece = $_POST['animal_espece'];
+        $sql = "INSERT INTO Animal (nom, espece, id_proprietaire, id_veterinaire) VALUES (:nom, :espece, :prop, :vet)";
+        $stmt = $connexion->prepare($sql);
+        $stmt->bindValue(':nom', $animal_nom);
+        $stmt->bindValue(':espece', $animal_espece);
+        $stmt->bindValue(':prop', $id_client, PDO::PARAM_INT);
+        $stmt->bindValue(':vet', $id_veterinaire, PDO::PARAM_INT);
+        $stmt->execute();
+        $id_animal = $connexion->lastInsertId();
+    } else {
+        $id_animal = (int)$_POST['animal'];
+    }
+    
+    $date = $_POST['date_rdv'];
+    $heure = $_POST['heure_rdv'];
     $motif = $_POST['motif'];
-    $commentaire = isset($_POST['commentaire']) ? $_POST['commentaire'] : '';
+    $commentaire = $_POST['commentaire'] ?? '';
     
-    $id_rdv = creerRDVParVeterinaire($connexion, $id_veterinaire, $id_animal, $date, $heure, $motif, $commentaire);
+    creerRDVParVeterinaire($connexion, $id_veterinaire, $id_animal, $date, $heure, $motif, $commentaire);
     
-    header('Location: pagePrendreRDV.php?msg=success&id=' . $id_rdv);
+    header('Location: pagePrendreRDV.php?success=1');
     exit();
 }
 
-// Récupérer les clients et leurs animaux
+// AJAX
+if (isset($_GET['ajax'])) {
+    header('Content-Type: application/json');
+    if ($_GET['ajax'] == 'animaux' && isset($_GET['client_id'])) {
+        echo json_encode(getAnimauxClient($connexion, (int)$_GET['client_id']));
+    }
+    exit();
+}
+
 $clients = getAllClients($connexion);
-$motifs = getMotifs($connexion);
-
-// Récupérer les disponibilités pour le calendrier
 $disponibilites = getDisponibilitesVeterinaire($connexion, $id_veterinaire);
-
-// AJAX : Récupérer les animaux d'un client
-if (isset($_GET['ajax']) && $_GET['ajax'] == 'animaux' && isset($_GET['client_id'])) {
-    header('Content-Type: application/json');
-    $animaux = getAnimauxClient($connexion, (int)$_GET['client_id']);
-    echo json_encode($animaux);
-    exit();
-}
-
-// AJAX : Récupérer les créneaux d'une disponibilité
-if (isset($_GET['ajax']) && $_GET['ajax'] == 'creneaux' && isset($_GET['dispo_id'])) {
-    header('Content-Type: application/json');
-    $creneaux = getCreneauxDisponibles($connexion, (int)$_GET['dispo_id']);
-    echo json_encode($creneaux);
-    exit();
-}
 ?>
-
 <link rel="stylesheet" href="cssVeterinaire/pagePrendreRDV.css">
 
 <h1>Prendre un rendez-vous</h1>
 
-<?php if (isset($_GET['msg']) && $_GET['msg'] == 'success') { ?>
-    <section class="message-success">
-        ✅ Rendez-vous créé avec succès ! 
-        <a href="pageprochainrdv.php">Voir l'agenda</a>
-    </section>
+<?php if (isset($_GET['success'])) { ?>
+<div class="message-success">✅ Rendez-vous créé avec succès ! <a href="pageprochainrdv.php">Voir l'agenda</a></div>
 <?php } ?>
 
-<section class="prise-rdv">
-    <form method="POST" action="" id="formRDV">
+<div class="form-container">
+    <form method="POST" id="formRDV">
         
-        <!-- ÉTAPE 1 : SÉLECTION DU CLIENT -->
-        <section class="etape">
-            <h2>1. Sélectionner le client</h2>
-            <select name="client" id="selectClient" required>
-                <option value="">-- Choisir un client --</option>
-                <?php foreach ($clients as $client) { ?>
-                    <option value="<?php echo $client['id_utilisateur']; ?>">
-                        <?php echo htmlspecialchars($client['nom'] . ' ' . $client['prenom'] . ' (' . $client['email'] . ')'); ?>
-                    </option>
-                <?php } ?>
-            </select>
-        </section>
+        <!-- TYPE DE CLIENT -->
+        <div class="form-section">
+            <h2>1. Type de client</h2>
+            <div class="client-type-selector">
+                <label class="type-option">
+                    <input type="radio" name="client_type" value="existant" checked onchange="toggleClientType()">
+                    <span class="type-box">
+                        <span class="type-icon">👤</span>
+                        <span class="type-label">Client existant</span>
+                    </span>
+                </label>
+                <label class="type-option">
+                    <input type="radio" name="client_type" value="nouveau" onchange="toggleClientType()">
+                    <span class="type-box">
+                        <span class="type-icon">➕</span>
+                        <span class="type-label">Nouveau client</span>
+                    </span>
+                </label>
+            </div>
+        </div>
         
-        <!-- ÉTAPE 2 : SÉLECTION DE L'ANIMAL -->
-        <section class="etape" id="etapeAnimal" style="display:none;">
-            <h2>2. Sélectionner l'animal</h2>
-            <select name="animal" id="selectAnimal" required>
-                <option value="">-- Choisir un animal --</option>
-            </select>
-        </section>
+        <!-- CLIENT EXISTANT -->
+        <div class="form-section" id="sectionExistant">
+            <h2>2. Sélectionner le client et l'animal</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Client</label>
+                    <select name="client" id="selectClient" onchange="chargerAnimaux()">
+                        <option value="">-- Choisir un client --</option>
+                        <?php foreach ($clients as $c) { ?>
+                        <option value="<?php echo $c['id_utilisateur']; ?>"><?php echo htmlspecialchars($c['nom'] . ' ' . $c['prenom'] . ' (' . $c['email'] . ')'); ?></option>
+                        <?php } ?>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Animal</label>
+                    <select name="animal" id="selectAnimal">
+                        <option value="">-- Choisir d'abord un client --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
         
-        <!-- ÉTAPE 3 : DATE ET HEURE -->
-        <section class="etape" id="etapeDate" style="display:none;">
-            <h2>3. Date et heure</h2>
+        <!-- NOUVEAU CLIENT -->
+        <div class="form-section" id="sectionNouveau" style="display:none;">
+            <h2>2. Informations du nouveau client</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nom *</label>
+                    <input type="text" name="nouveau_nom" placeholder="Nom">
+                </div>
+                <div class="form-group">
+                    <label>Prénom *</label>
+                    <input type="text" name="nouveau_prenom" placeholder="Prénom">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" name="nouveau_email" placeholder="email@exemple.com">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" name="nouveau_telephone" placeholder="06 00 00 00 00">
+                </div>
+            </div>
+            <h3>Informations de l'animal</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Nom de l'animal *</label>
+                    <input type="text" name="animal_nom" placeholder="Nom de l'animal">
+                </div>
+                <div class="form-group">
+                    <label>Espèce *</label>
+                    <select name="animal_espece">
+                        <option value="Chien">Chien</option>
+                        <option value="Chat">Chat</option>
+                        <option value="Oiseau">Oiseau</option>
+                        <option value="Rongeur">Rongeur</option>
+                        <option value="Reptile">Reptile</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- DATE ET HEURE -->
+        <div class="form-section">
+            <h2>3. Date et heure du rendez-vous</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" name="date_rdv" id="dateRDV" min="<?php echo date('Y-m-d'); ?>" required>
+                </div>
+                <div class="form-group">
+                    <label>Heure *</label>
+                    <input type="time" name="heure_rdv" id="heureRDV" required>
+                </div>
+            </div>
             
-            <section class="choix-date">
-                <label for="selectDispo">Choisir une disponibilité :</label>
-                <select id="selectDispo">
-                    <option value="">-- Sélectionner une date --</option>
-                    <?php foreach ($disponibilites as $dispo) { 
-                        if ($dispo['est_disponible']) {
-                            $date_obj = new DateTime($dispo['date_dispo']);
+            <?php if (count($disponibilites) > 0) { ?>
+            <div class="dispos-rapides">
+                <p>📅 Disponibilités rapides :</p>
+                <div class="dispos-list">
+                    <?php foreach (array_slice($disponibilites, 0, 5) as $d) { 
+                        $dateObj = new DateTime($d['date_dispo']);
                     ?>
-                        <option value="<?php echo $dispo['id_disponibilite']; ?>" 
-                                data-date="<?php echo $dispo['date_dispo']; ?>">
-                            <?php echo $date_obj->format('d/m/Y') . ' (' . substr($dispo['heure_debut'], 0, 5) . ' - ' . substr($dispo['heure_fin'], 0, 5) . ')'; ?>
-                        </option>
-                    <?php } } ?>
-                </select>
-            </section>
-            
-            <section class="choix-creneau" id="choixCreneau" style="display:none;">
-                <label>Choisir un créneau :</label>
-                <section class="liste-creneaux" id="listeCreneaux">
-                    <!-- Créneaux chargés dynamiquement -->
-                </section>
-            </section>
-            
-            <input type="hidden" name="date" id="inputDate">
-            <input type="hidden" name="heure" id="inputHeure">
-        </section>
+                    <button type="button" class="dispo-btn" onclick="setDateTime('<?php echo $d['date_dispo']; ?>', '<?php echo substr($d['heure_debut'], 0, 5); ?>')">
+                        <?php echo $dateObj->format('d/m'); ?> à <?php echo substr($d['heure_debut'], 0, 5); ?>
+                    </button>
+                    <?php } ?>
+                </div>
+            </div>
+            <?php } ?>
+        </div>
         
-        <!-- ÉTAPE 4 : MOTIF -->
-        <section class="etape" id="etapeMotif" style="display:none;">
+        <!-- MOTIF -->
+        <div class="form-section">
             <h2>4. Motif de la consultation</h2>
-            <select name="motif" id="selectMotif" required>
-                <option value="">-- Choisir un motif --</option>
-                <?php foreach ($motifs as $motif) { ?>
-                    <option value="<?php echo htmlspecialchars($motif['nom_motif']); ?>">
-                        <?php echo htmlspecialchars($motif['nom_motif']); ?>
-                    </option>
-                <?php } ?>
-                <option value="Autre">Autre</option>
-            </select>
-            
-            <label for="commentaire">Commentaire (optionnel) :</label>
-            <textarea name="commentaire" id="commentaire" rows="3" placeholder="Notes supplémentaires..."></textarea>
-        </section>
+            <div class="form-group">
+                <label>Motif *</label>
+                <select name="motif" required>
+                    <option value="">-- Choisir --</option>
+                    <option value="Consultation générale">Consultation générale</option>
+                    <option value="Vaccination">Vaccination</option>
+                    <option value="Chirurgie">Chirurgie</option>
+                    <option value="Urgence">Urgence</option>
+                    <option value="Suivi">Suivi</option>
+                    <option value="Autre">Autre</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Commentaire</label>
+                <textarea name="commentaire" rows="3" placeholder="Notes supplémentaires..."></textarea>
+            </div>
+        </div>
         
-        <!-- RÉSUMÉ ET VALIDATION -->
-        <section class="etape resume" id="etapeResume" style="display:none;">
-            <h2>5. Résumé du rendez-vous</h2>
-            <section class="recap">
-                <p><strong>Client :</strong> <span id="recapClient">-</span></p>
-                <p><strong>Animal :</strong> <span id="recapAnimal">-</span></p>
-                <p><strong>Date :</strong> <span id="recapDate">-</span></p>
-                <p><strong>Heure :</strong> <span id="recapHeure">-</span></p>
-                <p><strong>Motif :</strong> <span id="recapMotif">-</span></p>
-            </section>
-            
-            <button type="submit" name="creer_rdv" class="btn btn-confirmer">✓ Confirmer le rendez-vous</button>
-        </section>
-        
+        <button type="submit" name="creer_rdv" class="btn-submit">✓ Créer le rendez-vous</button>
     </form>
-</section>
+</div>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    const selectClient = document.getElementById('selectClient');
+function toggleClientType() {
+    const type = document.querySelector('input[name="client_type"]:checked').value;
+    document.getElementById('sectionExistant').style.display = type === 'existant' ? 'block' : 'none';
+    document.getElementById('sectionNouveau').style.display = type === 'nouveau' ? 'block' : 'none';
+}
+
+function chargerAnimaux() {
+    const clientId = document.getElementById('selectClient').value;
     const selectAnimal = document.getElementById('selectAnimal');
-    const selectDispo = document.getElementById('selectDispo');
-    const selectMotif = document.getElementById('selectMotif');
     
-    const etapeAnimal = document.getElementById('etapeAnimal');
-    const etapeDate = document.getElementById('etapeDate');
-    const etapeMotif = document.getElementById('etapeMotif');
-    const etapeResume = document.getElementById('etapeResume');
+    if (!clientId) {
+        selectAnimal.innerHTML = '<option value="">-- Choisir d\'abord un client --</option>';
+        return;
+    }
     
-    const choixCreneau = document.getElementById('choixCreneau');
-    const listeCreneaux = document.getElementById('listeCreneaux');
-    
-    const inputDate = document.getElementById('inputDate');
-    const inputHeure = document.getElementById('inputHeure');
-    
-    // Quand on sélectionne un client
-    selectClient.addEventListener('change', function() {
-        if (this.value) {
-            fetch('?ajax=animaux&client_id=' + this.value)
-                .then(response => response.json())
-                .then(data => {
-                    selectAnimal.innerHTML = '<option value="">-- Choisir un animal --</option>';
-                    data.forEach(animal => {
-                        selectAnimal.innerHTML += `<option value="${animal.id_animal}">${animal.nom} (${animal.espece || 'Non spécifié'})</option>`;
-                    });
-                    etapeAnimal.style.display = 'block';
-                    document.getElementById('recapClient').textContent = selectClient.options[selectClient.selectedIndex].text;
-                });
-        } else {
-            etapeAnimal.style.display = 'none';
-        }
-    });
-    
-    // Quand on sélectionne un animal
-    selectAnimal.addEventListener('change', function() {
-        if (this.value) {
-            etapeDate.style.display = 'block';
-            document.getElementById('recapAnimal').textContent = selectAnimal.options[selectAnimal.selectedIndex].text;
-        }
-    });
-    
-    // Quand on sélectionne une disponibilité
-    selectDispo.addEventListener('change', function() {
-        if (this.value) {
-            fetch('?ajax=creneaux&dispo_id=' + this.value)
-                .then(response => response.json())
-                .then(data => {
-                    listeCreneaux.innerHTML = '';
-                    if (data.length === 0) {
-                        listeCreneaux.innerHTML = '<p class="no-creneau">Aucun créneau disponible</p>';
-                    } else {
-                        data.forEach(creneau => {
-                            listeCreneaux.innerHTML += `
-                                <button type="button" class="btn-creneau" 
-                                        data-date="${selectDispo.options[selectDispo.selectedIndex].dataset.date}"
-                                        data-heure="${creneau.heure_debut}">
-                                    ${creneau.heure_debut} - ${creneau.heure_fin}
-                                </button>`;
-                        });
-                        
-                        // Ajouter les événements sur les créneaux
-                        document.querySelectorAll('.btn-creneau').forEach(btn => {
-                            btn.addEventListener('click', function() {
-                                document.querySelectorAll('.btn-creneau').forEach(b => b.classList.remove('selected'));
-                                this.classList.add('selected');
-                                inputDate.value = this.dataset.date;
-                                inputHeure.value = this.dataset.heure;
-                                
-                                const dateObj = new Date(this.dataset.date);
-                                document.getElementById('recapDate').textContent = dateObj.toLocaleDateString('fr-FR');
-                                document.getElementById('recapHeure').textContent = this.dataset.heure;
-                                
-                                etapeMotif.style.display = 'block';
-                            });
-                        });
-                    }
-                    choixCreneau.style.display = 'block';
-                });
-        }
-    });
-    
-    // Quand on sélectionne un motif
-    selectMotif.addEventListener('change', function() {
-        if (this.value && inputDate.value && inputHeure.value) {
-            document.getElementById('recapMotif').textContent = this.value;
-            etapeResume.style.display = 'block';
-        }
-    });
-});
+    fetch('?ajax=animaux&client_id=' + clientId)
+        .then(r => r.json())
+        .then(data => {
+            selectAnimal.innerHTML = '<option value="">-- Choisir un animal --</option>';
+            data.forEach(a => {
+                selectAnimal.innerHTML += `<option value="${a.id_animal}">${a.nom} (${a.espece || 'N/A'})</option>`;
+            });
+        });
+}
+
+function setDateTime(date, heure) {
+    document.getElementById('dateRDV').value = date;
+    document.getElementById('heureRDV').value = heure;
+}
 </script>
 
 <?php include "footerVeterinaire.php"; ?>

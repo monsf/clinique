@@ -1,101 +1,225 @@
-.bloc {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 30px;
-    flex-wrap: wrap;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 40px 20px;
+/* pageGererEquipe.css */
 
-    /* léger fond général */
+/* TITRES */
+h1 {
+    text-align: center;
+    color: #2a7da6;
+    margin: 30px 0;
+    font-size: 1.8em;
 }
 
-/* Bloc info et ajout identiques */
-.info,
-.ajout {
-    background-color: #ffffff;
-    /* fond blanc */
-    border-radius: 30px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-    padding: 40px 30px;
-    flex: 1;
-    min-width: 320px;
-    max-width: 500px;
+h2 {
+    color: #333;
+    margin: 20px 0 10px;
+    font-size: 1.5em;
 }
 
-/* Chaque vétérinaire individuel */
-.vet-info {
-    background-color: #f9f9f9;
-    border-radius: 25px;
+h3,
+h4 {
+    color: #555;
+    margin: 15px 0 5px;
+    font-size: 1.2em;
+}
+
+/* CONTENEUR PRINCIPAL */
+main.gerer-equipe {
+    max-width: 1200px;
+    margin: 0 auto;
     padding: 20px;
-    margin-bottom: 20px;
-    border: 1px solid #e0e0e0;
+    min-height: calc(100vh - 150px);
 }
 
-/* Formulaires */
-form {
+/* BLOC GLOBAL */
+.bloc {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    /* Liste vétérinaires + ajout */
+    gap: 30px;
+    align-items: start;
+    /* Important pour que l’ajout reste en haut */
+}
+
+/* LISTE DES VÉTÉRINAIRES */
+.info {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+}
+
+.vet-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.vet-info p {
+    font-weight: 600;
+    color: #2a7da6;
+    margin-bottom: 5px;
+}
+
+.vet-info form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.vet-info input[type="text"] {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 0.95em;
+    transition: border 0.3s;
+}
+
+.vet-info input[type="text"]:focus {
+    border-color: #2a7da6;
+    outline: none;
+}
+
+.btn-specialisation {
+    background-color: #2a7da6;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-specialisation:hover {
+    background-color: #1f5c86;
+}
+
+/* FORMULAIRE D’AJOUT */
+.ajout {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
     display: flex;
     flex-direction: column;
     gap: 15px;
 }
 
-input[type="text"],
-input[type="email"],
-input[type="password"] {
-    width: 100%;
-    padding: 12px 15px;
-    border: 1px solid #cccccc;
-    border-radius: 25px;
-    font-size: 15px;
+.ajout form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ajout label {
+    font-weight: 600;
+    color: #333;
+}
+
+.ajout input {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 0.95em;
+    transition: border 0.3s;
+}
+
+.ajout input:focus {
+    border-color: #2a7da6;
     outline: none;
-    transition: border-color 0.3s;
-    box-sizing: border-box;
 }
 
-input[type="text"]:focus,
-input[type="email"]:focus,
-input[type="password"]:focus {
-    border-color: #4a90a4;
-}
-
-button[type="submit"],
-.btn-specialisation {
-    width: 100%;
-    padding: 12px;
+.ajout button {
     margin-top: 10px;
-    background-color: transparent;
-    border: 2px solid #000000;
+    background-color: #2a7da6;
+    color: white;
+    border: none;
+    padding: 10px 20px;
     border-radius: 25px;
-    font-size: 16px;
-    font-weight: 500;
+    font-weight: 700;
     cursor: pointer;
     transition: all 0.3s;
 }
 
-button[type="submit"]:hover,
-.btn-specialisation:hover {
-    background-color: #000000;
-    color: #ffffff;
+.ajout button:hover {
+    background-color: #1f5c86;
 }
 
-/* Titres */
-h1,
-h2 {
+/* ERREUR AJOUT */
+.ajout p {
+    color: red;
+    font-weight: 600;
     text-align: center;
+}
+
+/* Filtre vétérinaire */
+.filtre-veterinaire {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filtre-veterinaire label {
     font-weight: bold;
-    color: #333333;
+    font-size: 0.95rem;
 }
 
-h1 {
-    margin-bottom: 40px;
-    font-size: 32px;
+.filtre-veterinaire select {
+    padding: 5px 10px;
+    font-size: 0.95rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    cursor: pointer;
 }
 
-h2 {
-    margin-bottom: 30px;
-    font-size: 26px;
+.filtre-veterinaire select:focus {
+    outline: none;
+    border-color: #007BFF;
 }
 
-/* Responsive */
-@media (max-widt
+.filtre-veterinaire button {
+    padding: 5px 10px;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #007BFF;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.filtre-veterinaire button:hover {
+    background-color: #0056b3;
+}
+
+/* Pour mobile : on empile les éléments */
+@media (max-width: 600px) {
+    .filtre-veterinaire {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filtre-veterinaire select,
+    .filtre-veterinaire button {
+        width: 100%;
+    }
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .bloc {
+        grid-template-columns: 1fr;
+        /* Bloc empilé sur petit écran */
+    }
+}
+
+@media (max-width: 480px) {
+    .vet-info form {
+        flex-direction: column;
+    }
+}

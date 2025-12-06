@@ -14,7 +14,7 @@ header('Location: ../commun/index.php');
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="cssAdmin/headerAdmin.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
-    <title>Clinique Vétérinaire</title>
+    <title>Clinique Vétérinaire - Espace Administrateur</title>
   </head>
         <body>
 
@@ -28,10 +28,11 @@ header('Location: ../commun/index.php');
 
             <section class="menu"> 
                 <ul>
-                    <li><a href="index.php">Tous les rendez vous</a></li>
+                    <li><a href="index.php">Tableau de bord</a></li>
+                    <li><a href="pageCalendrier.php">Calendrier</a></li>
                     <li><a href="pageGererEquipe.php">Gérer l'équipe</a></li>
                     <li><a href="pageGererBoutique.php">Gérer la boutique</a></li>
-                    <li><a href="pageListeClient.php">Voir les clients</a></li>
+                    <li><a href="pageListeClient.php">Clients</a></li>
                 </ul>
             </section>
 

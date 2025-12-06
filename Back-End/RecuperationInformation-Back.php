@@ -143,5 +143,63 @@ function getInfosRDV(PDO $conn, ?int $id_vet = null, ?string $statut = null): ar
     ]);
 }
 
+function getAllVeterinaires(PDO $conn): array {
+    $sql = "SELECT id_utilisateur, nom, prenom, email, telephone 
+            FROM Utilisateur 
+            WHERE LOWER(role) = 'veterinaire' 
+            ORDER BY nom ASC, prenom ASC";
+
+    $stmt = $conn->query($sql);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getAllProduits(PDO $conn) {
+    $sql = "SELECT * FROM Produit ORDER BY nom ASC";
+    $stmt = $conn->query($sql);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getProduitById(PDO $connn, $id) {
+    $stmt = $conn->prepare("SELECT * FROM Produit WHERE id = :id");
+    $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+function ajouterProduit(PDO $conn, $nom, $description, $prix, $stock, $categorie) {
+    $stmt = $conn->prepare("
+        INSERT INTO Produit (nom, description, prix, stock, categorie) 
+        VALUES (:nom, :description, :prix, :stock, :categorie)
+    ");
+    $stmt->bindValue(':nom', $nom, PDO::PARAM_STR);
+    $stmt->bindValue(':description', $description, PDO::PARAM_STR);
+    $stmt->bindValue(':prix', $prix);
+    $stmt->bindValue(':categorie', $categorie, PDO::PARAM_STR);
+    $stmt->bindValue(':stock', $stock, PDO::PARAM_INT);
+
+    return $stmt->execute();
+}
+
+function modifierProduit(PDO $conn, $id, $nom, $description, $prix, $categorie, $stock) {
+    $stmt = $conn->prepare("
+        UPDATE Produit
+        SET nom = :nom, description = :description, prix = :prix, categorie = :categorie, stock = :stock
+        WHERE id_produit = :id
+    ");
+    $stmt->bindValue(':nom', $nom, PDO::PARAM_STR);
+    $stmt->bindValue(':description', $description, PDO::PARAM_STR);
+    $stmt->bindValue(':prix', $prix);
+    $stmt->bindValue(':categorie', $categorie, PDO::PARAM_STR);
+    $stmt->bindValue(':stock', $stock, PDO::PARAM_INT);
+    $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+
+    return $stmt->execute();
+}
+
+function supprimerProduit(PDO $conn, $id) {
+    $stmt = $conn->prepare("DELETE FROM Produit WHERE id_produit = :id");
+    $stmt->bindValue(':id', $id, PDO::PARAM_INT);
+    return $stmt->execute();
+}
 
 ?>

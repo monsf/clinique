@@ -1,34 +1,225 @@
-.bloc {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
+/* TITRES */
+h1 {
+    text-align: center;
+    color: #2a7da6;
+    margin: 30px 0;
+    font-size: 1.8em;
+}
+
+h2 {
+    color: #333;
+    margin: 20px 0 15px;
+    font-size: 1.4em;
+}
+
+/* STATISTIQUES */
+.statistiques {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
     gap: 20px;
-    flex-wrap: wrap;
-    /* peut rester pour responsive */
-    width: 100%;
-    box-sizing: border-box;
-    margin-bottom: 50px;
+    margin-bottom: 40px;
 }
 
-/* Bloc principal des rendez-vous */
-.rdv {
-    flex: 1;
-    /* occupe un espace égal avec l'autre bloc */
-    min-width: 300px;
-    /* empêche que ça devienne trop petit en mobile */
-    border: 1px solid black;
-    padding: 20px;
-    border-radius: 15px;
-    background-color: white;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+.carte-stat {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid #2a7da6;
+    transition: transform 0.2s;
 }
 
-/* Chaque rendez-vous à l'intérieur */
-.rdv-info {
-    border: 1px solid black;
-    padding: 15px;
-    border-radius: 10px;
-    background-color: #f9f9f9;
+.carte-stat:hover {
+    transform: translateY(-5px);
+}
+
+.carte-stat h3 {
+    color: #666;
+    font-size: 0.95em;
+    margin-bottom: 10px;
+}
+
+.carte-stat .nombre {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #2a7da6;
+    margin: 10px 0;
+}
+
+.btn-stat {
+    display: inline-block;
+    padding: 8px 20px;
+    background: white;
+    color: #2a7da6;
+    text-decoration: none;
+    border-radius: 20px;
+    border: 2px solid #2a7da6;
+    font-size: 0.9em;
+    transition: all 0.3s;
+}
+
+.btn-stat:hover {
+    background: #2a7da6;
+    color: white;
+}
+
+/* CALENDRIER */
+.calendrier-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+}
+
+.calendrier-section h2 {
+    text-align: center;
     margin-bottom: 15px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.nav-calendrier {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.btn-nav {
+    padding: 8px 15px;
+    background: #f0f8ff;
+    color: #2a7da6;
+    text-decoration: none;
+    border-radius: 5px;
+    border: 1px solid #d0e8f2;
+    transition: all 0.3s;
+}
+
+.btn-nav:hover {
+    background: #2a7da6;
+    color: white;
+}
+
+.calendrier {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.jour-header {
+    text-align: center;
+    font-weight: bold;
+    color: #666;
+    padding: 10px;
+    font-size: 0.85em;
+}
+
+.jour {
+    aspect-ratio: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f9f9f9;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #333;
+    font-size: 0.95em;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.jour:hover {
+    background: #e8f4fc;
+    transform: scale(1.05);
+}
+
+.jour.vide {
+    background: transparent;
+}
+
+.jour.aujourdhui {
+    background: #2a7da6;
+    color: white;
+    font-weight: bold;
+}
+
+.jour.avec-rdv {
+    border: 2px solid #27ae60;
+}
+
+.badge-rdv {
+    position: absolute;
+    bottom: 3px;
+    right: 3px;
+    background: #27ae60;
+    color: white;
+    font-size: 0.7em;
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+/* RDV DU JOUR */
+.rdv-aujourdhui {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+}
+
+.liste-rdv-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.rdv-mini {
+    display: grid;
+    grid-template-columns: 60px 1fr 1fr 1fr;
+    gap: 15px;
+    padding: 12px 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    align-items: center;
+    border-left: 4px solid #2a7da6;
+}
+
+.rdv-mini .heure {
+    font-weight: bold;
+    color: #2a7da6;
+}
+
+.rdv-mini .animal {
+    font-weight: 600;
+}
+
+.rdv-mini .client {
+    color: #666;
+}
+
+.rdv-mini .motif {
+    color: #888;
+    font-size: 0.9em;
+}
+
+.rdv-mini .vet {
+    color: #555;
+    font-size: 0.85em;
+}
+
+.aucun-rdv {
+    text-align: center;
+    color: #999;
+    padding: 30px;
+}
+
+/* MESSAGES */
+.message-success {
+    background: #d4edda;
+    color: #155724;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
 }

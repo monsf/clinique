@@ -1,0 +1,352 @@
+h1 {
+    text-align: center;
+    color: #2a7da6;
+    margin: 20px 0;
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.message-success {
+    background: #d4edda;
+    color: #155724;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* === LAYOUT 2 COLONNES === */
+.contenu-agenda {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 25px;
+}
+
+/* === COLONNE GAUCHE : CALENDRIER === */
+.colonne-calendrier {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.mini-calendrier {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.mini-calendrier h3 {
+    text-align: center;
+    color: #2a7da6;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+}
+
+.nav-cal {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.nav-cal a {
+    color: #2a7da6;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.nav-cal a:hover {
+    background: #f0f8ff;
+}
+
+.grille-cal {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+    text-align: center;
+}
+
+.grille-cal>span {
+    padding: 5px;
+    color: #666;
+    font-size: 0.8em;
+    font-weight: bold;
+}
+
+.grille-cal a {
+    padding: 8px 5px;
+    text-decoration: none;
+    color: #333;
+    border-radius: 5px;
+    font-size: 0.85em;
+    position: relative;
+    transition: all 0.2s;
+    display: block;
+}
+
+.grille-cal a:hover {
+    background: #e8f4fc;
+}
+
+.grille-cal a.aujourdhui {
+    background: #2a7da6;
+    color: white;
+    font-weight: bold;
+}
+
+.grille-cal a.selectionne {
+    background: #27ae60;
+    color: white;
+}
+
+.grille-cal a.avec-rdv {
+    font-weight: bold;
+}
+
+.grille-cal a .point {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5px;
+    height: 5px;
+    background: #e74c3c;
+    border-radius: 50%;
+}
+
+.grille-cal .vide {
+    visibility: hidden;
+}
+
+/* === FILTRES === */
+.filtres {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.filtres h3 {
+    color: #2a7da6;
+    margin-bottom: 15px;
+    font-size: 1em;
+}
+
+.filtres form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filtre-radio {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.filtre-radio:hover {
+    background: #f0f8ff;
+}
+
+.filtres label {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.filtres select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 0.9em;
+    width: 100%;
+}
+
+.btn-reset {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    background: #f0f8ff;
+    color: #2a7da6;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 10px;
+    transition: all 0.3s;
+    border: 1px solid #2a7da6;
+}
+
+.btn-reset:hover {
+    background: #2a7da6;
+    color: white;
+}
+
+/* === COLONNE DROITE : LISTE RDV === */
+.colonne-rdv {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.liste-rdv {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.carte-rdv {
+    display: grid;
+    grid-template-columns: 100px 1fr auto auto;
+    gap: 15px;
+    padding: 15px 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    align-items: center;
+    border-left: 4px solid #2a7da6;
+    transition: all 0.2s;
+}
+
+.carte-rdv:hover {
+    transform: translateX(5px);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.carte-rdv.statut-terminé {
+    border-left-color: #95a5a6;
+    opacity: 0.7;
+}
+
+.carte-rdv.statut-annulé {
+    border-left-color: #e74c3c;
+    opacity: 0.6;
+}
+
+.rdv-date-heure {
+    text-align: center;
+}
+
+.rdv-date-heure .date {
+    display: block;
+    font-weight: bold;
+    color: #333;
+    font-size: 0.9em;
+}
+
+.rdv-date-heure .heure {
+    display: block;
+    color: #2a7da6;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.rdv-details h4 {
+    color: #333;
+    margin: 0 0 5px;
+}
+
+.rdv-details p {
+    margin: 3px 0;
+    color: #666;
+    font-size: 0.9em;
+}
+
+.rdv-details .espece {
+    color: #888;
+}
+
+.rdv-statut {
+    text-align: center;
+}
+
+.badge-statut {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.75em;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.badge-statut.prévu {
+    background: #d4edda;
+    color: #155724;
+}
+
+.badge-statut.terminé {
+    background: #e2e3e5;
+    color: #383d41;
+}
+
+.badge-statut.annulé {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.rdv-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.btn-action {
+    padding: 6px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.8em;
+    transition: all 0.2s;
+    text-align: center;
+}
+
+.btn-terminer {
+    background: #27ae60;
+    color: white;
+}
+
+.btn-terminer:hover {
+    background: #229954;
+}
+
+.btn-annuler {
+    background: #e74c3c;
+    color: white;
+}
+
+.btn-annuler:hover {
+    background: #c0392b;
+}
+
+.aucun-resultat {
+    text-align: center;
+    color: #999;
+    padding: 40px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+    .contenu-agenda {
+        grid-template-columns: 1fr;
+    }
+
+    .carte-rdv {
+        grid-template-columns: 1fr;
+        text-align: left;
+        gap: 10px;
+    }
+
+    .rdv-date-heure {
+        text-align: left;
+        display: flex;
+        gap: 15px;
+    }
+
+    .rdv-actions {
+        flex-direction: row;
+    }
+}

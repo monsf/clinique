@@ -1,0 +1,15 @@
+.Card_Animal{
+    background-color: white;
+    border-radius: 20%;
+    padding: 2%;
+    width: calc(24.5%);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    margin: 2%;
+    text-align: center;
+}
+
+.Container-Animal{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}

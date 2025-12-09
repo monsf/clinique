@@ -34,7 +34,7 @@ if (isset($_SESSION['role'])) {
                     </a>
                     <section class="menu"> 
                     <ul>
-                        <li><a href="index.php">Accueil</a></li>
+                        <li><a href="../commun/index.php">Accueil</a></li>
 
                         <?php if (isset($_SESSION['role']) && $_SESSION['role']=='client') { ?>
 
@@ -51,7 +51,7 @@ if (isset($_SESSION['role'])) {
                         
                         <?php if (isset($_SESSION['role']) && $_SESSION['role']=='client') { ?>
 
-                        <a href="pageProfil.php" class="btn btn-profil">Profil</a>
+                        <a href="../client/pageProfil.php" class="btn btn-profil">Profil</a>
                         <a href="deconnexion.php" class="btn btn-deconnexion">Déconnexion</a>
 
                         <?php } else { ?>

@@ -2,7 +2,7 @@
 require_once __DIR__ . "/../pdo.php";
 
 function getAnimalOfUser(PDO $connexion){
-    $sql = "SELECT id_animal, nom, espece FROM Animal Where id_proprietaire = :id_proprio";
+    $sql = "SELECT id_animal, nom, espece, race FROM Animal Where id_proprietaire = :id_proprio";
     $stmt = $connexion->prepare($sql);
     $stmt ->bindValue(":id_proprio",$_SESSION['User_ID'], PDO::PARAM_INT);
     $stmt ->execute();
@@ -26,9 +26,9 @@ function renduAnimalOfUser(PDO $connexion){
         foreach ($animals as $animal){
             $nextappointment = getNextAppointment($connexion, $animal['id_animal']);
             if($nextappointment != null ){
-                echo "<div class=\"Card_Animal\"> <p>Nom : " . $animal['nom'] . "</p><br><p>Espece : " . $animal['espece'] . "</p><br><p>Prochain Rendez-vous : " . $nextappointment[0]['date_rdv'] . " " . $nextappointment[0]['heure_rdv'] . "</div>";
+                echo "<div class=\"Card_Animal\"> <p>Nom : " . $animal['nom'] . "</p><br><p>Espece : " . $animal['espece'] . "</p><br><p> Race : ".$animal['race']."</p><br><p>Prochain Rendez-vous : " . $nextappointment[0]['date_rdv'] . " " . $nextappointment[0]['heure_rdv'] . "</p></div>";
             } else {
-                echo "<div class=\"Card_Animal\"> <p>Nom : " . $animal['nom'] . "</p><br><p>Espece : " . $animal['espece'] . "</p><br><p>Prochain Rendez-vous : Pas de Rendez-vous prévu </div>";
+                echo "<div class=\"Card_Animal\"> <p>Nom : " . $animal['nom'] . "</p><br><p>Espece : " . $animal['espece'] . "</p><br><p> Race : ".$animal['race']."</p><br><p>Prochain Rendez-vous : Pas de Rendez-vous prévu </p></div>";
             }
         }
         echo '</div>';
@@ -37,6 +37,8 @@ function renduAnimalOfUser(PDO $connexion){
         header("Location: ../commun/pageConnexion.php");
     }
 }
+
+
 
 
 ?>

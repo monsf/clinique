@@ -24,7 +24,14 @@ require_once "../Back-End/pdo.php";
                         $vetInfos = getInfosVeterinaireParID($connexion, $animal['id_veterinaire']);
                     ?>
                         <div class="animal-card">
-                            <p><?= htmlspecialchars($animal['espece']) ?> <?= htmlspecialchars($animal['race']) ?> <?= htmlspecialchars($animal['nom']) ?></p>
+                            <p><?= htmlspecialchars($animal['espece']) ?>
+                             <?php if (isset($animal['race'])) {
+                                    echo $animal['race'];
+                                } else {
+                                    echo "Race non spécifié ";
+                                }
+                            ?> 
+                             <?= htmlspecialchars($animal['nom']) ?></p>
                             <p class="vet">Suivi par Dr <?= htmlspecialchars($vetInfos['nom']) ?> <?= htmlspecialchars($vetInfos['prenom']) ?></p>
                         </div>
                     <?php endforeach; ?>

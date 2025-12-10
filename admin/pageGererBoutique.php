@@ -1,20 +1,29 @@
-<?php
-require_once "headerAdmin.php";
+<?php require_once "headerAdmin.php";
 require_once "../Back-End/pdo.php";
 require_once "../Back-End/RecuperationInformation-Back.php";
+
+
+// Tableau avec TOUTES les catégories
+$categories = [
+    'Alimentation',
+    'Hygiène',
+    'Santé',
+    'Accessoires',
+    'Litière'
+];
 
 // Gestion des actions 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (isset($_POST['action'])) {
         if ($_POST['action'] === 'ajouter') {
             ajouterProduit(
-    $connexion,
-    $_POST['nom'],
-    $_POST['description'],
-    $_POST['prix'],
-    $_POST['stock'],     
-    $_POST['categorie']   
-);
+                $connexion,
+                $_POST['nom'],
+                $_POST['description'],
+                $_POST['prix'],
+                $_POST['stock'],     
+                $_POST['categorie']   
+            );
         } elseif ($_POST['action'] === 'modifier') {
             modifierProduit(
                 $connexion,
@@ -31,17 +40,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+
 // Récupérer tous les produits
 $produits = getAllProduits($connexion);
 
-// Récupérer les catégories pour filtre
-$categories = array_unique(array_column($produits, 'categorie'));
 
-// Filtrage
+// Filtrage par catégorie
 if (isset($_GET['categorie']) && $_GET['categorie'] !== '') {
     $produits = array_filter($produits, fn($p) => $p['categorie'] === $_GET['categorie']);
 }
 
+
+// Filtrage par stock
 if (isset($_GET['stock'])) {
     if ($_GET['stock'] === '0') {
         $produits = array_filter($produits, fn($p) => $p['stock'] == 0);
@@ -101,7 +111,15 @@ if (isset($_GET['stock'])) {
                             <td><input type="text" name="nom" value="<?php echo htmlspecialchars($p['nom']); ?>"></td>
                             <td><input type="text" name="description" value="<?php echo htmlspecialchars($p['description']); ?>"></td>
                             <td><input type="number" step="0.01" name="prix" value="<?php echo $p['prix']; ?>"></td>
-                            <td><input type="text" name="categorie" value="<?php echo htmlspecialchars($p['categorie']); ?>"></td>
+                            <td>
+                                <select name="categorie" required>
+                                    <?php foreach ($categories as $cat): ?>
+                                        <option value="<?php echo htmlspecialchars($cat); ?>" <?php if($p['categorie'] == $cat) echo 'selected'; ?>>
+                                            <?php echo htmlspecialchars($cat); ?>
+                                        </option>
+                                    <?php endforeach; ?>
+                                </select>
+                            </td>
                             <td><input type="number" name="stock" value="<?php echo $p['stock']; ?>"></td>
                             <td>
                                 <input type="hidden" name="id_produit" value="<?php echo $p['id_produit']; ?>">
@@ -134,7 +152,14 @@ if (isset($_GET['stock'])) {
         <input type="number" step="0.01" name="prix" required>
 
         <label>Catégorie</label>
-        <input type="text" name="categorie" required>
+        <select name="categorie" required>
+            <option value="">-- Sélectionner une catégorie --</option>
+            <?php foreach ($categories as $cat): ?>
+                <option value="<?php echo htmlspecialchars($cat); ?>">
+                    <?php echo htmlspecialchars($cat); ?>
+                </option>
+            <?php endforeach; ?>
+        </select>
 
         <label>Stock</label>
         <input type="number" name="stock" min="0" required>

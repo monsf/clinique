@@ -62,6 +62,8 @@ if (isset($_POST['mail'])) {
     $mail = $_POST['mail'];
     $mdp = $_POST['mdp'];
     $mdp2 = $_POST['mdp2'];
+    
+    
 
     // 1. Vérification correspondance
     if ($mdp !== $mdp2) {
@@ -87,6 +89,15 @@ if (isset($_POST['mail'])) {
     try {
         // 3. Création du compte (rôle = client automatiquement)
         inscription($connexion, $mail, $mdp);
+        if(isset($_POST['prenom']) !== false){
+            setPrenom($connexion,$mail,$_POST['prenom']);
+        }
+        if(isset($_POST['nom']) !== false){
+            setNom($connexion,$mail,$_POST['nom']);
+        }
+        if(isset($_POST['tel']) !== false){
+            setTel($connexion,$mail,$_POST['tel']);
+        }
 
         // 4. Connexion automatique
         $connected = verif_co($connexion, $mail, $mdp);

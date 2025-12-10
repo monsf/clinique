@@ -211,16 +211,35 @@ function getDisponibilitesVeterinaire(PDO $connexion, int $id_veterinaire) {
 }
 
 function ajouterDisponibilite(PDO $connexion, int $id_veterinaire, string $date, string $heure_debut, string $heure_fin, int $granularite = 30) {
-    $sql = "INSERT INTO Disponibilite_Veterinaire (id_veterinaire, date_dispo, heure_debut, heure_fin, est_disponible, granularite)
-            VALUES (:id_vet, :date_dispo, :heure_debut, :heure_fin, 1, :granularite)";
-    $stmt = $connexion->prepare($sql);
-    $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
-    $stmt->bindValue(':date_dispo', $date, PDO::PARAM_STR);
-    $stmt->bindValue(':heure_debut', $heure_debut, PDO::PARAM_STR);
-    $stmt->bindValue(':heure_fin', $heure_fin, PDO::PARAM_STR);
-    $stmt->bindValue(':granularite', $granularite, PDO::PARAM_INT);
-    $stmt->execute();
-    return $connexion->lastInsertId();
+    
+    // Convertir les heures en objets DateTime
+    $debut = new DateTime($date . ' ' . $heure_debut);
+    $fin = new DateTime($date . ' ' . $heure_fin);
+    
+    // Boucle pour créer un créneau pour chaque tranche de granularité
+    while ($debut < $fin) {
+        $creneau_fin = clone $debut;
+        $creneau_fin->modify("+{$granularite} minutes");
+        
+        // Ne pas dépasser l'heure de fin
+        if ($creneau_fin > $fin) {
+            $creneau_fin = $fin;
+        }
+        
+        // Insérer ce créneau dans la base de données
+        $sql = "INSERT INTO Disponibilite_Veterinaire (id_veterinaire, date_dispo, heure_debut, heure_fin, est_disponible, granularite)
+                VALUES (:id_vet, :date_dispo, :heure_debut, :heure_fin, 1, :granularite)";
+        $stmt = $connexion->prepare($sql);
+        $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
+        $stmt->bindValue(':date_dispo', $date, PDO::PARAM_STR);
+        $stmt->bindValue(':heure_debut', $debut->format('H:i:s'), PDO::PARAM_STR);
+        $stmt->bindValue(':heure_fin', $creneau_fin->format('H:i:s'), PDO::PARAM_STR);
+        $stmt->bindValue(':granularite', $granularite, PDO::PARAM_INT);
+        $stmt->execute();
+        
+        // Passer au créneau suivant
+        $debut->modify("+{$granularite} minutes");
+    }
 }
 
 function supprimerDisponibilite(PDO $connexion, int $id_disponibilite) {

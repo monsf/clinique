@@ -103,3 +103,8 @@
     border-radius: 15px;                   
     background-color: white;            
 }
+
+.serv a {
+    text-decoration: none; /* Enlève le soulignement */
+    color: black;          /* Enlève le bleu moche et met le texte en noir */
+}

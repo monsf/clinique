@@ -56,7 +56,7 @@ if (isset($_SESSION['role'])) {
         </section>
 
         <section class="serv">
-            <p>services 1</p>
+            <p><a href="../client/pageSuivis.php">Suivi de vos Animaux</a></p>
             <p>services 2</p>
             <p>services 3</p>
             <p>services 4</p>

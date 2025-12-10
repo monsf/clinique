@@ -1,0 +1,96 @@
+/* RESET GLOBAL */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    height: 100%;
+    font-family: 'Montserrat', sans-serif;
+    background: #e8f4fc;
+    color: #222;
+}
+
+/* LAYOUT PRINCIPAL */
+.vet-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: linear-gradient(135deg, #167aa8, #14557e);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+.vet-header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.logo-zone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+.logo-img { height: 46px; }
+.logo-text { color: #fff; font-weight: 600; font-size: 0.9rem; opacity: 0.9; }
+
+.vet-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+}
+.vet-nav a {
+    position: relative;
+    text-decoration: none;
+    color: #e6f4ff;
+    font-size: 0.95rem;
+    font-weight: 500;
+    padding: 8px 4px;
+}
+.vet-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 2px;
+    background: #ffdd55;
+    opacity: 0;
+    transform: scaleX(0.6);
+    transition: opacity 0.25s, transform 0.25s;
+}
+.vet-nav a:hover::after {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.btn-logout {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #ff6363;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.25s, transform 0.15s;
+}
+.btn-logout:hover {
+    background: #e14d4d;
+    transform: translateY(-1px);
+}
+
+.vet-main {
+    max-width: 1200px;
+    margin: 20px auto 30px;
+    padding: 0 20px 20px;
+    min-height: calc(100vh - 120px);
+}
+
+/* FOOTER */
+.vet-footer {
+    text-align: center;
+    padding: 15px 10px;
+    background: #14557e;
+    color: #cfe9ff;
+    font-size: 0.8rem;
+}

@@ -1,148 +1,164 @@
-body {
-    font-family: 'Montserrat', sans-serif;
-    background-color: #f0f8ff;
-    margin: 0;
-    padding: 0;
-}
+h1 { text-align: center; color: #2a7da6; margin: 20px 0 30px; font-size: 1.8em; }
 
-h1 {
-    text-align: center;
-    color: #333;
-    margin: 30px 0;
-    font-size: 2em;
-}
-
-h2 {
-    color: #333;
-    margin: 30px 0 20px 0;
-    font-size: 1.5em;
-    text-align: center;
-}
-
-/* Statistiques */
+/* STATISTIQUES */
 .statistiques {
-    max-width: 1000px;
-    margin: 30px auto;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-    padding: 0 20px;
+    margin-bottom: 30px;
 }
-
 .carte-stat {
-    background-color: white;
-    padding: 30px;
-    border-radius: 10px;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
     text-align: center;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    border: 2px solid #d0e8f2;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-top: 4px solid #2a7da6;
+    transition: transform 0.3s;
 }
-
-.carte-stat h3 {
-    margin: 0 0 15px 0;
-    font-size: 1.1em;
-    color: #555;
-}
-
-.carte-stat .nombre {
-    font-size: 2.5em;
-    font-weight: bold;
-    margin: 15px 0;
-    color: #2a7da6;
-}
-
+.carte-stat:hover { transform: translateY(-5px); }
+.carte-stat h3 { color: #666; font-size: 0.9em; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+.carte-stat .nombre { font-size: 3em; font-weight: bold; color: #2a7da6; margin: 10px 0; }
+.carte-stat .icone { font-size: 3em; margin: 10px 0; }
+.carte-action { border-top-color: #27ae60; }
 .btn-stat {
     display: inline-block;
     padding: 10px 25px;
-    background-color: white;
-    color: #2a7da6;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    color: white;
     text-decoration: none;
     border-radius: 25px;
-    border: 2px solid #2a7da6;
+    font-size: 0.85em;
+    font-weight: 600;
     transition: all 0.3s;
 }
+.btn-stat:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(42,125,166,0.3); }
+.btn-action { background: linear-gradient(135deg, #27ae60, #2ecc71) !important; }
 
-.btn-stat:hover {
-    background-color: #2a7da6;
-    color: white;
+/* CALENDRIER SEMAINE */
+.calendrier-semaine {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
 }
-
-/* Prochains rendez-vous */
-.prochains-rdv {
-    max-width: 1000px;
-    margin: 50px auto;
-    padding: 0 20px;
-}
-
-.carte-rdv-mini {
-    background-color: white;
-    padding: 20px;
-    margin-bottom: 15px;
-    border-radius: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+.cal-header {
     display: flex;
-    gap: 20px;
+    justify-content: space-between;
     align-items: center;
-    border-left: 4px solid #2a7da6;
-}
-
-.rdv-date {
-    background-color: #2a7da6;
+    padding: 20px 25px;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
     color: white;
-    padding: 15px;
-    border-radius: 8px;
-    text-align: center;
-    min-width: 70px;
 }
-
-.rdv-date .jour {
-    display: block;
-    font-size: 2em;
-    font-weight: bold;
-}
-
-.rdv-date .mois {
-    display: block;
-    font-size: 0.9em;
-    text-transform: uppercase;
-}
-
-.rdv-info {
-    flex: 1;
-}
-
-.rdv-info h3 {
-    color: #333;
-    margin: 0 0 10px 0;
-    font-size: 1.2em;
-}
-
-.rdv-info p {
-    margin: 5px 0;
-    color: #666;
-}
-
-.voir-plus {
-    text-align: center;
-    margin-top: 20px;
-}
-
-.voir-plus a {
-    color: #2a7da6;
+.cal-header h2 { margin: 0; font-size: 1.3em; }
+.btn-nav {
+    padding: 8px 15px;
+    background: rgba(255,255,255,0.2);
+    color: white;
     text-decoration: none;
-    font-weight: bold;
+    border-radius: 20px;
+    font-size: 0.85em;
+    transition: all 0.3s;
 }
+.btn-nav:hover { background: rgba(255,255,255,0.3); }
 
-.voir-plus a:hover {
-    text-decoration: underline;
+.cal-grille {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    min-height: 400px;
 }
+.jour-colonne {
+    border-right: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+.jour-colonne:last-child { border-right: none; }
+.jour-colonne.aujourdhui { background: #f0f8ff; }
 
-.aucun-resultat {
+.jour-header {
+    padding: 15px 10px;
     text-align: center;
-    color: #999;
-    font-size: 1.1em;
-    margin: 40px 0;
+    background: #f8f9fa;
+    border-bottom: 2px solid #eee;
+}
+.jour-header.header-aujourdhui {
+    background: #2a7da6;
+    color: white;
+}
+.jour-nom { display: block; font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+.jour-num { display: block; font-size: 1.5em; font-weight: bold; margin-top: 5px; }
+
+.jour-contenu {
+    flex: 1;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.rdv-bloc {
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 4px solid;
+}
+.rdv-bloc:hover { transform: scale(1.02); box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+.rdv-prevu { background: #e8f5e9; border-color: #27ae60; }
+.rdv-termine { background: #eceff1; border-color: #78909c; }
+.rdv-annule { background: #ffebee; border-color: #e74c3c; }
+
+.rdv-heure { display: block; font-weight: bold; font-size: 0.85em; color: #333; }
+.rdv-animal { display: block; font-size: 0.8em; color: #666; margin-top: 2px; }
+
+.aucun-rdv-jour { text-align: center; color: #ccc; padding: 20px; }
+
+/* MODAL */
+.modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+.modal-content {
+    background: white;
     padding: 30px;
-    background-color: white;
-    border-radius: 10px;
+    border-radius: 15px;
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+.close-modal {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 1.8em;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s;
+}
+.close-modal:hover { color: #333; }
+.modal-content h3 { margin: 0 0 20px; color: #2a7da6; }
+.modal-content p { margin: 10px 0; color: #555; }
+.badge { padding: 4px 12px; border-radius: 15px; font-size: 0.85em; font-weight: bold; }
+.badge-prevu { background: #d4edda; color: #155724; }
+.badge-termine { background: #e2e3e5; color: #383d41; }
+.badge-annule { background: #f8d7da; color: #721c24; }
+.modal-actions { margin-top: 20px; text-align: center; }
+.btn-modal {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #2a7da6;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+}
+
+@media (max-width: 900px) {
+    .statistiques { grid-template-columns: repeat(2, 1fr); }
+    .cal-grille { grid-template-columns: 1fr; }
+    .jour-colonne { border-right: none; border-bottom: 1px solid #eee; }
 }

@@ -2,37 +2,39 @@
 require_once "headerAdmin.php";
 require_once "../Back-End/RecuperationInformation-Back.php";
 require_once "../Back-End/pdo.php";
-
 ?>
-<link rel="stylesheet" href="cssCommun/pageConexion.css">
+
+<link rel="stylesheet" href="cssAdmin/pageListeClient.css">
 
 <h1>Tous les clients</h1>
-<section>
-    <h2>Clients</h2>
+
+<section class="clients-section">
     <?php
-    $client=getInfosClient($connexion);
-    foreach ($client as $c) {
-        ?> <section> <?php
-            echo "
-            <h2>{$c['nom']} {$c['prenom']}</h2>";
-            $infosAnimal = getInfosAnimalParProp($connexion,$c['id_utilisateur']);
-            ?><h4>Ses animaux</h4><?php
-            foreach ($infosAnimal as $a) {
-                if(!empty($a)) {
-            ?><section> <?php
+    $clients = getInfosClient($connexion);
+    foreach ($clients as $client): 
+        $infosAnimal = getInfosAnimalParProp($connexion, $client['id_utilisateur']);
+    ?>
+        <section class="carte-client">
+            <h2><?= htmlspecialchars($client['nom']) ?> <?= htmlspecialchars($client['prenom']) ?></h2>
             
-            echo "
-
-            <p>{$a['espece']} {$a['race']} {$a['nom']}<p>
-            <p>Suivis par Docteur {$a['id_veterinaire']}</p>";
-
-                }
-            ?></section> <?php
-        }
-    }
-        ?>
-
-    </section>
+            <?php if(!empty($infosAnimal)): ?>
+                <h4>Animaux</h4>
+                <div class="liste-animaux">
+                    <?php foreach($infosAnimal as $animal): 
+                        $vetInfos = getInfosVeterinaireParID($connexion, $animal['id_veterinaire']);
+                    ?>
+                        <div class="animal-card">
+                            <p><?= htmlspecialchars($animal['espece']) ?> <?= htmlspecialchars($animal['race']) ?> <?= htmlspecialchars($animal['nom']) ?></p>
+                            <p class="vet">Suivi par Dr <?= htmlspecialchars($vetInfos['nom']) ?> <?= htmlspecialchars($vetInfos['prenom']) ?></p>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php else: ?>
+                <p>Aucun animal enregistré</p>
+            <?php endif; ?>
+        </section>
+    <?php endforeach; ?>
+</section>
 
 <?php 
 include "footerAdmin.php";

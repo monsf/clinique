@@ -1,10 +1,7 @@
-<link rel="stylesheet" href="../footer.css">
 </main>
-<footer>
-    <a href="index.php">
-        <img src="../imageSite/logo.png" class="logo">
-    </a>
-    <p>© 2025 Clinique Vétérinaire. Tous droits réservés.</p>
+
+<footer class="vet-footer">
+    <p>© 2025 Clinique vétérinaire — Espace professionnel</p>
 </footer>
 </body>
 </html>

@@ -1,0 +1,104 @@
+/* pageListeClient.css */
+.clients-section {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+h1 {
+    text-align: center;
+    color: #2a7da6;
+    margin: 30px 0;
+    font-size: 1.8em;
+}
+
+/* TITRES */
+.clients-section h1 {
+    text-align: center;
+    color: #2a7da6;
+    margin: 30px 0;
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.clients-section h2 {
+    color: #333;
+    margin: 20px 0 10px;
+    font-size: 1.5em;
+}
+
+.clients-section h4 {
+    color: #555;
+    margin: 15px 0 5px;
+    font-size: 1.2em;
+}
+
+/* CARTE CLIENT */
+.clients-section .carte-client {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.clients-section .carte-client:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* NOM CLIENT */
+.clients-section .carte-client h2 {
+    color: #2a7da6;
+    margin-bottom: 10px;
+}
+
+/* LISTE ANIMAUX */
+.clients-section .liste-animaux {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.clients-section .animal-card {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.clients-section .animal-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.clients-section .animal-card p {
+    margin: 5px 0;
+    color: #555;
+}
+
+.clients-section .animal-card .vet {
+    font-weight: 600;
+    color: #2a7da6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .clients-section .liste-animaux {
+        grid-template-columns: 1fr;
+    }
+
+    .clients-section h1 {
+        font-size: 1.7em;
+    }
+
+    .clients-section h2 {
+        font-size: 1.3em;
+    }
+
+    .clients-section h4 {
+        font-size: 1em;
+    }
+}

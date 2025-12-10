@@ -1,171 +1,88 @@
-/* ===== RESET & BASE ===== */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
-    font-family: 'Montserrat', sans-serif;
-    background-color: #f0f8ff;
+    font-family: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #f3f7fb;
+    color: #222;
 }
 
-/* ===== HEADER ===== */
+/* HEADER */
 header {
-    background: linear-gradient(135deg, #2a7da6 0%, #1f5d7a 100%);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, #0b6079, #0f819f);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     position: sticky;
     top: 0;
-    z-index: 1000;
+    z-index: 100;
 }
 
 nav {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 12px 20px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    min-height: 80px;
+    justify-content: space-between;
+    gap: 24px;
 }
 
-/* ===== LOGO ===== */
 .logo {
-    height: 60px;
-    width: auto;
-    transition: transform 0.3s;
+    height: 50px;
 }
 
-.logo:hover {
-    transform: scale(1.05);
-}
-
-/* ===== MENU NAVIGATION ===== */
-.menu {
-    flex: 1;
-    display: flex;
-    justify-content: center;
-}
+.menu { flex: 1; }
 
 .menu ul {
     list-style: none;
     display: flex;
-    gap: 5px;
-    margin: 0;
-    padding: 0;
-}
-
-.menu li {
-    margin: 0;
+    justify-content: center;
+    gap: 16px;
 }
 
 .menu a {
-    display: block;
-    padding: 12px 24px;
-    color: white;
+    color: #e8f6fb;
     text-decoration: none;
     font-weight: 600;
-    font-size: 15px;
-    border-radius: 25px;
-    transition: all 0.3s;
-    position: relative;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    transition: background 0.2s, transform 0.1s;
 }
 
 .menu a:hover {
-    background-color: rgba(255, 255, 255, 0.15);
-    transform: translateY(-2px);
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-1px);
 }
 
-.menu a:active {
-    transform: translateY(0);
-}
-
-/* ===== BOUTON DÉCONNEXION ===== */
-.deconnexion {
-    display: flex;
-    align-items: center;
-}
-
-.btn-deconnexion {
-    padding: 10px 25px;
-    background-color: white;
-    color: #2a7da6;
+.deconnexion .btn-deconnexion {
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: none;
     text-decoration: none;
-    border-radius: 25px;
+    background: #ffffff;
+    color: #0b6079;
     font-weight: 700;
-    font-size: 14px;
-    border: 2px solid white;
-    transition: all 0.3s;
-    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    font-size: 0.85rem;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    transition: transform 0.1s, box-shadow 0.1s;
 }
 
-.btn-deconnexion:hover {
-    background-color: transparent;
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.2);
-}
-
-.btn-deconnexion:active {
-    transform: translateY(0);
-}
-
-/* ===== CONTENU PRINCIPAL ===== */
-.contenu {
-    width: 100%;
+.deconnexion .btn-deconnexion:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(0,0,0,0.2);
 }
 
 main {
     max-width: 1200px;
-    margin: 0 auto;
-    padding: 20px;
-    min-height: calc(100vh - 80px);
+    margin: 20px auto 40px;
+    padding: 0 16px;
+    min-height: calc(100vh - 140px);
 }
 
-/* ===== RESPONSIVE ===== */
-@media (max-width: 968px) {
-    nav {
-        flex-direction: column;
-        padding: 15px 20px;
-        gap: 15px;
-    }
-
-    .logo {
-        height: 50px;
-    }
-
-    .menu ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
-    }
-
-    .menu a {
-        padding: 10px 18px;
-        font-size: 14px;
-    }
-
-    .deconnexion {
-        width: 100%;
-        justify-content: center;
-    }
-
-    .btn-deconnexion {
-        width: 100%;
-        max-width: 300px;
-        text-align: center;
-    }
-}
-
-@media (max-width: 600px) {
-    .menu ul {
-        flex-direction: column;
-        width: 100%;
-        gap: 10px;
-    }
-
-    .menu a {
-        width: 100%;
-        text-align: center;
-    }
+/* FOOTER */
+.footer-vet {
+    background: #0b6079;
+    color: #cfe7f0;
+    text-align: center;
+    padding: 14px;
+    font-size: 0.8rem;
 }

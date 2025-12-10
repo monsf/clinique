@@ -50,7 +50,7 @@ function getMaladiesAnimal(PDO $connexion, int $id_animal) {
 }
 
 function getAllEspeces(PDO $connexion) {
-    $sql = "SELECT DISTINCT espece FROM Animal WHERE espece IS NOT NULL ORDER BY espece ASC";
+    $sql = "SELECT DISTINCT espece FROM Animal WHERE espece IS NOT NULL AND espece != '' ORDER BY espece ASC";
     $stmt = $connexion->prepare($sql);
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
@@ -66,8 +66,8 @@ function getAllMaladies(PDO $connexion) {
 // ===== FONCTIONS POUR LES RENDEZ-VOUS =====
 
 function getRDVByVeterinaire(PDO $connexion, int $id_veterinaire) {
-    $sql = "SELECT rv.*, a.nom AS animal_nom, a.espece, a.race,
-            u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom, u.email, u.telephone
+    $sql = "SELECT rv.*, a.nom AS animal_nom, a.espece, a.race, a.id_animal,
+            u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom, u.email, u.telephone, u.id_utilisateur AS id_proprietaire
             FROM Rendez_Vous rv
             INNER JOIN Animal a ON rv.id_animal = a.id_animal
             INNER JOIN Utilisateur u ON a.id_proprietaire = u.id_utilisateur
@@ -80,14 +80,14 @@ function getRDVByVeterinaire(PDO $connexion, int $id_veterinaire) {
 }
 
 function getRDVFuturs(PDO $connexion, int $id_veterinaire) {
-    $sql = "SELECT rv.*, a.nom AS animal_nom, a.espece, a.race,
-            u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom, u.email, u.telephone
+    $sql = "SELECT rv.*, a.nom AS animal_nom, a.espece, a.race, a.id_animal,
+            u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom, u.email, u.telephone, u.id_utilisateur AS id_proprietaire
             FROM Rendez_Vous rv
             INNER JOIN Animal a ON rv.id_animal = a.id_animal
             INNER JOIN Utilisateur u ON a.id_proprietaire = u.id_utilisateur
             WHERE rv.id_veterinaire = :id_vet 
             AND rv.statut = 'prévu'
-            AND rv.date_rdv >= CURDATE()
+            AND (rv.date_rdv > CURDATE() OR (rv.date_rdv = CURDATE() AND rv.heure_rdv >= CURTIME()))
             ORDER BY rv.date_rdv ASC, rv.heure_rdv ASC";
     $stmt = $connexion->prepare($sql);
     $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
@@ -96,8 +96,8 @@ function getRDVFuturs(PDO $connexion, int $id_veterinaire) {
 }
 
 function getRDVPasses(PDO $connexion, int $id_veterinaire) {
-    $sql = "SELECT rv.*, a.nom AS animal_nom, a.espece, a.race,
-            u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom, u.email, u.telephone
+    $sql = "SELECT rv.*, a.nom AS animal_nom, a.espece, a.race, a.id_animal,
+            u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom, u.email, u.telephone, u.id_utilisateur AS id_proprietaire
             FROM Rendez_Vous rv
             INNER JOIN Animal a ON rv.id_animal = a.id_animal
             INNER JOIN Utilisateur u ON a.id_proprietaire = u.id_utilisateur
@@ -125,6 +125,54 @@ function getRDVByAnimal(PDO $connexion, int $id_veterinaire, int $id_animal) {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+function getRDVByProprietaire(PDO $connexion, int $id_veterinaire, int $id_proprietaire) {
+    $sql = "SELECT rv.*, a.nom AS animal_nom, a.espece, a.race,
+            u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom, u.email, u.telephone
+            FROM Rendez_Vous rv
+            INNER JOIN Animal a ON rv.id_animal = a.id_animal
+            INNER JOIN Utilisateur u ON a.id_proprietaire = u.id_utilisateur
+            WHERE rv.id_veterinaire = :id_vet AND u.id_utilisateur = :id_prop
+            ORDER BY rv.date_rdv DESC, rv.heure_rdv DESC";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
+    $stmt->bindValue(':id_prop', $id_proprietaire, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getRDVByDate(PDO $connexion, int $id_veterinaire, string $date) {
+    $sql = "SELECT rv.*, a.nom AS animal_nom, a.espece, a.race,
+            u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom, u.email, u.telephone
+            FROM Rendez_Vous rv
+            INNER JOIN Animal a ON rv.id_animal = a.id_animal
+            INNER JOIN Utilisateur u ON a.id_proprietaire = u.id_utilisateur
+            WHERE rv.id_veterinaire = :id_vet AND rv.date_rdv = :date_rdv
+            ORDER BY rv.heure_rdv ASC";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
+    $stmt->bindValue(':date_rdv', $date, PDO::PARAM_STR);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getRDVByMonth(PDO $connexion, int $id_veterinaire, int $year, int $month) {
+    $sql = "SELECT rv.*, a.nom AS animal_nom, a.espece, a.race,
+            u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom
+            FROM Rendez_Vous rv
+            INNER JOIN Animal a ON rv.id_animal = a.id_animal
+            INNER JOIN Utilisateur u ON a.id_proprietaire = u.id_utilisateur
+            WHERE rv.id_veterinaire = :id_vet 
+            AND YEAR(rv.date_rdv) = :year 
+            AND MONTH(rv.date_rdv) = :month
+            ORDER BY rv.date_rdv ASC, rv.heure_rdv ASC";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
+    $stmt->bindValue(':year', $year, PDO::PARAM_INT);
+    $stmt->bindValue(':month', $month, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
 function getAnimauxVeterinaire(PDO $connexion, int $id_veterinaire) {
     $sql = "SELECT DISTINCT a.id_animal, a.nom 
             FROM Animal a
@@ -137,11 +185,24 @@ function getAnimauxVeterinaire(PDO $connexion, int $id_veterinaire) {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+function getProprietairesVeterinaire(PDO $connexion, int $id_veterinaire) {
+    $sql = "SELECT DISTINCT u.id_utilisateur, u.nom, u.prenom 
+            FROM Utilisateur u
+            INNER JOIN Animal a ON a.id_proprietaire = u.id_utilisateur
+            INNER JOIN Rendez_Vous rv ON a.id_animal = rv.id_animal
+            WHERE rv.id_veterinaire = :id_vet
+            ORDER BY u.nom ASC, u.prenom ASC";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
 // ===== FONCTIONS POUR LES DISPONIBILITÉS =====
 
 function getDisponibilitesVeterinaire(PDO $connexion, int $id_veterinaire) {
     $sql = "SELECT * FROM Disponibilite_Veterinaire 
-            WHERE id_veterinaire = :id_vet
+            WHERE id_veterinaire = :id_vet AND date_dispo >= CURDATE()
             ORDER BY date_dispo ASC, heure_debut ASC";
     $stmt = $connexion->prepare($sql);
     $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
@@ -149,15 +210,17 @@ function getDisponibilitesVeterinaire(PDO $connexion, int $id_veterinaire) {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-function ajouterDisponibilite(PDO $connexion, int $id_veterinaire, string $date, string $heure_debut, string $heure_fin) {
-    $sql = "INSERT INTO Disponibilite_Veterinaire (id_veterinaire, date_dispo, heure_debut, heure_fin, est_disponible)
-            VALUES (:id_vet, :date_dispo, :heure_debut, :heure_fin, 1)";
+function ajouterDisponibilite(PDO $connexion, int $id_veterinaire, string $date, string $heure_debut, string $heure_fin, int $granularite = 30) {
+    $sql = "INSERT INTO Disponibilite_Veterinaire (id_veterinaire, date_dispo, heure_debut, heure_fin, est_disponible, granularite)
+            VALUES (:id_vet, :date_dispo, :heure_debut, :heure_fin, 1, :granularite)";
     $stmt = $connexion->prepare($sql);
     $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
     $stmt->bindValue(':date_dispo', $date, PDO::PARAM_STR);
     $stmt->bindValue(':heure_debut', $heure_debut, PDO::PARAM_STR);
     $stmt->bindValue(':heure_fin', $heure_fin, PDO::PARAM_STR);
+    $stmt->bindValue(':granularite', $granularite, PDO::PARAM_INT);
     $stmt->execute();
+    return $connexion->lastInsertId();
 }
 
 function supprimerDisponibilite(PDO $connexion, int $id_disponibilite) {
@@ -167,15 +230,16 @@ function supprimerDisponibilite(PDO $connexion, int $id_disponibilite) {
     $stmt->execute();
 }
 
-function modifierDisponibilite(PDO $connexion, int $id_disponibilite, string $date, string $heure_debut, string $heure_fin) {
+function modifierDisponibilite(PDO $connexion, int $id_disponibilite, string $date, string $heure_debut, string $heure_fin, int $granularite = 30) {
     $sql = "UPDATE Disponibilite_Veterinaire 
-            SET date_dispo = :date_dispo, heure_debut = :heure_debut, heure_fin = :heure_fin
+            SET date_dispo = :date_dispo, heure_debut = :heure_debut, heure_fin = :heure_fin, granularite = :granularite
             WHERE id_disponibilite = :id_dispo";
     $stmt = $connexion->prepare($sql);
     $stmt->bindValue(':id_dispo', $id_disponibilite, PDO::PARAM_INT);
     $stmt->bindValue(':date_dispo', $date, PDO::PARAM_STR);
     $stmt->bindValue(':heure_debut', $heure_debut, PDO::PARAM_STR);
     $stmt->bindValue(':heure_fin', $heure_fin, PDO::PARAM_STR);
+    $stmt->bindValue(':granularite', $granularite, PDO::PARAM_INT);
     $stmt->execute();
 }
 
@@ -185,6 +249,141 @@ function getDisponibiliteByID(PDO $connexion, int $id_disponibilite) {
     $stmt->bindValue(':id_dispo', $id_disponibilite, PDO::PARAM_INT);
     $stmt->execute();
     return $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+// ===== FONCTIONS POUR CRÉNEAUX AVEC GRANULARITÉ =====
+
+function getCreneauxDisponibles(PDO $connexion, int $id_disponibilite) {
+    $dispo = getDisponibiliteByID($connexion, $id_disponibilite);
+    if (!$dispo || !$dispo['est_disponible']) return [];
+    
+    $creneaux = [];
+    $granularite = isset($dispo['granularite']) ? $dispo['granularite'] : 30;
+    
+    $debut = new DateTime($dispo['date_dispo'] . ' ' . $dispo['heure_debut']);
+    $fin = new DateTime($dispo['date_dispo'] . ' ' . $dispo['heure_fin']);
+    
+    while ($debut < $fin) {
+        $creneau_fin = clone $debut;
+        $creneau_fin->modify("+{$granularite} minutes");
+        
+        if ($creneau_fin <= $fin) {
+            // Vérifier si ce créneau n'est pas déjà pris
+            $heure_creneau = $debut->format('H:i:s');
+            if (!creneauEstPris($connexion, $dispo['id_veterinaire'], $dispo['date_dispo'], $heure_creneau)) {
+                $creneaux[] = [
+                    'heure_debut' => $debut->format('H:i'),
+                    'heure_fin' => $creneau_fin->format('H:i'),
+                    'id_disponibilite' => $id_disponibilite
+                ];
+            }
+        }
+        
+        $debut->modify("+{$granularite} minutes");
+    }
+    
+    return $creneaux;
+}
+
+function creneauEstPris(PDO $connexion, int $id_veterinaire, string $date, string $heure) {
+    $sql = "SELECT COUNT(*) FROM Rendez_Vous 
+            WHERE id_veterinaire = :id_vet 
+            AND date_rdv = :date_rdv 
+            AND heure_rdv = :heure_rdv 
+            AND statut != 'annulé'";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
+    $stmt->bindValue(':date_rdv', $date, PDO::PARAM_STR);
+    $stmt->bindValue(':heure_rdv', $heure, PDO::PARAM_STR);
+    $stmt->execute();
+    return $stmt->fetchColumn() > 0;
+}
+
+// ===== FONCTIONS POUR PRISE DE RDV PAR LE VÉTÉRINAIRE =====
+
+function getAllClients(PDO $connexion) {
+    $sql = "SELECT * FROM Utilisateur WHERE role = 'client' ORDER BY nom ASC, prenom ASC";
+    $stmt = $connexion->prepare($sql);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getAnimauxClient(PDO $connexion, int $id_client) {
+    $sql = "SELECT * FROM Animal WHERE id_proprietaire = :id_client ORDER BY nom ASC";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_client', $id_client, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function getMotifs(PDO $connexion) {
+    $sql = "SELECT * FROM Motif_Consultation ORDER BY nom_motif ASC";
+    $stmt = $connexion->prepare($sql);
+    $stmt->execute();
+    $result = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    
+    // Si la table n'existe pas ou est vide, retourner des motifs par défaut
+    if (empty($result)) {
+        return [
+            ['id_motif' => 1, 'nom_motif' => 'Consultation générale', 'duree_estimee' => 30],
+            ['id_motif' => 2, 'nom_motif' => 'Vaccination', 'duree_estimee' => 15],
+            ['id_motif' => 3, 'nom_motif' => 'Chirurgie', 'duree_estimee' => 60],
+            ['id_motif' => 4, 'nom_motif' => 'Urgence', 'duree_estimee' => 45],
+            ['id_motif' => 5, 'nom_motif' => 'Autre', 'duree_estimee' => 30]
+        ];
+    }
+    return $result;
+}
+
+function creerRDVParVeterinaire(PDO $connexion, int $id_veterinaire, int $id_animal, string $date, string $heure, string $motif, string $commentaire = '') {
+    $sql = "INSERT INTO Rendez_Vous (id_veterinaire, id_animal, date_rdv, heure_rdv, motif, commentaire, statut)
+            VALUES (:id_vet, :id_animal, :date_rdv, :heure_rdv, :motif, :commentaire, 'prévu')";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
+    $stmt->bindValue(':id_animal', $id_animal, PDO::PARAM_INT);
+    $stmt->bindValue(':date_rdv', $date, PDO::PARAM_STR);
+    $stmt->bindValue(':heure_rdv', $heure, PDO::PARAM_STR);
+    $stmt->bindValue(':motif', $motif, PDO::PARAM_STR);
+    $stmt->bindValue(':commentaire', $commentaire, PDO::PARAM_STR);
+    $stmt->execute();
+    return $connexion->lastInsertId();
+}
+
+function annulerRDV(PDO $connexion, int $id_rdv) {
+    $sql = "UPDATE Rendez_Vous SET statut = 'annulé' WHERE id_rendezvous = :id_rdv";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_rdv', $id_rdv, PDO::PARAM_INT);
+    $stmt->execute();
+}
+
+function terminerRDV(PDO $connexion, int $id_rdv) {
+    $sql = "UPDATE Rendez_Vous SET statut = 'terminé' WHERE id_rendezvous = :id_rdv";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_rdv', $id_rdv, PDO::PARAM_INT);
+    $stmt->execute();
+}
+
+// ===== FONCTIONS CALENDRIER =====
+
+function getJoursMoisAvecRDV(PDO $connexion, int $id_veterinaire, int $year, int $month) {
+    $sql = "SELECT DISTINCT DAY(date_rdv) as jour, COUNT(*) as nb_rdv
+            FROM Rendez_Vous 
+            WHERE id_veterinaire = :id_vet 
+            AND YEAR(date_rdv) = :year 
+            AND MONTH(date_rdv) = :month
+            AND statut = 'prévu'
+            GROUP BY DAY(date_rdv)";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
+    $stmt->bindValue(':year', $year, PDO::PARAM_INT);
+    $stmt->bindValue(':month', $month, PDO::PARAM_INT);
+    $stmt->execute();
+    
+    $result = [];
+    while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+        $result[$row['jour']] = $row['nb_rdv'];
+    }
+    return $result;
 }
 
 ?>

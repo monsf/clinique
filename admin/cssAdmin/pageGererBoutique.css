@@ -1,0 +1,230 @@
+/* === TITRES === */
+h1 {
+    text-align: center;
+    color: #2a7da6;
+    margin: 20px 0;
+}
+
+h2 {
+    color: #333;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    text-align: center;
+}
+
+/* === MESSAGES DE SUCCÈS === */
+.message-success {
+    background: #d4edda;
+    color: #155724;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* === BOUTON AJOUTER PRODUIT (centré) === */
+.btn-ajouter-produit {
+    display: block;
+    /* force le bloc pour margin auto */
+    max-width: 220px;
+    /* largeur fixe mais pas trop large */
+    margin: 0 auto 20px auto;
+    /* centrage horizontal */
+    background: linear-gradient(135deg, #2a7da6, #1f5d83);
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.btn-ajouter-produit:hover {
+    background: linear-gradient(135deg, #1f5d83, #18506b);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* === FILTRES PRODUITS === */
+.filtres-produits {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.filtres-produits label {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.filtres-produits select {
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 0.9em;
+}
+
+/* === FORMULAIRE AJOUTER PRODUIT === */
+.ajouter-produit {
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    margin-bottom: 30px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.ajouter-produit h2 {
+    color: #2a7da6;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.ajouter-produit form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ajouter-produit label {
+    color: #666;
+    font-size: 0.9em;
+}
+
+.ajouter-produit input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+}
+
+.ajouter-produit button {
+    padding: 12px;
+    border-radius: 8px;
+    background: #2a7da6;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.ajouter-produit button:hover {
+    background: #1f5d83;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* === LISTE DES PRODUITS === */
+.liste-produits {
+    margin-bottom: 50px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.liste-produits table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.liste-produits th,
+.liste-produits td {
+    padding: 12px 10px;
+    border: 1px solid #ddd;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.liste-produits th {
+    background: #2a7da6;
+    color: white;
+}
+
+.liste-produits input[type="text"],
+.liste-produits input[type="number"] {
+    width: 100%;
+    padding: 6px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 0.95em;
+}
+
+/* === COLONNE ACTIONS TABLEAU (côtés à côte) === */
+.liste-produits td:last-child {
+    min-width: 170px;
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+}
+
+/* === BOUTONS LISTE PRODUITS === */
+.btn-modifier,
+.btn-supprimer {
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.95em;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+}
+
+.btn-modifier {
+    background: #27ae60;
+    color: #fff;
+    border: none;
+}
+
+.btn-modifier:hover {
+    background: #229954;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.btn-supprimer {
+    background: #e74c3c;
+    color: #fff;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-supprimer:hover {
+    background: #c0392b;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 600px) {
+
+    .ajouter-produit,
+    .liste-produits {
+        max-width: 100%;
+        padding: 15px;
+    }
+
+    .liste-produits th,
+    .liste-produits td {
+        font-size: 0.9em;
+    }
+
+    .btn-modifier,
+    .btn-supprimer {
+        padding: 5px 8px;
+        font-size: 0.85em;
+        margin-bottom: 5px;
+    }
+
+    .btn-ajouter-produit {
+        max-width: 180px;
+        padding: 10px 20px;
+    }
+}

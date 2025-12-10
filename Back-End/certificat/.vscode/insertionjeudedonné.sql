@@ -97,4 +97,14 @@ INSERT INTO Notification (id_utilisateur, message, date_envoi, lu) VALUES
 (4, 'Nouveau rendez-vous prévu: Rex le 17/11/2025', '2025-11-14 09:00:00', FALSE);
 
 
+--12. Insérer des motifs par défaut
+INSERT INTO Motif_Consultation (nom_motif, duree_estimee) VALUES
+('Consultation générale', 30),
+('Vaccination', 15),
+('Chirurgie', 60),
+('Urgence', 45),
+('Suivi post-opératoire', 30),
+('Bilan de santé', 45);
+
+
 SET FOREIGN_KEY_CHECKS = 1;

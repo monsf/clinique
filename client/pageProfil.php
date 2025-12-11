@@ -8,6 +8,17 @@ if(isset($_POST['Suppress'])){
     header("Location: ../commun/index.php");
     exit(); // Toujours mettre exit() après une redirection
 }
+if(isset($_POST['Modification'])){
+    $_SESSION['modif_asked'] = 1;
+    header("Location: ./pageProfil.php");
+    exit();
+}
+if(isset($_POST['confirm_modif']) && isset($_POST['new_prenom']) && isset($_POST['new_name']) && isset($_POST['new_mail']) && isset($_POST['new_tel'])){
+    modif_account($connexion, $_POST['new_prenom'], $_POST['new_name'], $_POST['new_mail'], $_POST['new_tel']);
+    unset($_SESSION['modif_asked']);
+    header("Location: ./pageProfil.php");
+    exit();
+}
 
 // 2. Vérification de connexion
 if($_SESSION['User_ID'] == null){
@@ -20,17 +31,39 @@ if($_SESSION['User_ID'] == null){
 <link rel="stylesheet" href="./cssClient/pageProfil.css">
 
 <div class="div_info_profil">
-    <?php renduUserInfo($connexion); ?>
-    
-    <div class="container-Button">
-        <form method="post">
-            <!-- Ajout d'un confirm JS pour éviter les accidents -->
+    <form class="Form_Modif" method="post">
+        <?php if(isset($_SESSION['modif_asked'])){ ?>
+            <label for="new_prenom">Nouveau Prénom</label>
+            <input type="text" value="<?php echo $_SESSION['User_prenom']; ?>" name="new_prenom">
+            <br>
+            <label for="new_name">Nouveau Nom</label>
+            <input type="text" value="<?php echo $_SESSION['User_Name']; ?>" name="new_name">
+            <br>
+            <label for="new_mail">Nouvel Email</label>
+            <input type="email" value="<?php echo $_SESSION['User_Mail']; ?>" name="new_mail">
+            <br>
+            <label for="new_tel">Nouveau telephone</label>
+            <input type="tel" value="<?php echo $_SESSION['User_phone']; ?>" name="new_tel">
+            <br>
+        <?php 
+        } else {
+            renduUserInfo($connexion);
+        } 
+        ?>
+        
+        <div class="container-Button">
             <button type="submit" name="Suppress" onclick="return confirm('Êtes-vous sûr ?');">Supprimer</button>
-        </form>
-        <button>Modifier</button>
-    </div>
+            <?php 
+            if(!isset($_SESSION['modif_asked'])){
+                echo "<button type=\"submit\" name=\"Modification\">Modifier</button>";
+            } else {
+                echo "<button type=\"submit\" name=\"confirm_modif\">Confirmer</button>";
+            }
+            ?>
+        </div>
+    </form>
 </div>
 
-<?php 
+<?php
 require_once "../footer.php";
 ?>

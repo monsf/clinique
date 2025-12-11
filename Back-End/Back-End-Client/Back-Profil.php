@@ -67,6 +67,20 @@ function supprimer_compte(PDO $connexion){
     session_destroy();
 }
 
+function modif_account(PDO $connexion,String $prenom, String $nom, String $email, String $tel){
+    $sql="UPDATE Utilisateur SET nom = :nom, prenom = :prenom, email=:email, telephone =:tel WHERE id_utilisateur = :id_user";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(":nom",$nom,PDO::PARAM_STR);
+    $stmt->bindValue(":prenom", $prenom,PDO::PARAM_STR);
+    $stmt->bindValue(":email", $email, PDO::PARAM_STR);
+    $stmt->bindValue(":tel",$tel,PDO::PARAM_STR);
+    $stmt->bindValue(":id_user", $_SESSION['User_ID'], PDO::PARAM_INT);
+    $stmt->execute();
+    $_SESSION['User_Name'] = $nom;
+    $_SESSION['User_prenom'] = $prenom;
+    $_SESSION['User_Mail'] = $email;
+    $_SESSION['User_phone'] = $tel;
+}
 
 
 ?>

@@ -9,23 +9,30 @@
     height: 60%;
     padding-top: 4%;
     
-    /* Flexbox vertical pour la carte globale */
+
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-/* Nouveau style pour le conteneur des boutons */
-.container-Button {
-    margin-top: auto;       /* Pousse tout le bloc vers le bas */
-    margin-bottom: 30px;    /* Espace avec le bord bas */
-    display: flex;          /* Aligne les boutons côte à côte */
-    gap: 200px;              /* Espace entre les deux boutons */
+.Form_Modif{
+    gap: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-/* Style général des boutons */
+
+.container-Button {
+    margin-top: auto;
+    margin-bottom: 30px;
+    display: flex;
+    gap: 200px;
+}
+
+
 .div_info_profil button {
-    background-color: #4CAF50; /* Vert sympa (à changer selon votre charte) */
+    background-color: #4CAF50; 
     color: white;
     border: none;
     padding: 12px 24px;
@@ -34,21 +41,20 @@
     display: inline-block;
     font-size: 16px;
     font-weight: bold;
-    border-radius: 8px; /* Coins arrondis */
+    border-radius: 8px; 
     cursor: pointer;
-    transition: all 0.3s ease; /* Animation fluide */
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1); /* Légère ombre */
+    transition: all 0.3s ease; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
 }
 
-/* Effet au survol de la souris */
+
 .div_info_profil button:hover {
-    background-color: #45a049; /* Vert un peu plus foncé */
-    transform: translateY(-2px); /* Le bouton remonte légèrement */
-    box-shadow: 0 6px 8px rgba(0,0,0,0.15); /* L'ombre grandit */
+    background-color: #45a049;
+    transform: translateY(-2px); 
+    box-shadow: 0 6px 8px rgba(0,0,0,0.15); 
 }
 
-/* Style spécifique pour le bouton "Supprimer" (souvent en rouge) */
-/* Il faudra ajouter une classe .btn-danger à votre bouton supprimer dans le HTML si vous voulez ça */
+
 .div_info_profil button[name="Suppress"] {
     background-color: #e74c3c;
 }

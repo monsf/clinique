@@ -1,22 +1,39 @@
-/* Footer centré indépendamment */
-footer {
-  margin: 0;
-  display: flex;              
-  flex-direction: column;     /* empile logo et texte verticalement */
-  align-items: center;        /* centre horizontalement logo et texte */
-  padding: 10px 40px;
-  background-color: white;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-  font-family: 'Poppins', sans-serif;
-  text-align: center;        
+footer{
+  margin-top: 46px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(8, 18, 37, .08);
+  background: rgba(255,255,255,.75);
+  backdrop-filter: blur(12px);
 }
 
-footer img {
-  height: 50px;
-  margin-bottom: 10px;        /* espace entre logo et texte */
+footer .container,
+footer .footer-container{
+  width: min(var(--container), calc(100% - 40px));
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
-footer p {
+footer p{
   margin: 0;
-  font-size: 14px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+footer a{
+  color: var(--primary-700);
+  font-weight: 850;
+}
+
+footer a:hover{ text-decoration: underline; }
+
+@media (max-width: 760px){
+  footer .container,
+  footer .footer-container{
+    justify-content: center;
+    text-align: center;
+  }
 }

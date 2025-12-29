@@ -1,150 +1,283 @@
-html,
-body {
-  height: 100%;
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* =========================================================
+   Clinique Vet — ULTRA Design System
+   ========================================================= */
+
+:root{
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+  /* Type scale (compact + premium) */
+  --fs-display: clamp(2.2rem, 3.4vw, 3.2rem);
+  --fs-h1: clamp(1.7rem, 2.4vw, 2.2rem);
+  --fs-h2: 1.25rem;
+  --fs-body: 1rem;
+  --fs-small: .92rem;
+
+  --lh-tight: 1.15;
+  --lh: 1.55;
+
+  /* Colors (teal/blue healthcare) */
+  --bg: #ecf7ff;
+  --surface: #ffffff;
+  --surface-2: #f6fbff;
+
+  --text: #081225;
+  --muted: #486078;
+
+  --primary: #0f7aa8;
+  --primary-600: #0b6a93;
+  --primary-700: #085a7c;
+  --primary-50: rgba(15, 122, 168, .10);
+  --primary-100: rgba(15, 122, 168, .16);
+
+  --success: #15803d;
+  --danger: #b45309;
+  --danger-50: rgba(180, 83, 9, .10);
+
+  --border: rgba(8, 18, 37, .10);
+
+  /* Elevation */
+  --shadow-xs: 0 6px 14px rgba(2, 28, 62, .08);
+  --shadow-sm: 0 10px 22px rgba(2, 28, 62, .10);
+  --shadow: 0 18px 50px rgba(2, 28, 62, .14);
+
+  /* Radius */
+  --r-sm: 14px;
+  --r: 18px;
+  --r-lg: 24px;
+
+  /* Layout */
+  --container: 1120px;
+
+  /* Focus */
+  --ring: 0 0 0 4px rgba(15, 122, 168, .16);
+}
+
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+
+body{
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  /* empile header / main / footer */
+  font-family: var(--font-sans);
+  color: var(--text);
+  line-height: var(--lh);
+  background:
+    radial-gradient(900px 460px at 15% 0%, rgba(15,122,168,.18), transparent 62%),
+    radial-gradient(900px 460px at 90% 10%, rgba(15,122,168,.12), transparent 65%),
+    var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-main {
-  flex: 1;
-  /* pousse le footer vers le bas */
+img{ max-width: 100%; display: block; }
+a{ color: inherit; text-decoration: none; }
+button, input, select, textarea{ font: inherit; }
+::selection{ background: rgba(15, 122, 168, .18); }
+
+:focus-visible{
+  outline: 3px solid rgba(15, 122, 168, .35);
+  outline-offset: 2px;
 }
 
-/* Style général du header */
-header {
-  background-color: white;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  padding: 10px 40px;
-  position: relative;
-  /* pour faire marcher le z-index */
-  z-index: 10;
-  /* met le header au-dessus du background */
-
+/* Layout */
+main{
+  width: min(var(--container), calc(100% - 40px));
+  margin: 26px auto 34px;
 }
 
-nav {
-  display: flex;
+/* Surfaces */
+.card{
+  background: rgba(255,255,255,.90);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-xs);
+}
+
+/* Buttons */
+.btn{
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  font-family: 'Poppins', sans-serif;
-  width: 100%;
-}
-
-nav .menu {
-  display: flex;
-  flex: 1;
-  /* prend l'espace restant entre logo et boutons */
   justify-content: center;
-  /* centre le <ul> */
+  gap: 10px;
+
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+
+  cursor: pointer;
+  font-weight: 800;
+  letter-spacing: .2px;
+
+  transition:
+    transform .12s ease,
+    box-shadow .18s ease,
+    background .18s ease,
+    border-color .18s ease,
+    color .18s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  position: relative;
+  overflow: hidden;
 }
 
-nav .logo {
-  height: 50px;
+.btn::after{
+  /* “shine” discret au hover */
+  content: "";
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,.35), transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .45s ease;
 }
 
+.btn:hover{ transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.btn:hover::after{ transform: translateX(120%); }
+.btn:active{ transform: translateY(0px); box-shadow: var(--shadow-xs); }
 
+/* Compat classes projet */
+.btn-prendre{
+  color: #fff;
+  background: linear-gradient(180deg, var(--primary), var(--primary-600));
+}
+.btn-prendre:hover{
+  background: linear-gradient(180deg, var(--primary-600), var(--primary-700));
+}
 
-/* Liens du menu */
-nav ul {
+.btn-dec{
+  background: rgba(255,255,255,.92);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-connexion{
+  background: rgba(255,255,255,.92);
+  border: 1px solid rgba(15,122,168,.28);
+  color: var(--primary-700);
+}
+
+.btn-profil{
+  background: rgba(255,255,255,.92);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-deconnexion{
+  background: var(--danger-50);
+  border: 1px solid rgba(180, 83, 9, .22);
+  color: #7c2d12;
+}
+
+.btn-retour{
+  background: rgba(255,255,255,.92);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.btn-confirmer{
+  color: #fff;
+  background: linear-gradient(180deg, var(--primary), var(--primary-600));
+}
+
+/* Forms */
+label{
+  display: grid;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="tel"],
+input[type="date"],
+select,
+textarea{
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,.96);
+  color: var(--text);
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+textarea{ resize: vertical; min-height: 120px; }
+
+input:focus, select:focus, textarea:focus{
+  border-color: rgba(15,122,168,.45);
+  box-shadow: var(--ring);
+  background: #fff;
+  outline: none;
+}
+
+/* Header / Nav */
+header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,.72);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(8, 18, 37, .08);
+}
+
+header nav{
+  width: min(var(--container), calc(100% - 40px));
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 25px;
-  list-style: none;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.logo{ height: 44px; width: auto; }
+
+header nav .menu{ flex: 1; }
+header nav .menu ul{
   margin: 0;
   padding: 0;
-}
-
-nav ul a {
-  text-decoration: none;
-  color: #000;
-  font-weight: 500;
-  font-size: 18px;
-
-  /* AJOUT pour éviter le déplacement */
-  padding: 8px 18px;
-  border-radius: 20px;
-  transition: 0.2s;
-
-
-}
-
-nav ul a:hover {
-  background-color: #e3f5ff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  border-radius: 20px;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-nav ul li a {
-  white-space: nowrap;
-
-}
-
-
-/* Boutons à droite */
-nav section {
+  list-style: none;
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+header nav .menu a{
+  display: inline-flex;
   align-items: center;
-  gap: 15px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-weight: 800;
+  transition: background .18s ease, color .18s ease, transform .12s ease;
 }
 
-.btn {
-  border-radius: 20px;
-  padding: 8px 18px;
-  text-decoration: none;
-  font-weight: 500;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: 0.2s;
-  background-color: white;
-  color: black;
+header nav .menu a:hover{
+  background: var(--primary-50);
+  color: var(--text);
+  transform: translateY(-1px);
 }
 
-.btn-prendre {
-  background-color: #e3f5ff;
-  color: black;
+header nav > section:last-child{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.btn-connexion {
-  background-color: white;
-  border: 1px solid #000;
-  color: black;
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce){
+  *{ transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-body {
-  margin: 0;
-  background-color: #DEF5FF;
-}
-
-h1 {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: bold;
-
-  /* Dégradé texte */
-  background: linear-gradient(100deg, #00C64C 0%, #001FCE 100%);
-  background-size: 100% 100%;
-  /* force le dégradé sur toute la zone */
-  background-repeat: no-repeat;
-
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-
-  /* compatibilité Firefox */
-  background-clip: text;
-  color: transparent;
-
-  display: inline-block;
-}
-
-h2 {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: bold;
-  color: black;
+/* Responsive */
+@media (max-width: 760px){
+  header nav{ flex-wrap: wrap; }
+  .logo{ height: 40px; }
+  main{ width: calc(100% - 28px); margin: 18px auto 28px; }
 }

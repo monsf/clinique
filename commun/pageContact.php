@@ -1,4 +1,6 @@
 <?php require_once "../header.php"?>
+<link rel="stylesheet" href="cssCommun/pageContact.css">
+
 <main>
 <h1>Contactez-nous !</h1>
 

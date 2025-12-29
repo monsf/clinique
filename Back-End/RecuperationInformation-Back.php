@@ -159,7 +159,7 @@ function getAllProduits(PDO $conn) {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-function getProduitById(PDO $connn, $id) {
+function getProduitById(PDO $conn, $id) {
     $stmt = $conn->prepare("SELECT * FROM Produit WHERE id = :id");
     $stmt->bindValue(':id', $id, PDO::PARAM_INT);
     $stmt->execute();

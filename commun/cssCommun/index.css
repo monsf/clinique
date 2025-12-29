@@ -1,110 +1,155 @@
-.intro {
-    position: relative; /* pour pouvoir mettre l'opacity de l'img */
-    background-image: url('../../imageSite/fond.png');
-    background-size: cover;       
-    background-position: center;  
-    background-repeat: no-repeat; 
-    color: white;                 
-    padding: 100px 50px;          
-    display: flex;
-    flex-direction: column;       
-    justify-content: center;        
+/* HERO */
+.intro{
+  position: relative;
+  border-radius: 26px;
+  overflow: hidden;
+  min-height: 560px;
+  padding: 86px 58px;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,.55);
+
+  background:
+    linear-gradient(95deg, rgba(8,18,37,.82) 0%, rgba(8,18,37,.56) 55%, rgba(8,18,37,.12) 100%),
+    url('../../imageSite/fond.png') center / cover no-repeat;
+
+  display: flex;
+  align-items: center;
 }
 
-.intro::before {
-    content: "";
-    position: absolute;
-    inset: 0; /* raccourcis de top:0; left:0; right:0; bottom:0 */
-    background-color: #DEF5FF;   
-    opacity: 0.4;                /* ajuste l'opacité pour fondre l'image (j'y arrive toujours pas) */
-    z-index: 1;
+.intro .contenu{ max-width: 64ch; }
+
+.intro h1{
+  margin: 0 0 14px;
+  color: #fff;
+  font-size: var(--fs-display);
+  line-height: var(--lh-tight);
+  letter-spacing: .2px;
 }
 
-
-.intro .btn-contenu .btn {
-    margin: 10px;  /* espace entre boutons */
+.intro p{
+  margin: 0 0 22px;
+  color: rgba(255,255,255,.90);
+  font-weight: 650;
 }
 
-.intro .contenu {
-    max-width: 600px;   /* limite largeur du texte */
-    text-align: left;   
-    position: relative; /* pour que le texte reste au-dessus de l'overlay */
-    z-index: 2;
+.btn-contenu{
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.intro .contenu p {
-    color: black;
-    text-align: center;
+/* “Pourquoi choisir” */
+.pourquoi{
+  text-align: center;
+  margin: 34px auto 14px;
 }
 
-.intro .contenu h1 {
-    text-align: center; 
+.pourquoi h1{
+  margin: 0 0 8px;
+  font-size: var(--fs-h1);
 }
 
-.intro .btn-contenu {
-    display: flex;            /* flexbox pour aligner les boutons */
-    justify-content: center;  /* centre horizontalement les boutons */
-    gap: 15px;                /* espace entre les boutons */
-    margin-top: 20px;         /* espace au-dessus des boutons */
+.pourquoi p{
+  margin: 0;
+  color: var(--muted);
+  font-weight: 650;
 }
 
-.intro .contenu .btn-contenu {
-    margin-top: 15px;
+/* Avantages cards */
+.elem{
+  margin: 18px auto 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
 
-.intro .contenu .btn-contenu .btn {
-    margin-right: 10px; /* espace entre boutons */
+.bloc-elem{
+  background: rgba(255,255,255,.90);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: var(--shadow-xs);
+  transition: transform .12s ease, box-shadow .18s ease, border-color .18s ease;
+  position: relative;
+  overflow: hidden;
 }
 
-.pourquoi {
-    text-align: center;          
-    max-width: 800px;            /* largeur maximale pour limiter les lignes */
-    margin: 0 auto 50px auto;    
+.bloc-elem::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(260px 120px at 10% 0%, rgba(15,122,168,.16), transparent 60%),
+    radial-gradient(260px 120px at 90% 20%, rgba(15,122,168,.10), transparent 65%);
+  pointer-events: none;
 }
 
+.bloc-elem > *{ position: relative; z-index: 1; }
 
-.elem {
-    display: flex;               
-    justify-content: center;     
-    gap: 20px;                   
-    flex-wrap: wrap;             /* permet de passer à la ligne */
-    margin-bottom: 50px;         /* espace en dessous des blocs */
+.bloc-elem:hover{
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: rgba(15,122,168,.20);
 }
 
-
-.bloc-elem {
-    border: 1px solid black;      
-    padding: 20px;
-    border-radius: 15px;         /* coins arrondis */
-    max-width: 250px;            /* largeur maximale pour chaque bloc */
-    text-align: center;          
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
-    background-color: white;
+.bloc-elem h2{
+  margin: 0 0 8px;
+  font-size: 1.08rem;
 }
 
-.services {
-    text-align: center;          
-    max-width: 800px;            /* largeur maximale pour limiter les lignes */
-    margin: 0 auto 50px auto;    /* centre la section horizontalement et espace en bas */
+.bloc-elem p{
+  margin: 0;
+  color: var(--muted);
+  font-weight: 650;
 }
 
-.serv {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);  /* 3 colonnes égales */
-    gap: 20px;                             
-    max-width: 800px;                       /* limite largeur de la section */
-    margin: 0 auto;                         /* centre horizontalement */
-    text-align: center;                     
+/* Services */
+.services{
+  text-align: center;
+  margin: 34px auto 10px;
 }
 
-.serv p {
-    border: 1px solid #ccc;                
-    padding: 15px;
-    border-radius: 15px;                   
-    background-color: white;            
+.services h1{
+  margin: 0 0 8px;
+  font-size: var(--fs-h1);
 }
 
-.serv a {
-    text-decoration: none; /* Enlève le soulignement */
-    color: black;          /* Enlève le bleu moche et met le texte en noir */
+.services p{
+  margin: 0;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.serv{
+  margin: 18px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.serv p{
+  margin: 0;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(8,18,37,.10);
+  background: linear-gradient(180deg, #fff, #f7fbff);
+  box-shadow: var(--shadow-xs);
+  font-weight: 850;
+  color: var(--text);
+  transition: transform .12s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.serv p:hover{
+  transform: translateY(-2px);
+  border-color: rgba(15,122,168,.20);
+  box-shadow: var(--shadow-sm);
+}
+
+.serv a{ color: var(--primary-700); }
+
+/* Responsive */
+@media (max-width: 980px){
+  .intro{ padding: 56px 22px; min-height: 480px; }
+  .elem{ grid-template-columns: 1fr; }
+  .serv{ grid-template-columns: 1fr; }
 }

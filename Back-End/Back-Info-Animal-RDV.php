@@ -55,4 +55,21 @@ function addAnimalRDV(PDO $connexion, int $id_rdv, int $id_animal){
     $stmt->execute();
 }
 
+function getAnimalUser(PDO $connexion, int $id_user){
+    $sql="SELECT id_animal, nom FROM Animal Where id_proprietaire = :id_User";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(":id_User", $id_user,PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetchAll();
+}
+
+function renderAnimalSelect(PDO $connexion, int $id_user){
+    $Animals = getAnimalUser($connexion,$id_user);
+    echo '<select name="Animals">';
+    foreach($Animals as $animal){
+        echo '<option value="'. $animal['id_animal'] .'">'. $animal['nom'] .'</option>';
+    }
+    echo '</select>';
+}
+
 ?>

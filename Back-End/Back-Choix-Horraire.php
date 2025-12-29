@@ -63,7 +63,7 @@ function renderDispoDay(PDO $connexion, int $id_vet_concerned){
 function renderDispoTime(PDO $connexion, int $id_vet_concerned, String $date_concerned){
     $timeDispo = getFreeTime($connexion,$id_vet_concerned,$date_concerned);
     foreach ($timeDispo as $creneau){
-        echo '<a href="pageInfoRDV.php?id_creneau=' . $creneau['id_disponibilite'] . '">
+        echo '<a href="pageInfoRDV.php?id_creneau=' . $creneau['id_disponibilite'] . '&id_vet='. $id_vet_concerned . '">
         <li class="creneau">' . $creneau['heure_debut'] . ' - ' . $creneau['heure_fin'] .'</li> </a>';
     }
 }

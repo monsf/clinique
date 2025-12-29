@@ -1,18 +1,24 @@
+.Container-Animal{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.Container-Animal > a {
+    display: flex;
+    flex: 0 0 calc(33.33% - 16px);
+    text-decoration: none;
+    margin-left: 200px;
+    margin-top: 50px;
+    color: black;
+}
+
 .Card_Animal{
     background-color: white;
     border-radius: 20%;
     padding: 2%;
-    width: calc(24.5%);
+    width: 100%;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     text-align: center;
-    margin: 2%;
-}
-.Card_Animal p {
-    font-size: 20px;
-}
-
-.Container-Animal{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    margin: 0;
 }

@@ -6,7 +6,8 @@ require_once "../Back-End/Back-Info-Animal-RDV.php";
 if (!isset($_GET['id_rdv']) || empty($_GET['id_rdv'])) {
     die("Erreur : id_rdv manquant");
 }
-
+$id_creneau = $_GET['id_creneau'];
+$id_vet = $_GET['id_vet'];
 $id_rdv = $_GET['id_rdv'];
 ?>
 <link rel="stylesheet" href="cssCommun/pageInfoAnimalRDV.css">
@@ -24,7 +25,7 @@ $id_rdv = $_GET['id_rdv'];
 </section>
 
 <section class="bloc-choix">
-    <h2>Entrez les informations de votre animal</h2>
+    <h2>Entrez les informations d'un nouvel animal</h2>
     <form name="infosClient" method="POST">
         <label>Nom
         <input type="text" name="nom"/>
@@ -47,10 +48,24 @@ $id_rdv = $_GET['id_rdv'];
         </label>
 
         <section class="contenu">
-            <a class="btn btn-retour" href="pageInfosRDV.php">Retour</a>
+            <a class="btn btn-retour" href="pageInfoRDV.php?id_creneau=<?php echo $id_creneau ?>&id_vet=<?php echo $id_vet ?>">Retour</a>
             <button class="btn btn-confirmer" name="Submit" type="submit">Confirmer</button>
         </section>
     </form>
+    <?php 
+        if(isset($_SESSION['User_ID'])){
+            ?>
+            <h2>Ou reprenez un animal existant</h2>
+            <form method="POST">
+                <label for="Animals">Animal</label><br>
+                <?php
+                    renderAnimalSelect($connexion,$_SESSION['User_ID']);
+                ?>
+                <button class="btn btn-confirmer" type="submit" name ="submit_Animal">Confirmer </button>
+            </form>
+            <?php
+        }
+        ?>
 </section>
 
 <?php 
@@ -61,6 +76,11 @@ if(isset($_POST['Submit'])){
         header("Location: pageConfirmation.php?id_rdv=". $id_rdv);
         exit();
     }
+}
+if (isset($_POST['submit_Animal'])){
+    addAnimalRDV($connexion,$id_rdv,$_POST['Animals']);
+    header("Location: pageConfirmation.php?id_rdv=" . $id_rdv);
+    exit();
 }
 
 include "../footer.php"?>

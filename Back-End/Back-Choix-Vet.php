@@ -93,14 +93,19 @@ function getVetDispoSpecia(PDO $connexion,int $idspecia){
 
 function renduVetDispoSpecia(PDO $connexion, int $idspecia){
     $vets = getVetDispoSpecia($connexion, $idspecia);
-    foreach($vets as $vet){
-        $specs = implode(', ', $vet['specialisations']);
-        echo "<a href=\"../commun/pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . "\">
-                    <li class=\"infoVet\">
-                        <span class=\"nomVet\">" . $vet['prenom'] . ' ' . $vet['nom'] . "</span>
-                        <span class=\"specVet\">" . $specs . "</span>
-                    </li>
-                </a>";
+    if($vets != null){
+        foreach($vets as $vet){
+            $specs = implode(', ', $vet['specialisations']);
+            echo "<a href=\"../commun/pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . "\">
+                        <li class=\"infoVet\">
+                            <span class=\"nomVet\">" . $vet['prenom'] . ' ' . $vet['nom'] . "</span>
+                            <span class=\"specVet\">" . $specs . "</span>
+                        </li>
+                    </a>";
+        }
+    }
+    else {
+        echo "Aucun Veterinaire ne semble disponible, merci de repasser ultérieurement"
     }
 }
 ?>

@@ -105,7 +105,7 @@ function renduVetDispoSpecia(PDO $connexion, int $idspecia){
         }
     }
     else {
-        echo "Aucun Veterinaire ne semble disponible, merci de repasser ultérieurement"
+        echo "<p> Aucun Veterinaire ne semble disponible, merci de repasser ultérieurement </p>";
     }
 }
 ?>

@@ -2,6 +2,7 @@
 require_once "../Back-End/Back-Info-RDV.php";
 require_once "../Back-End/pdo.php";
 $creneau = $_GET['id_creneau'];
+$id_vet = $_GET['id_vet'];
 
 ?>
 <link rel="stylesheet" href="cssCommun/pageInfoRDV.css">
@@ -52,7 +53,7 @@ $creneau = $_GET['id_creneau'];
         </label>
 
         <section class="contenu">
-            <a class="btn btn-retour" href="pageChoisirVet.php">Retour</a>
+            <a class="btn btn-retour" href="pageChoisirHoraire.php?id_vet=<?php echo $id_vet ?>">Retour</a>
             <button class="btn btn-confirmer" name="Envoie" type="submit">Confirmer</button>
         </section>
     </form>
@@ -67,7 +68,7 @@ if(isset($_POST['Envoie'])){
     $_SESSION['User_phone'] = $_POST['tel'];
     
     $id_rdv = save_rdv($connexion,$_POST['listeMotif'], $_POST['commentaire'], $creneau);
-    header("Location: pageInfoAnimalRDV.php?id_rdv=" . $id_rdv);
+    header("Location: pageInfoAnimalRDV.php?id_rdv=" . $id_rdv . "&id_creneau=" . $creneau . "&id_vet=" . $id_vet );
 }
 ?>
 

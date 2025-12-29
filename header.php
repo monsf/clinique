@@ -42,20 +42,20 @@ if (isset($_SESSION['role'])) {
 
                         <?php } ?>
 
-                        <li><a href="pageBoutique.php">Boutique</a></li>
-                        <li><a href="pageContact.php">Contact</a></li>
+                        <li><a href="../commun/pageBoutique.php">Boutique</a></li>
+                        <li><a href="../commun/pageContact.php">Contact</a></li>
                     </ul>
                     </section>
                     <section>
-                        <a href="pageChoisirVet.php" class="btn btn-prendre">Prendre rendez-vous</a>
+                        <a href="../commun/pageChoisirVet.php" class="btn btn-prendre">Prendre rendez-vous</a>
                         
                         <?php if (isset($_SESSION['role']) && $_SESSION['role']=='client') { ?>
 
                         <a href="../client/pageProfil.php" class="btn btn-profil">Profil</a>
-                        <a href="deconnexion.php" class="btn btn-deconnexion">Déconnexion</a>
+                        <a href="../commun/deconnexion.php" class="btn btn-deconnexion">Déconnexion</a>
 
                         <?php } else { ?>
-                        <a href="pageConnexion.php" class="btn btn-connexion">Se connecter</a>
+                        <a href="../commun/pageConnexion.php" class="btn btn-connexion">Se connecter</a>
 
                         <?php } ?>
                     </section>

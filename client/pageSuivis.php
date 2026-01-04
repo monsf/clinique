@@ -8,6 +8,7 @@ require_once "../Back-End/Back-End-Client/Back-End-Suivi.php";
 
 <?php
 renduAnimalOfUser($connexion);
+renduBtnAjoutAnimal();
 
 
 require_once "../footer.php";

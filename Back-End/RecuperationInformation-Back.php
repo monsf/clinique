@@ -47,34 +47,7 @@ require_once "pdo.php";
     }
 
     
-function getInfosRDV(PDO $conn, ?int $id_vet = null, ?string $statut = null): array {
-    $sql = "SELECT r.*, u.nom AS vet_nom, u.prenom AS vet_prenom, a.nom AS animal_nom, a.id_proprietaire
-            FROM Rendez_Vous r
-            JOIN Utilisateur u ON r.id_veterinaire = u.id_utilisateur
-            JOIN Animal a ON a.id_animal = r.id_animal
-            WHERE 1=1";
 
-    if ($id_vet !== null) {
-        $sql .= " AND r.id_veterinaire = :id_vet";
-    }
-
-    if ($statut !== null) {
-        $sql .= " AND r.statut = :statut";
-    }
-
-    $stmt = $conn->prepare($sql);
-
-    if ($id_vet !== null) {
-        $stmt->bindValue(':id_vet', $id_vet, PDO::PARAM_INT);
-    }
-
-    if ($statut !== null) {
-        $stmt->bindValue(':statut', $statut, PDO::PARAM_STR);
-    }
-
-    $stmt->execute();
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
     function getInfosClient (PDO $conn): array {
         $sql = "SELECT * FROM Utilisateur u 
         JOIN Animal a On a.id_proprietaire=u.id_utilisateur
@@ -92,15 +65,22 @@ function getInfosRDV(PDO $conn, ?int $id_vet = null, ?string $statut = null): ar
         return $vet;
     }
 
-    function getInfosVeterinaireParID(PDO $conn, $id_veterinaire): array {
-        $sql = "SELECT  * FROM Utilisateur u
-        WHERE lower(role)='veterinaire' AND id_utilisateur= :id_utilisateur;";
-        $stmt = $conn->prepare($sql);
-        $stmt->bindValue(':id_utilisateur', $id_veterinaire, PDO::PARAM_INT);
-        $stmt->execute();
-        $vet = $stmt->fetch(PDO::FETCH_ASSOC);
-        return $vet;
+function getInfosVeterinaireParID(PDO $conn, ?int $id_veterinaire): array {
+    if ($id_veterinaire === null) {
+        return [];
     }
+
+    // On récupère l'utilisateur par son ID, peu importe son rôle exact pour l'instant
+    $sql = "SELECT * FROM Utilisateur WHERE id_utilisateur = :id_utilisateur";
+    
+    $stmt = $conn->prepare($sql);
+    $stmt->bindValue(':id_utilisateur', $id_veterinaire, PDO::PARAM_INT);
+    $stmt->execute();
+    
+    $vet = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    return ($vet === false) ? [] : $vet;
+}
 
     function CreeOuMajSpecialisation(PDO $conn, int $id_veterinaire, string $specialisation): bool {
 
@@ -153,53 +133,304 @@ function getAllVeterinaires(PDO $conn): array {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-function getAllProduits(PDO $conn) {
-    $sql = "SELECT * FROM Produit ORDER BY nom ASC";
-    $stmt = $conn->query($sql);
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
 
 function getProduitById(PDO $conn, $id) {
-    $stmt = $conn->prepare("SELECT * FROM Produit WHERE id = :id");
+    // 1. WHERE déplacé avant (et ORDER BY supprimé car inutile pour un seul produit)
+    // 2. id changé en p.id_produit
+    $stmt = $conn->prepare("SELECT p.*, c.nom as categorie, c.id_categorie 
+        FROM Produit p
+        LEFT JOIN Produit_Categorie pc ON p.id_produit = pc.id_produit
+        LEFT JOIN Categorie c ON pc.id_categorie = c.id_categorie
+        WHERE p.id_produit = :id
+    ");
     $stmt->bindValue(':id', $id, PDO::PARAM_INT);
     $stmt->execute();
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-function ajouterProduit(PDO $conn, $nom, $description, $prix, $stock, $categorie) {
-    $stmt = $conn->prepare("
-        INSERT INTO Produit (nom, description, prix, stock, categorie) 
-        VALUES (:nom, :description, :prix, :stock, :categorie)
-    ");
-    $stmt->bindValue(':nom', $nom, PDO::PARAM_STR);
-    $stmt->bindValue(':description', $description, PDO::PARAM_STR);
-    $stmt->bindValue(':prix', $prix);
-    $stmt->bindValue(':categorie', $categorie, PDO::PARAM_STR);
-    $stmt->bindValue(':stock', $stock, PDO::PARAM_INT);
 
-    return $stmt->execute();
+function ajouterProduit(PDO $conn, $nom, $description, $prix, $stock, $id_categorie, $image = null) {
+    try {
+        $conn->beginTransaction();
+
+        $stmt = $conn->prepare("INSERT INTO Produit (nom, description, prix, stock, image)
+            VALUES (:nom, :description, :prix, :stock, :image)
+        ");
+        $stmt->bindValue(':nom', $nom, PDO::PARAM_STR);
+        $stmt->bindValue(':description', $description, PDO::PARAM_STR);
+        $stmt->bindValue(':prix', $prix);
+        $stmt->bindValue(':stock', (int)$stock, PDO::PARAM_INT);
+
+        if ($image === null || $image === '') {
+            $stmt->bindValue(':image', null, PDO::PARAM_NULL);
+        } else {
+            $stmt->bindValue(':image', $image, PDO::PARAM_STR);
+        }
+
+        $stmt->execute();
+
+        $id_produit = $conn->lastInsertId();
+
+        $stmt2 = $conn->prepare("INSERT INTO Produit_Categorie (id_produit, id_categorie)
+            VALUES (:id_produit, :id_categorie)
+        ");
+        $stmt2->bindValue(':id_produit', (int)$id_produit, PDO::PARAM_INT);
+        $stmt2->bindValue(':id_categorie', (int)$id_categorie, PDO::PARAM_INT);
+        $stmt2->execute();
+
+        return $conn->commit();
+    } catch (Exception $e) {
+        if ($conn->inTransaction()) $conn->rollBack();
+        return false;
+    }
 }
 
-function modifierProduit(PDO $conn, $id, $nom, $description, $prix, $categorie, $stock) {
-    $stmt = $conn->prepare("
-        UPDATE Produit
-        SET nom = :nom, description = :description, prix = :prix, categorie = :categorie, stock = :stock
-        WHERE id_produit = :id
-    ");
-    $stmt->bindValue(':nom', $nom, PDO::PARAM_STR);
-    $stmt->bindValue(':description', $description, PDO::PARAM_STR);
-    $stmt->bindValue(':prix', $prix);
-    $stmt->bindValue(':categorie', $categorie, PDO::PARAM_STR);
-    $stmt->bindValue(':stock', $stock, PDO::PARAM_INT);
-    $stmt->bindValue(':id', $id, PDO::PARAM_INT);
 
-    return $stmt->execute();
+function modifierProduit(PDO $conn, $id_produit, $nom, $description, $prix, $id_categorie, $stock, $image = null) {
+    try {
+        $conn->beginTransaction();
+
+        $stmt = $conn->prepare("UPDATE Produit
+            SET nom = :nom,
+                description = :description,
+                prix = :prix,
+                stock = :stock,
+                image = :image
+            WHERE id_produit = :id
+        ");
+        $stmt->bindValue(':nom', $nom, PDO::PARAM_STR);
+        $stmt->bindValue(':description', $description, PDO::PARAM_STR);
+        $stmt->bindValue(':prix', $prix);
+        $stmt->bindValue(':stock', (int)$stock, PDO::PARAM_INT);
+        $stmt->bindValue(':id', (int)$id_produit, PDO::PARAM_INT);
+
+        if ($image === null || $image === '') {
+            $stmt->bindValue(':image', null, PDO::PARAM_NULL);
+        } else {
+            $stmt->bindValue(':image', $image, PDO::PARAM_STR);
+        }
+
+        $stmt->execute();
+
+        $stmtDel = $conn->prepare("DELETE FROM Produit_Categorie WHERE id_produit = :id");
+        $stmtDel->bindValue(':id', (int)$id_produit, PDO::PARAM_INT);
+        $stmtDel->execute();
+
+        $stmtAdd = $conn->prepare("INSERT INTO Produit_Categorie (id_produit, id_categorie)
+            VALUES (:id_produit, :id_categorie)
+        ");
+        $stmtAdd->bindValue(':id_produit', (int)$id_produit, PDO::PARAM_INT);
+        $stmtAdd->bindValue(':id_categorie', (int)$id_categorie, PDO::PARAM_INT);
+        $stmtAdd->execute();
+
+        return $conn->commit();
+    } catch (Exception $e) {
+        if ($conn->inTransaction()) $conn->rollBack();
+        return false;
+    }
 }
+
 
 function supprimerProduit(PDO $conn, $id) {
+   
     $stmt = $conn->prepare("DELETE FROM Produit WHERE id_produit = :id");
     $stmt->bindValue(':id', $id, PDO::PARAM_INT);
     return $stmt->execute();
 }
+function getAllCategories(PDO $conn) {
+    $sql = "SELECT * FROM Categorie ORDER BY nom";
+    $stmt = $conn->query($sql);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 
+function getAllProduits($conn) {
+    $sql = "SELECT p.*, c.nom as categorie, c.id_categorie 
+            FROM Produit p
+            LEFT JOIN Produit_Categorie pc ON p.id_produit = pc.id_produit
+            LEFT JOIN Categorie c ON pc.id_categorie = c.id_categorie
+            ORDER BY p.id_produit DESC";       
+    $stmt = $conn->query($sql);
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+
+
+function getInfosRDV(PDO $conn, ?string $statut = null): array {
+    
+    $sql = "SELECT 
+                r.*, 
+                
+                
+                MAX(dv.granularite) as granularite,
+                
+                -- Infos Vétérinaire
+                COALESCE(u_vet.nom, 'Non assigné') AS vet_nom, 
+                COALESCE(u_vet.prenom, '') AS vet_prenom, 
+                
+                -- Infos Animal
+                COALESCE(a.nom, 'Animal inconnu') AS animal_nom, 
+                a.espece AS animal_espece,
+                a.race AS animal_race,
+                
+                -- Infos Propriétaire
+                COALESCE(u_prop.nom, 'Propriétaire inconnu') AS prop_nom,
+                COALESCE(u_prop.prenom, '') AS prop_prenom,
+                u_prop.id_utilisateur AS id_proprietaire
+
+            FROM Rendez_Vous r
+            
+            LEFT JOIN Utilisateur u_vet ON r.id_veterinaire = u_vet.id_utilisateur
+            LEFT JOIN Animal a ON r.id_animal = a.id_animal
+            LEFT JOIN Utilisateur u_prop ON a.id_proprietaire = u_prop.id_utilisateur
+            
+            -- Jointure Dispo
+            LEFT JOIN Disponibilite_Veterinaire dv ON r.id_veterinaire = dv.id_veterinaire 
+            
+            WHERE 1=1";
+
+    if ($statut !== null && $statut !== '') {
+        $sql .= " AND r.statut = :statut";
+    }
+    
+    // GROUP BY id_rendezvous 
+    $sql .= " GROUP BY r.id_rendezvous";
+    
+    $sql .= " ORDER BY r.date_rdv ASC, r.heure_rdv ASC";
+
+    $stmt = $conn->prepare($sql);
+
+    if ($statut !== null && $statut !== '') {
+        $stmt->bindValue(':statut', $statut, PDO::PARAM_STR);
+    }
+
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function supprimerVeterinaire(PDO $conn, int $id_veterinaire): bool {
+    try {
+        $conn->beginTransaction();
+
+
+        $sqlRdv = "UPDATE Rendez_Vous SET id_veterinaire = NULL WHERE id_veterinaire = :id";
+        $stmtRdv = $conn->prepare($sqlRdv);
+        $stmtRdv->execute([':id' => $id_veterinaire]);
+
+
+        $sqlDispo = "DELETE FROM Disponibilite_Veterinaire WHERE id_veterinaire = :id";
+        $stmtDispo = $conn->prepare($sqlDispo);
+        $stmtDispo->execute([':id' => $id_veterinaire]);
+
+  
+        $sqlSpec = "DELETE FROM Specialisation_Veterinaire WHERE id_veterinaire = :id";
+        $stmtSpec = $conn->prepare($sqlSpec);
+        $stmtSpec->execute([':id' => $id_veterinaire]);
+        
+
+        $sqlAnimaux = "UPDATE Animal SET id_veterinaire = NULL WHERE id_veterinaire = :id";
+        $stmtAnimaux = $conn->prepare($sqlAnimaux);
+        $stmtAnimaux->execute([':id' => $id_veterinaire]);
+
+
+        $sqlUser = "DELETE FROM Utilisateur WHERE id_utilisateur = :id AND role = 'veterinaire'";
+        $stmtUser = $conn->prepare($sqlUser);
+        $stmtUser->execute([':id' => $id_veterinaire]);
+
+        return $conn->commit();
+    } catch (Exception $e) {
+        $conn->rollBack();
+        return false;
+    }
+}
+
+function majCategorieProduit(PDO $conn, int $id_produit, int $id_categorie): bool {
+    try {
+        $conn->beginTransaction(); 
+
+        $stmtDel = $conn->prepare("DELETE FROM Produit_Categorie WHERE id_produit = :id_produit");
+        $stmtDel->bindValue(':id_produit', $id_produit, PDO::PARAM_INT);
+        $stmtDel->execute();
+
+        $stmtAdd = $conn->prepare("INSERT INTO Produit_Categorie (id_produit, id_categorie)
+                                   VALUES (:id_produit, :id_categorie)");
+        $stmtAdd->bindValue(':id_produit', $id_produit, PDO::PARAM_INT);
+        $stmtAdd->bindValue(':id_categorie', $id_categorie, PDO::PARAM_INT);
+        $stmtAdd->execute();
+
+        return $conn->commit();
+    } catch (Exception $e) {
+        if ($conn->inTransaction()) $conn->rollBack();
+        return false;
+    }
+}
+
+function ajouterCategorie(PDO $conn, string $nom): bool {
+    $nom = trim($nom);
+    if ($nom === '') return false;
+
+    $stmt = $conn->prepare("INSERT INTO Categorie(nom) VALUES (:nom)");
+    $stmt->bindValue(':nom', $nom, PDO::PARAM_STR);
+    return $stmt->execute();
+}
+
+function categorieEstUtilisee(PDO $conn, int $id_categorie): bool {
+    $stmt = $conn->prepare("SELECT COUNT(*) FROM Produit_Categorie WHERE id_categorie = :id");
+    $stmt->bindValue(':id', $id_categorie, PDO::PARAM_INT);
+    $stmt->execute();
+    return ((int)$stmt->fetchColumn()) > 0;
+}
+
+/**
+ * Supprime une catégorie SI elle n'est pas utilisée par un produit.
+ */
+function supprimerCategorie(PDO $conn, int $id_categorie): bool {
+    if ($id_categorie <= 0) return false;
+
+    if (categorieEstUtilisee($conn, $id_categorie)) {
+        return false; 
+
+    try {
+        $conn->beginTransaction(); 
+
+        $stmt = $conn->prepare("DELETE FROM Categorie WHERE id_categorie = :id");
+        $stmt->bindValue(':id', $id_categorie, PDO::PARAM_INT);
+        $ok = $stmt->execute();
+
+        $conn->commit();
+        return $ok;
+    } catch (Exception $e) {
+        if ($conn->inTransaction()) $conn->rollBack();
+        return false;
+    }
+}
+}
+
+function rechercherClientsAvance(PDO $connexion, string $recherche, string $tri) {
+    // Sélection des clients (role 'client')
+    $sql = "SELECT * FROM Utilisateur 
+            WHERE lower(role) = 'client'";
+    
+    $params = [];
+
+    // Filtre de recherche (Nom, Prénom, Email, Téléphone)
+    if ($recherche !== '') {
+        $sql .= " AND (nom LIKE :rech OR prenom LIKE :rech OR email LIKE :rech OR telephone LIKE :rech OR CONCAT(nom,' ',prenom) LIKE :rech)";
+        $params[':rech'] = '%'.$recherche.'%';
+    }
+
+    // Gestion du tri
+    switch ($tri) {
+        case 'nom_desc': $sql .= " ORDER BY nom DESC, prenom DESC"; break;
+        case 'prenom_asc': $sql .= " ORDER BY prenom ASC, nom ASC"; break;
+        case 'id_desc':  $sql .= " ORDER BY id_utilisateur DESC"; break;
+        default:         $sql .= " ORDER BY nom ASC, prenom ASC"; break; // Par défaut
+    }
+
+    $stmt = $connexion->prepare($sql);
+    foreach ($params as $k => $v) {
+        $stmt->bindValue($k, $v);
+    }
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>

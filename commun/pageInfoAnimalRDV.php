@@ -25,34 +25,36 @@ $id_rdv = $_GET['id_rdv'];
 </section>
 
 <section class="bloc-choix">
-    <h2>Entrez les informations d'un nouvel animal</h2>
-    <form name="infosClient" method="POST">
-        <label>Nom
-        <input type="text" name="nom"/>
-        </label>
+    <?php if(isset($_SESSION['User_ID'])){ ?>
+        <h2>Entrez les informations d'un nouvel animal</h2>
+        <form name="infosClient" method="POST">
+            <label>Nom
+            <input type="text" name="nom"/>
+            </label>
 
-        <label>Espèce
-        <select name="listeEspece">
-            <?php 
-            renduEspeceAnimal($connexion);
-            ?>
-        </select>
-        </label>
+            <label>Espèce
+            <select name="listeEspece">
+                <?php 
+                renduEspeceAnimal($connexion);
+                ?>
+            </select>
+            </label>
 
-        <label>Race
-        <input type="text" name="race"/>
-        </label>
+            <label>Race
+            <input type="text" name="race"/>
+            </label>
 
-        <label>Date de naissance
-        <input type="text" name="dateNaiss"/>
-        </label>
+            <label>Date de naissance
+            <input type="text" name="dateNaiss"/>
+            </label>
 
-        <section class="contenu">
-            <a class="btn btn-retour" href="pageInfoRDV.php?id_creneau=<?php echo $id_creneau ?>&id_vet=<?php echo $id_vet ?>">Retour</a>
-            <button class="btn btn-confirmer" name="Submit" type="submit">Confirmer</button>
-        </section>
-    </form>
+            <section class="contenu">
+                <a class="btn btn-retour" href="pageInfoRDV.php?id_creneau=<?php echo $id_creneau ?>&id_vet=<?php echo $id_vet ?>">Retour</a>
+                <button class="btn btn-confirmer" name="Submit" type="submit">Confirmer</button>
+            </section>
+        </form>
     <?php 
+    }
         if(isset($_SESSION['User_ID'])){
             ?>
             <h2>Ou reprenez un animal existant</h2>

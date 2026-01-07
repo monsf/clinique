@@ -131,6 +131,10 @@ CREATE TABLE Notification (
 
 
 
+-- Modification de la colonne id_proprietaire pour accepter NULL
+ALTER TABLE Animal MODIFY COLUMN id_proprietaire INT NULL;
+
+
 -- Réactivation des vérif
 SET FOREIGN_KEY_CHECKS = 1;
 

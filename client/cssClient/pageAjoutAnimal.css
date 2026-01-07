@@ -1,0 +1,11 @@
+form {
+    justify-content: space-between ;
+}
+input {
+    margin-bottom: 30px;
+    width: 1100px;
+}
+select {
+    margin-bottom: 40px;
+}
+

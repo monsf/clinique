@@ -1,12 +1,13 @@
 .div_info_profil {
     background-color: white;
-    width: 33%;
-    margin-left: 33%;
+    width: 45%;
+    margin-left: 28%;
     margin-right: 33%;
     margin-top: 7%;
     border-radius: 20%;
     text-align: center;
     height: 60%;
+    margin-bottom: 15%;
     padding-top: 4%;
     
 
@@ -31,34 +32,6 @@
 }
 
 
-.div_info_profil button {
-    background-color: #4CAF50; 
-    color: white;
-    border: none;
-    padding: 12px 24px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    font-weight: bold;
-    border-radius: 8px; 
-    cursor: pointer;
-    transition: all 0.3s ease; 
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
-}
 
 
-.div_info_profil button:hover {
-    background-color: #45a049;
-    transform: translateY(-2px); 
-    box-shadow: 0 6px 8px rgba(0,0,0,0.15); 
-}
 
-
-.div_info_profil button[name="Suppress"] {
-    background-color: #e74c3c;
-}
-
-.div_info_profil button[name="Suppress"]:hover {
-    background-color: #c0392b;
-}

@@ -13,7 +13,7 @@ return $result;
 
 function renduUserInfo(PDO $connexion){
     $user = getUserInfo($connexion);
-    echo "<p> Prénom : " . $user['prenom'] . "</p> <br> <p> Nom : " . $user['nom'] . "</p><br><p> Email : " . $user['email'] . "</p><br><p>Telephone : ". $user['telephone']."</p>";
+    echo "<p><strong> Prénom : </strong>" . $user['prenom'] . "</p> <br> <p> <strong> Nom : </strong>" . $user['nom'] . "</p><br><p> <strong> Email : </strong> " . $user['email'] . "</p><br><p> <strong> Téléphone : </strong> ". $user['telephone']."</p>";
 }
 
 function supprimer_compte(PDO $connexion){

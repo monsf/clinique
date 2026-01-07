@@ -26,9 +26,9 @@ function renduAnimalOfUser(PDO $connexion){
         foreach ($animals as $animal){
             $nextappointment = getNextAppointment($connexion, $animal['id_animal']);
             if($nextappointment != null ){
-                echo "<a href=\"./../client/pageAnimal.php?id_animal=" . $animal['id_animal'] . "\"><div class=\"Card_Animal\"> <p>Nom : " . $animal['nom'] . "</p><br><p>Espece : " . $animal['espece'] . "</p><br><p> Race : ".$animal['race']."</p><br><p>Prochain Rendez-vous : " . $nextappointment[0]['date_rdv'] . " " . $nextappointment[0]['heure_rdv'] . "</p></div></a>";
+                echo "<a href=\"./../client/pageAnimal.php?id_animal=" . $animal['id_animal'] . "\"><div class=\"Card_Animal\"> <p><strong>Nom : </strong>" . $animal['nom'] . "</p><br><p><strong>Espece : </strong>" . $animal['espece'] . "</p><br><p> <strong> Race : </strong>".$animal['race']."</p><br><p><strong> Prochain Rendez-vous : </strong>" . $nextappointment[0]['date_rdv'] . " " . $nextappointment[0]['heure_rdv'] . "</p></div></a>";
             } else {
-                echo "<a href=\"./../client/pageAnimal.php?id_animal=" . $animal['id_animal'] . "\"><div class=\"Card_Animal\"> <p>Nom : " . $animal['nom'] . "</p><br><p>Espece : " . $animal['espece'] . "</p><br><p> Race : ".$animal['race']."</p><br><p>Prochain Rendez-vous : Pas de Rendez-vous prévu </p></div></a>";
+                echo "<a href=\"./../client/pageAnimal.php?id_animal=" . $animal['id_animal'] . "\"><div class=\"Card_Animal\"> <p><strong>Nom : </strong> " . $animal['nom'] . "</p><br><p><strong>Espece : </strong>" . $animal['espece'] . "</p><br><p> <strong> Race : </strong> ".$animal['race']."</p><br><p><strong> Prochain Rendez-vous : </strong> Pas de Rendez-vous prévu </p></div></a>";
             }
         }
         echo '</div>';
@@ -36,6 +36,10 @@ function renduAnimalOfUser(PDO $connexion){
     else {
         header("Location: ../commun/pageConnexion.php");
     }
+}
+
+function renduBtnAjoutAnimal(){
+    echo "<a id=Ajout href=\"./../client/pageAjoutAnimal.php\"> <div class=\"Card_Animal btn btn-confirmer\"> <p> + Ajouter un Animal </p> </div></a>";
 }
 
 

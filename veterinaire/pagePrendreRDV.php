@@ -1,4 +1,26 @@
 <?php 
+// ⚠️ TRAITEMENT AJAX EN TOUT PREMIER
+if (isset($_GET['ajax'])) {
+    session_start();
+    require_once "../Back-End/pdo.php";
+    require_once "../Back-End/Back-Veterinaire.php";
+    
+    header('Content-Type: application/json');
+    
+    if ($_GET['ajax'] == 'animaux' && isset($_GET['client_id'])) {
+        $animaux = getAnimauxClient($connexion, (int)$_GET['client_id']);
+        echo json_encode($animaux);
+    }
+    
+    // Nouveau : récupérer les disponibilités d'un vétérinaire
+    if ($_GET['ajax'] == 'disponibilites' && isset($_GET['vet_id'])) {
+        $dispos = getDisponibilitesVeterinaire($connexion, (int)$_GET['vet_id']);
+        echo json_encode($dispos);
+    }
+    
+    exit();
+}
+
 require_once "headerVeterinaire.php";
 require_once "../Back-End/Back-Veterinaire.php";
 require_once "../Back-End/pdo.php";
@@ -10,14 +32,12 @@ $id_veterinaire = getInfosUtilisateurMail($connexion, $_SESSION['User_Mail'])['i
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['creer_rdv'])) {
     $client_type = $_POST['client_type'];
     
-    // Nouveau client ?
     if ($client_type == 'nouveau') {
         $nom = $_POST['nouveau_nom'];
         $prenom = $_POST['nouveau_prenom'];
         $email = $_POST['nouveau_email'];
         $telephone = $_POST['nouveau_telephone'] ?? '';
         
-        // Créer l'utilisateur
         $sql = "INSERT INTO Utilisateur (nom, prenom, email, telephone, mot_de_passe, role) VALUES (:nom, :prenom, :email, :tel, :mdp, 'client')";
         $stmt = $connexion->prepare($sql);
         $stmt->bindValue(':nom', $nom);
@@ -28,7 +48,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['creer_rdv'])) {
         $stmt->execute();
         $id_client = $connexion->lastInsertId();
         
-        // Créer l'animal
         $animal_nom = $_POST['animal_nom'];
         $animal_espece = $_POST['animal_espece'];
         $sql = "INSERT INTO Animal (nom, espece, id_proprietaire, id_veterinaire) VALUES (:nom, :espece, :prop, :vet)";
@@ -43,28 +62,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['creer_rdv'])) {
         $id_animal = (int)$_POST['animal'];
     }
     
+    $id_vet_rdv = isset($_POST['veterinaire']) ? (int)$_POST['veterinaire'] : $id_veterinaire;
+    
     $date = $_POST['date_rdv'];
     $heure = $_POST['heure_rdv'];
     $motif = $_POST['motif'];
     $commentaire = $_POST['commentaire'] ?? '';
     
-    creerRDVParVeterinaire($connexion, $id_veterinaire, $id_animal, $date, $heure, $motif, $commentaire);
+    creerRDVParVeterinaire($connexion, $id_vet_rdv, $id_animal, $date, $heure, $motif, $commentaire);
     
     header('Location: pagePrendreRDV.php?success=1');
     exit();
 }
 
-// AJAX
-if (isset($_GET['ajax'])) {
-    header('Content-Type: application/json');
-    if ($_GET['ajax'] == 'animaux' && isset($_GET['client_id'])) {
-        echo json_encode(getAnimauxClient($connexion, (int)$_GET['client_id']));
-    }
-    exit();
-}
-
 $clients = getAllClients($connexion);
 $disponibilites = getDisponibilitesVeterinaire($connexion, $id_veterinaire);
+$veterinaires = getAllVeterinaires($connexion);
 ?>
 <link rel="stylesheet" href="cssVeterinaire/pagePrendreRDV.css">
 
@@ -76,6 +89,22 @@ $disponibilites = getDisponibilitesVeterinaire($connexion, $id_veterinaire);
 
 <div class="form-container">
     <form method="POST" id="formRDV">
+        
+        <!-- VÉTÉRINAIRE -->
+        <div class="form-section">
+            <h2>0. Vétérinaire qui assurera le RDV</h2>
+            <div class="form-group">
+                <label>Vétérinaire *</label>
+                <select name="veterinaire" id="selectVeterinaire" required>
+                    <?php foreach ($veterinaires as $vet) { ?>
+                    <option value="<?php echo $vet['id_utilisateur']; ?>" 
+                            <?php echo ($vet['id_utilisateur'] == $id_veterinaire) ? 'selected' : ''; ?>>
+                        <?php echo htmlspecialchars($vet['nom'] . ' ' . $vet['prenom']); ?>
+                    </option>
+                    <?php } ?>
+                </select>
+            </div>
+        </div>
         
         <!-- TYPE DE CLIENT -->
         <div class="form-section">
@@ -104,7 +133,7 @@ $disponibilites = getDisponibilitesVeterinaire($connexion, $id_veterinaire);
             <div class="form-row">
                 <div class="form-group">
                     <label>Client</label>
-                    <select name="client" id="selectClient" onchange="chargerAnimaux()">
+                    <select name="client" id="selectClient">
                         <option value="">-- Choisir un client --</option>
                         <?php foreach ($clients as $c) { ?>
                         <option value="<?php echo $c['id_utilisateur']; ?>"><?php echo htmlspecialchars($c['nom'] . ' ' . $c['prenom'] . ' (' . $c['email'] . ')'); ?></option>
@@ -113,7 +142,7 @@ $disponibilites = getDisponibilitesVeterinaire($connexion, $id_veterinaire);
                 </div>
                 <div class="form-group">
                     <label>Animal</label>
-                    <select name="animal" id="selectAnimal">
+                    <select name="animal" id="selectAnimal" required>
                         <option value="">-- Choisir d'abord un client --</option>
                     </select>
                 </div>
@@ -177,20 +206,23 @@ $disponibilites = getDisponibilitesVeterinaire($connexion, $id_veterinaire);
                 </div>
             </div>
             
-            <?php if (count($disponibilites) > 0) { ?>
-            <div class="dispos-rapides">
-                <p>📅 Disponibilités rapides :</p>
-                <div class="dispos-list">
-                    <?php foreach (array_slice($disponibilites, 0, 5) as $d) { 
-                        $dateObj = new DateTime($d['date_dispo']);
-                    ?>
-                    <button type="button" class="dispo-btn" onclick="setDateTime('<?php echo $d['date_dispo']; ?>', '<?php echo substr($d['heure_debut'], 0, 5); ?>')">
-                        <?php echo $dateObj->format('d/m'); ?> à <?php echo substr($d['heure_debut'], 0, 5); ?>
-                    </button>
-                    <?php } ?>
+            <!-- Zone des disponibilités rapides (dynamique) -->
+            <div id="dispos-container">
+                <?php if (count($disponibilites) > 0) { ?>
+                <div class="dispos-rapides">
+                    <p>⚡ Disponibilités rapides</p>
+                    <div class="dispos-list">
+                        <?php foreach (array_slice($disponibilites, 0, 5) as $d) { 
+                            $dateObj = new DateTime($d['date_dispo']);
+                        ?>
+                        <button type="button" class="dispo-btn" onclick="setDateTime('<?php echo $d['date_dispo']; ?>', '<?php echo substr($d['heure_debut'], 0, 5); ?>')">
+                            <?php echo $dateObj->format('d/m'); ?> · <?php echo substr($d['heure_debut'], 0, 5); ?>
+                        </button>
+                        <?php } ?>
+                    </div>
                 </div>
+                <?php } ?>
             </div>
-            <?php } ?>
         </div>
         
         <!-- MOTIF -->
@@ -214,33 +246,100 @@ $disponibilites = getDisponibilitesVeterinaire($connexion, $id_veterinaire);
             </div>
         </div>
         
-        <button type="submit" name="creer_rdv" class="btn-submit">✓ Créer le rendez-vous</button>
+        <button type="submit" name="creer_rdv" class="btn-submit">✅ Créer le rendez-vous</button>
     </form>
 </div>
 
 <script>
+document.addEventListener('DOMContentLoaded', function() {
+    const selectClient = document.getElementById('selectClient');
+    const selectVeterinaire = document.getElementById('selectVeterinaire');
+    
+    selectClient.addEventListener('change', chargerAnimaux);
+    selectVeterinaire.addEventListener('change', chargerDisponibilites);
+});
+
 function toggleClientType() {
     const type = document.querySelector('input[name="client_type"]:checked').value;
     document.getElementById('sectionExistant').style.display = type === 'existant' ? 'block' : 'none';
     document.getElementById('sectionNouveau').style.display = type === 'nouveau' ? 'block' : 'none';
+    
+    const selectAnimal = document.getElementById('selectAnimal');
+    if (type === 'existant') {
+        selectAnimal.setAttribute('required', 'required');
+    } else {
+        selectAnimal.removeAttribute('required');
+    }
 }
 
 function chargerAnimaux() {
     const clientId = document.getElementById('selectClient').value;
     const selectAnimal = document.getElementById('selectAnimal');
     
+    selectAnimal.innerHTML = '<option value="">⏳ Chargement...</option>';
+    
     if (!clientId) {
         selectAnimal.innerHTML = '<option value="">-- Choisir d\'abord un client --</option>';
         return;
     }
     
-    fetch('?ajax=animaux&client_id=' + clientId)
-        .then(r => r.json())
+    fetch(`pagePrendreRDV.php?ajax=animaux&client_id=${clientId}`)
+        .then(response => response.json())
         .then(data => {
+            if (!data || data.length === 0) {
+                selectAnimal.innerHTML = '<option value="">❌ Aucun animal pour ce client</option>';
+                return;
+            }
+            
             selectAnimal.innerHTML = '<option value="">-- Choisir un animal --</option>';
-            data.forEach(a => {
-                selectAnimal.innerHTML += `<option value="${a.id_animal}">${a.nom} (${a.espece || 'N/A'})</option>`;
+            data.forEach(animal => {
+                const option = document.createElement('option');
+                option.value = animal.id_animal;
+                option.textContent = `${animal.nom} (${animal.espece || 'N/A'})`;
+                selectAnimal.appendChild(option);
             });
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            selectAnimal.innerHTML = '<option value="">⚠️ Erreur de chargement</option>';
+        });
+}
+
+function chargerDisponibilites() {
+    const vetId = document.getElementById('selectVeterinaire').value;
+    const container = document.getElementById('dispos-container');
+    
+    if (!vetId) return;
+    
+    container.innerHTML = '<p style="text-align:center;">⏳ Chargement des disponibilités...</p>';
+    
+    fetch(`pagePrendreRDV.php?ajax=disponibilites&vet_id=${vetId}`)
+        .then(response => response.json())
+        .then(data => {
+            if (!data || data.length === 0) {
+                container.innerHTML = '<p style="text-align:center;color:#999;">Aucune disponibilité pour ce vétérinaire</p>';
+                return;
+            }
+            
+            // Afficher les 5 premières disponibilités
+            let html = '<div class="dispos-rapides"><p>⚡ Disponibilités rapides</p><div class="dispos-list">';
+            
+            data.slice(0, 5).forEach(dispo => {
+                const date = new Date(dispo.date_dispo);
+                const dateStr = date.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit' });
+                const heure = dispo.heure_debut.substring(0, 5);
+                
+                html += `<button type="button" class="dispo-btn" onclick="setDateTime('${dispo.date_dispo}', '${heure}')">
+                    ${dateStr} · ${heure}
+                </button>`;
+            });
+            
+            html += '</div></div>';
+            container.innerHTML = html;
+        })
+        .catch(error => {
+            console.error('Erreur:', error);
+            container.innerHTML = '<p style="text-align:center;color:#e74c3c;">⚠️ Erreur de chargement</p>';
         });
 }
 

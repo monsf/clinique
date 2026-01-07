@@ -327,13 +327,7 @@ function getAllClients(PDO $connexion) {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-function getAnimauxClient(PDO $connexion, int $id_client) {
-    $sql = "SELECT * FROM Animal WHERE id_proprietaire = :id_client ORDER BY nom ASC";
-    $stmt = $connexion->prepare($sql);
-    $stmt->bindValue(':id_client', $id_client, PDO::PARAM_INT);
-    $stmt->execute();
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
+
 
 function getMotifs(PDO $connexion) {
     $sql = "SELECT * FROM Motif_Consultation ORDER BY nom_motif ASC";
@@ -403,6 +397,15 @@ function getJoursMoisAvecRDV(PDO $connexion, int $id_veterinaire, int $year, int
         $result[$row['jour']] = $row['nb_rdv'];
     }
     return $result;
+}
+
+
+function getAnimauxClient(PDO $connexion, int $id_client) {
+    $sql = "SELECT * FROM Animal WHERE id_proprietaire = :id_client ORDER BY nom ASC";
+    $stmt = $connexion->prepare($sql);
+    $stmt->bindValue(':id_client', $id_client, PDO::PARAM_INT);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
 ?>

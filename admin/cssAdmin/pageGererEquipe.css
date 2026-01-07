@@ -1,6 +1,3 @@
-/* pageGererEquipe.css */
-
-/* TITRES */
 h1 {
     text-align: center;
     color: #2a7da6;
@@ -21,7 +18,7 @@ h4 {
     font-size: 1.2em;
 }
 
-/* CONTENEUR PRINCIPAL */
+
 main.gerer-equipe {
     max-width: 1200px;
     margin: 0 auto;
@@ -29,14 +26,12 @@ main.gerer-equipe {
     min-height: calc(100vh - 150px);
 }
 
-/* BLOC GLOBAL */
+
 .bloc {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    /* Liste vétérinaires + ajout */
     gap: 30px;
     align-items: start;
-    /* Important pour que l’ajout reste en haut */
 }
 
 /* LISTE DES VÉTÉRINAIRES */
@@ -196,7 +191,31 @@ main.gerer-equipe {
     background-color: #0056b3;
 }
 
-/* Pour mobile : on empile les éléments */
+/* Bouton supprimer vétérinaire */
+.btn-supprimer-vet {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-supprimer-vet:hover {
+    background-color: #c0392b;
+}
+
+
+.vet-info .actions-vet {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+
 @media (max-width: 600px) {
     .filtre-veterinaire {
         flex-direction: column;
@@ -214,7 +233,6 @@ main.gerer-equipe {
 @media (max-width: 1024px) {
     .bloc {
         grid-template-columns: 1fr;
-        /* Bloc empilé sur petit écran */
     }
 }
 

@@ -216,6 +216,12 @@ function modifierProduit(PDO $conn, $id_produit, $nom, $description, $prix, $id_
         $stmtDel->bindValue(':id', (int)$id_produit, PDO::PARAM_INT);
         $stmtDel->execute();
 
+        $id_categorie = (int)$id_categorie;
+        if ($id_categorie <= 0) {
+            throw new Exception("Catégorie invalide");
+        }
+
+
         $stmtAdd = $conn->prepare("INSERT INTO Produit_Categorie (id_produit, id_categorie)
             VALUES (:id_produit, :id_categorie)
         ");
@@ -384,25 +390,34 @@ function categorieEstUtilisee(PDO $conn, int $id_categorie): bool {
  * Supprime une catégorie SI elle n'est pas utilisée par un produit.
  */
 function supprimerCategorie(PDO $conn, int $id_categorie): bool {
-    if ($id_categorie <= 0) return false;
+    if ($id_categorie <= 0) {
+        return false;
+    }
 
+    // Si la catégorie est utilisée, on refuse
     if (categorieEstUtilisee($conn, $id_categorie)) {
-        return false; 
+        return false;
+    }
 
     try {
-        $conn->beginTransaction(); 
+        $conn->beginTransaction();
 
         $stmt = $conn->prepare("DELETE FROM Categorie WHERE id_categorie = :id");
         $stmt->bindValue(':id', $id_categorie, PDO::PARAM_INT);
-        $ok = $stmt->execute();
 
-        $conn->commit();
-        return $ok;
+        $ok = $stmt->execute();   // true/false
+        if (!$ok) {
+            $conn->rollBack();
+            return false;
+        }
+
+        return $conn->commit();
     } catch (Exception $e) {
-        if ($conn->inTransaction()) $conn->rollBack();
+        if ($conn->inTransaction()) {
+            $conn->rollBack();
+        }
         return false;
     }
-}
 }
 
 function rechercherClientsAvance(PDO $connexion, string $recherche, string $tri) {

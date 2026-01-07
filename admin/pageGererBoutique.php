@@ -3,8 +3,9 @@ require_once "headerAdmin.php";
 require_once "../Back-End/pdo.php";
 require_once "../Back-End/RecuperationInformation-Back.php";
 
-$UPLOAD_DIR = __DIR__ . "/../uploads/produits/";  // chemin disque
-$UPLOAD_URL = "../uploads/produits/";             // chemin pour afficher
+
+$UPLOAD_DIR = __DIR__ . "/../uploads/produits/";   // chemin disque
+$UPLOAD_URL = "../uploads/produits/";              // chemin pour afficher
 
 if (!is_dir($UPLOAD_DIR)) {
     mkdir($UPLOAD_DIR, 0775, true);
@@ -14,12 +15,19 @@ if (!is_dir($UPLOAD_DIR)) {
 $message_success = "";
 $message_error = "";
 
+$search = trim($_GET['search'] ?? ''); // barre de recherche
+$tri_active = $_GET['tri'] ?? 'AZ';    // AZ | ZA | prix_croissant | prix_decroissant
+$stock_active = $_GET['stock'] ?? 'all'; // all | dispo | indispo
+$categorie_active = $_GET['categorie'] ?? 'all'; // all | <id_categorie>
 
-$categories_db = getAllCategories($connexion);
+
+if (!in_array($tri_active, ['AZ', 'ZA', 'prix_croissant', 'prix_decroissant'], true)) $tri_active = 'AZ';
+if (!in_array($stock_active, ['all', 'dispo', 'indispo'], true)) $stock_active = 'all';
+$categorie_active = ($categorie_active === '' ? 'all' : $categorie_active);
+
 
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
-
 
     $uploadImage = function(string $fieldName) use ($UPLOAD_DIR) : ?string {
         if (!isset($_FILES[$fieldName]) || $_FILES[$fieldName]['error'] !== UPLOAD_ERR_OK) {
@@ -29,15 +37,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $tmp = $_FILES[$fieldName]['tmp_name'];
         $original = basename($_FILES[$fieldName]['name']);
 
-        // extension
         $ext = strtolower(pathinfo($original, PATHINFO_EXTENSION));
         $allowed = ['jpg', 'jpeg', 'png', 'webp'];
-
         if (!in_array($ext, $allowed, true)) {
             return null;
         }
 
-        // nom unique
         $newName = uniqid("p_", true) . "." . $ext;
         $dest = $UPLOAD_DIR . $newName;
 
@@ -58,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $_POST['prix'] ?? 0,
             $_POST['stock'] ?? 0,
             (int)($_POST['id_categorie'] ?? 0),
-            $imageName 
+            $imageName
         );
 
         if ($ok) $message_success = "Produit ajouté.";
@@ -73,7 +78,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
         $supprimer_image = isset($_POST['supprimer_image']) && $_POST['supprimer_image'] === '1';
         $newImageName = $uploadImage('image'); // peut être null si pas d’upload
-
 
         $finalImage = $oldImage;
         if ($supprimer_image) $finalImage = null;
@@ -91,14 +95,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         );
 
         if ($ok) {
-            // si on a remplacé ou supprimé on supprimer ancien fichier
             if (($supprimer_image || $newImageName !== null) && !empty($oldImage)) {
                 $oldPath = $UPLOAD_DIR . $oldImage;
                 if (is_file($oldPath)) @unlink($oldPath);
             }
             $message_success = "Produit modifié.";
         } else {
-            // si l’update a échoué et qu’on avait upload une nouvelle image on peut nettoyer
             if ($newImageName !== null) {
                 $newPath = $UPLOAD_DIR . $newImageName;
                 if (is_file($newPath)) @unlink($newPath);
@@ -107,11 +109,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         }
     }
 
-
     elseif ($_POST['action'] === 'supprimer') {
         $id = (int)($_POST['id_produit'] ?? 0);
 
-        // récupérer l’image avant suppression, pour supprimer le fichier
         $pOld = getProduitById($connexion, $id);
         $oldImage = $pOld['image'] ?? null;
 
@@ -127,16 +127,84 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $message_error = "Erreur lors de la suppression du produit.";
         }
     }
-}
 
+
+    elseif ($_POST['action'] === 'ajouter_categorie') {
+        $nomCat = trim($_POST['nom_categorie'] ?? '');
+        if ($nomCat === '') {
+            $message_error = "Nom de catégorie vide.";
+        } else {
+            $ok = ajouterCategorie($connexion, $nomCat);
+            if ($ok) $message_success = "Catégorie ajoutée.";
+            else $message_error = "Erreur lors de l'ajout de la catégorie.";
+        }
+    }
+
+    elseif ($_POST['action'] === 'supprimer_categorie') {
+        $idCat = (int)($_POST['id_categorie'] ?? 0);
+        if ($idCat <= 0) {
+            $message_error = "Catégorie invalide.";
+        } else {
+            $ok = supprimerCategorie($connexion, $idCat);
+            if ($ok) $message_success = "Catégorie supprimée.";
+            else $message_error = "Impossible de supprimer (catégorie utilisée ou erreur).";
+        }
+    }
+}
 
 $categories_db = getAllCategories($connexion);
 $produits = getAllProduits($connexion);
+
+/* Filtre catégorie (par id) */
+if ($categorie_active !== 'all') {
+    $idCat = (int)$categorie_active;
+    $produits = array_filter($produits, fn($p) => (int)($p['id_categorie'] ?? 0) === $idCat);
+}
+
+/* Filtre stock */
+if ($stock_active === 'dispo') {
+    $produits = array_filter($produits, fn($p) => (int)($p['stock'] ?? 0) > 0);
+} elseif ($stock_active === 'indispo') {
+    $produits = array_filter($produits, fn($p) => (int)($p['stock'] ?? 0) === 0);
+}
+
+/* Recherche */
+if ($search !== '') {
+    $search_lower = mb_strtolower($search);
+    $produits = array_filter($produits, function($p) use ($search_lower) {
+        $nom = mb_strtolower($p['nom'] ?? '');
+        $desc = mb_strtolower($p['description'] ?? '');
+        return (mb_strpos($nom, $search_lower) !== false) || (mb_strpos($desc, $search_lower) !== false);
+    });
+}
+
+/* Tri */
+$produits = array_values($produits);
+
+if ($tri_active === 'ZA') {
+    usort($produits, fn($a, $b) => strcasecmp($b['nom'] ?? '', $a['nom'] ?? ''));
+} elseif ($tri_active === 'prix_croissant') {
+    usort($produits, fn($a, $b) => (float)($a['prix'] ?? 0) <=> (float)($b['prix'] ?? 0));
+} elseif ($tri_active === 'prix_decroissant') {
+    usort($produits, fn($a, $b) => (float)($b['prix'] ?? 0) <=> (float)($a['prix'] ?? 0));
+} else {
+    usort($produits, fn($a, $b) => strcasecmp($a['nom'] ?? '', $b['nom'] ?? ''));
+}
+
+/* Helpers URL */
+$search_param = ($search !== '') ? '&search=' . urlencode($search) : '';
+$tri_param = ($tri_active !== '') ? '&tri=' . urlencode($tri_active) : '';
+$stock_param = ($stock_active !== '') ? '&stock=' . urlencode($stock_active) : '';
+$categorie_param = ($categorie_active !== '') ? '&categorie=' . urlencode($categorie_active) : '';
 ?>
 
 <link rel="stylesheet" href="cssAdmin/pageGererBoutique.css">
 
 <h1>Gérer la Boutique</h1>
+
+<div class="raccourcis-boutique">
+  <a class="btn-raccourci" href="#bottom-grid">Ajouter/Supprimer un produit ou une catégprie</a>
+</div>
 
 <?php if (!empty($message_success)): ?>
   <div class="message-success"><?php echo htmlspecialchars($message_success); ?></div>
@@ -145,6 +213,51 @@ $produits = getAllProduits($connexion);
 <?php if (!empty($message_error)): ?>
   <div class="message-error"><?php echo htmlspecialchars($message_error); ?></div>
 <?php endif; ?>
+
+<!-- BARRE FILTRES / RECHERCHE -->
+<section class="filtres-produits">
+  <h2>Filtres produits</h2>
+
+  <form method="GET" class="filtres-form">
+    <div class="filtres-row">
+      <input
+        class="input-recherche"
+        type="search"
+        name="search"
+        placeholder="Rechercher (nom/description)..."
+        value="<?php echo htmlspecialchars($search); ?>"
+      >
+
+      <select name="categorie">
+        <option value="all" <?php if ($categorie_active === 'all') echo 'selected'; ?>>Toutes catégories</option>
+        <?php foreach ($categories_db as $cat): ?>
+          <option value="<?php echo (int)$cat['id_categorie']; ?>"
+            <?php if ((string)$categorie_active === (string)$cat['id_categorie']) echo 'selected'; ?>>
+            <?php echo htmlspecialchars($cat['nom']); ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+
+      <select name="tri">
+        <option value="AZ" <?php if ($tri_active === 'AZ') echo 'selected'; ?>>A-Z</option>
+        <option value="ZA" <?php if ($tri_active === 'ZA') echo 'selected'; ?>>Z-A</option>
+        <option value="prix_croissant" <?php if ($tri_active === 'prix_croissant') echo 'selected'; ?>>Prix croissant</option>
+        <option value="prix_decroissant" <?php if ($tri_active === 'prix_decroissant') echo 'selected'; ?>>Prix décroissant</option>
+      </select>
+
+      <select name="stock">
+        <option value="all" <?php if ($stock_active === 'all') echo 'selected'; ?>>Stock : Tous</option>
+        <option value="dispo" <?php if ($stock_active === 'dispo') echo 'selected'; ?>>Disponible</option>
+        <option value="indispo" <?php if ($stock_active === 'indispo') echo 'selected'; ?>>Indisponible</option>
+      </select>
+    </div>
+
+    <div class="filtres-actions">
+      <button type="submit" class="btn-valider">Valider</button>
+      <a class="btn-reset" href="pageGererBoutique.php">Réinitialiser</a>
+    </div>
+  </form>
+</section>
 
 <!-- Liste des produits -->
 <section class="liste-produits">
@@ -202,7 +315,7 @@ $produits = getAllProduits($connexion);
             <td>
               <input type="hidden" name="id_produit" value="<?php echo (int)$p['id_produit']; ?>">
               <button type="submit" name="action" value="modifier" class="btn-modifier">Modifier</button>
-              <button type="submit" name="action" value="supprimer" class="btn-supprimer">Supprimer</button>
+              <button type="submit" name="action" value="supprimer" class="btn-supprimer" onclick="return confirm('Supprimer ce produit ?');">Supprimer</button>
             </td>
           </form>
         </tr>
@@ -210,44 +323,81 @@ $produits = getAllProduits($connexion);
       </tbody>
     </table>
   <?php else: ?>
-    <p>Aucun produit disponible.</p>
+    <p>Aucun produit disponible (avec ces filtres).</p>
   <?php endif; ?>
 </section>
 
-<!-- Ajouter un produit -->
-<section class="ajouter-produit" id="ajouter-produit">
-  <h2>Ajouter un nouveau produit</h2>
+<section class="bottom-grid" id="bottom-grid">
 
-  <form method="POST" enctype="multipart/form-data">
-    <input type="hidden" name="action" value="ajouter">
+  <!-- Ajouter un produit -->
+  <section class="ajouter-produit" id="ajouter-produit">
+    <h2>Ajouter un nouveau produit</h2>
 
-    <label>Nom</label>
-    <input type="text" name="nom" required>
+    <form method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="action" value="ajouter">
 
-    <label>Description</label>
-    <input type="text" name="description" required>
+      <label>Nom</label>
+      <input type="text" name="nom" required>
 
-    <label>Prix (€)</label>
-    <input type="number" step="0.01" name="prix" required>
+      <label>Description</label>
+      <input type="text" name="description" required>
 
-    <label>Catégorie</label>
-    <select name="id_categorie" required>
-      <option value="">-- Sélectionner une catégorie --</option>
-      <?php foreach ($categories_db as $cat): ?>
-        <option value="<?php echo (int)$cat['id_categorie']; ?>">
-          <?php echo htmlspecialchars($cat['nom']); ?>
-        </option>
-      <?php endforeach; ?>
-    </select>
+      <label>Prix (€)</label>
+      <input type="number" step="0.01" name="prix" required>
 
-    <label>Stock</label>
-    <input type="number" name="stock" min="0" required>
+      <label>Catégorie</label>
+      <select name="id_categorie" required>
+        <option value="">-- Sélectionner une catégorie --</option>
+        <?php foreach ($categories_db as $cat): ?>
+          <option value="<?php echo (int)$cat['id_categorie']; ?>">
+            <?php echo htmlspecialchars($cat['nom']); ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
 
-    <label>Image</label>
-    <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+      <label>Stock</label>
+      <input type="number" name="stock" min="0" required>
 
-    <button type="submit">Ajouter</button>
-  </form>
+      <label>Image</label>
+      <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+
+      <button type="submit">Ajouter</button>
+    </form>
+  </section>
+
+  <!-- Ajouter une catégorie -->
+  <section class="ajouter-categorie" id="ajouter-categorie">
+    <h2>Ajouter une catégorie</h2>
+
+    <form method="POST">
+      <input type="hidden" name="action" value="ajouter_categorie">
+
+      <label>Nom de la catégorie</label>
+      <input type="text" name="nom_categorie" required>
+
+      <button type="submit">Ajouter la catégorie</button>
+    </form>
+
+    <hr style="margin:18px 0; border:none; border-top:1px solid #eee;">
+
+    <h2>Supprimer une catégorie</h2>
+    <form method="POST" onsubmit="return confirm('Supprimer cette catégorie ? (possible seulement si non utilisée)');">
+      <input type="hidden" name="action" value="supprimer_categorie">
+
+      <label>Catégorie</label>
+      <select name="id_categorie" required>
+        <option value="">-- Sélectionner --</option>
+        <?php foreach ($categories_db as $cat): ?>
+          <option value="<?php echo (int)$cat['id_categorie']; ?>">
+            <?php echo htmlspecialchars($cat['nom']); ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+
+      <button type="submit" class="btn-supprimer-cat">Supprimer la catégorie</button>
+    </form>
+  </section>
+
 </section>
 
 <?php include "footerAdmin.php"; ?>

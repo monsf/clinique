@@ -25,7 +25,6 @@ $id_rdv = $_GET['id_rdv'];
 </section>
 
 <section class="bloc-choix">
-    <?php if(isset($_SESSION['User_ID'])){ ?>
         <h2>Entrez les informations d'un nouvel animal</h2>
         <form name="infosClient" method="POST">
             <label>Nom
@@ -54,7 +53,6 @@ $id_rdv = $_GET['id_rdv'];
             </section>
         </form>
     <?php 
-    }
         if(isset($_SESSION['User_ID'])){
             ?>
             <h2>Ou reprenez un animal existant</h2>

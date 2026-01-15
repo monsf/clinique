@@ -26,7 +26,7 @@ if (empty($_SESSION['Role']) || $_SESSION['Role'] != "veterinaire") {
 
         <nav class="vet-nav">
             <a href="index.php">Tableau de bord</a>
-            <a href="pagelisteanimeau.php">Animaux</a>
+            <a href="pagelisteanimeau.php">Clients</a>
             <a href="pageprochainrdv.php">Mon agenda</a>
             <a href="pagedisponibilité.php">Disponibilités</a>
             <a href="pagePrendreRDV.php">Prendre RDV</a>

@@ -43,7 +43,7 @@ $id_rdv = $_GET['id_rdv'];
             <input type="text" name="race"/>
             </label>
 
-            <label>Date de naissance
+            <label>Date de naissance (jj/mm/aaaa)
             <input type="text" name="dateNaiss"/>
             </label>
 

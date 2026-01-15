@@ -64,6 +64,12 @@ if($_SESSION['User_ID'] == null){
     </form>
 </div>
 
+<?php 
+renduRDVPrevu($connexion, $_SESSION['User_ID']);
+
+renduHistoRDV($connexion, $_SESSION['User_ID']);
+?>
+
 <?php
 require_once "../footer.php";
 ?>

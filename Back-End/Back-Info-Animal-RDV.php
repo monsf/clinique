@@ -39,7 +39,11 @@ function add_animal(PDO $connexion, $Nom, $race, $date_naissance, $espece){
         $stmt = $connexion->prepare($sql);
         $stmt->bindValue(":date_naissance", $date_sql, PDO::PARAM_STR);
         $stmt->bindValue(":race", $race, PDO::PARAM_STR);
-        $stmt->bindValue(":id_proprio",$_SESSION['User_ID'], PDO::PARAM_INT);
+        if (isset($_SESSION['User_ID'])){
+            $stmt->bindValue(":id_proprio",$_SESSION['User_ID'], PDO::PARAM_INT);
+        } else {
+            $stmt->bindValue(":id_proprio", 9,PDO::PARAM_INT);
+        }
         $stmt->bindValue(":espece", $espece, PDO::PARAM_STR);
         $stmt->bindValue(":nom", $Nom, PDO::PARAM_STR);
         $stmt->execute();

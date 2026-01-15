@@ -1,104 +1,273 @@
-/* pageListeClient.css */
-.clients-section {
-    max-width: 1000px;
-    margin: 20px auto;
-    padding: 0 15px;
-}
-
+/* TITRE PRINCIPAL */
 h1 {
     text-align: center;
-    color: #2a7da6;
-    margin: 30px 0;
-    font-size: 1.8em;
+    color: #14557e;
+    margin: 15px 0 20px;
+    font-size: 1.8rem;
+    font-weight: 700;
 }
 
-/* TITRES */
-.clients-section h1 {
+/* --- BARRE DE FILTRES --- */
+.filtre-bar {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    padding: 18px 20px 14px;
+    margin-bottom: 18px;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.filtre-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.filtre-ligne {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    /* Barre de recherche plus large */
+    gap: 12px;
+}
+
+.filtre-champ label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 4px;
+}
+
+.champ-icone {
+    position: relative;
+}
+
+.champ-icone span {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.6;
+}
+
+.champ-icone input {
+    width: 100%;
+    padding: 10px 10px 10px 35px;
+    /* Espace pour l'icône */
+    border-radius: 8px;
+    border: 1px solid #d0d7e2;
+    font-size: 0.95rem;
+}
+
+.filtre-champ select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #d0d7e2;
+    background: white;
+    cursor: pointer;
+}
+
+.filtre-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn-principal,
+.btn-secondaire {
+    border-radius: 999px;
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-principal {
+    background: #167aa8;
+    color: white;
+}
+
+.btn-principal:hover {
+    background: #126085;
+}
+
+.btn-secondaire {
+    background: #f1f4fb;
+    color: #555;
+}
+
+.btn-secondaire:hover {
+    background: #e2e8f0;
+}
+
+.resume-filtre {
     text-align: center;
-    color: #2a7da6;
-    margin: 30px 0;
-    font-size: 2em;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+/* --- GRILLE DES CLIENTS --- */
+.liste-clients {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    padding: 0 10px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.carte-client {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+.carte-client:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* EN-TÊTE CARTE */
+.carte-client-header {
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #167aa8, #14557e);
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.carte-client-header h2 {
+    font-size: 1.3rem;
+    margin: 0 0 5px 0;
+    font-weight: 700;
+}
+
+.carte-client-header .contact-info {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    margin: 0;
+}
+
+.badge-id {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
     font-weight: bold;
 }
 
-.clients-section h2 {
-    color: #333;
-    margin: 20px 0 10px;
-    font-size: 1.5em;
+/* CORPS CARTE */
+.carte-client-body {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f0;
 }
 
-.clients-section h4 {
-    color: #555;
-    margin: 15px 0 5px;
-    font-size: 1.2em;
-}
-
-/* CARTE CLIENT */
-.clients-section .carte-client {
-    background: white;
-    padding: 20px 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
-    margin-bottom: 25px;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.clients-section .carte-client:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
-}
-
-/* NOM CLIENT */
-.clients-section .carte-client h2 {
-    color: #2a7da6;
-    margin-bottom: 10px;
-}
-
-/* LISTE ANIMAUX */
-.clients-section .liste-animaux {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 15px;
-}
-
-.clients-section .animal-card {
-    background: #f9f9f9;
-    padding: 15px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.clients-section .animal-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-}
-
-.clients-section .animal-card p {
+.carte-client-body p {
     margin: 5px 0;
-    color: #555;
+    color: #444;
+    font-size: 0.95rem;
 }
 
-.clients-section .animal-card .vet {
+/* SECTION ANIMAUX */
+.carte-client-animaux {
+    padding: 15px 20px;
+    background: #fcfcfc;
+    flex-grow: 1;
+}
+
+.carte-client-animaux h3 {
+    font-size: 1rem;
+    color: #167aa8;
+    margin-top: 0;
+    margin-bottom: 10px;
+    border-bottom: 2px solid #eef2f5;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.liste-animaux-client {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.animal-item {
+    background: white;
+    border: 1px solid #e0e6ed;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+.animal-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.animal-info .espece {
+    font-size: 0.8rem;
+    color: #888;
+    font-style: italic;
+}
+
+.race-info {
+    margin: 0 0 5px 0;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+.vet-info {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #2c8a6b;
+    /* Vert médical */
     font-weight: 600;
-    color: #2a7da6;
+    border-top: 1px dashed #eee;
+    padding-top: 6px;
+}
+
+.no-animal {
+    font-style: italic;
+    color: #999;
+    font-size: 0.9rem;
+}
+
+.aucun-resultat {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: #777;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
 }
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
-    .clients-section .liste-animaux {
+    .filtre-ligne {
         grid-template-columns: 1fr;
     }
 
-    .clients-section h1 {
-        font-size: 1.7em;
+    .carte-client-header {
+        flex-direction: column;
+        gap: 10px;
     }
 
-    .clients-section h2 {
-        font-size: 1.3em;
-    }
-
-    .clients-section h4 {
-        font-size: 1em;
+    .badge-id {
+        align-self: flex-start;
     }
 }

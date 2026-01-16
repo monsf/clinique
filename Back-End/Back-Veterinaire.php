@@ -215,12 +215,19 @@ function getProprietairesVeterinaire(PDO $connexion, int $id_veterinaire) {
   - Un créneau est considéré pris s'il existe un RDV "prévu" qui match exactement:
     (id_veterinaire, date_rdv, heure_rdv) = (id_veterinaire, date_dispo, heure_debut)
 */
-function getDisponibilitesVeterinaire(PDO $connexion, int $id_veterinaire) {
+function getDisponibilitesVeterinaire(PDO $connexion, int $id_veterinaire, ?string $date = null) {
     $sql = "
         SELECT d.*
         FROM Disponibilite_Veterinaire d
         WHERE d.id_veterinaire = :id_vet
           AND d.date_dispo >= CURDATE()
+    ";
+
+    if ($date !== null) {
+        $sql .= " AND d.date_dispo = :date_dispo ";
+    }
+
+    $sql .= "
           AND NOT EXISTS (
               SELECT 1
               FROM Rendez_Vous rv
@@ -231,8 +238,14 @@ function getDisponibilitesVeterinaire(PDO $connexion, int $id_veterinaire) {
           )
         ORDER BY d.date_dispo ASC, d.heure_debut ASC
     ";
+
     $stmt = $connexion->prepare($sql);
     $stmt->bindValue(':id_vet', $id_veterinaire, PDO::PARAM_INT);
+
+    if ($date !== null) {
+        $stmt->bindValue(':date_dispo', $date, PDO::PARAM_STR);
+    }
+
     $stmt->execute();
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
@@ -366,11 +379,57 @@ function creerRDVParVeterinaire(PDO $connexion, int $id_veterinaire, int $id_ani
     return $connexion->lastInsertId();
 }
 
-function annulerRDV(PDO $connexion, int $id_rdv) {
-    $sql = "UPDATE Rendez_Vous SET statut = 'annulé' WHERE id_rendezvous = :id_rdv";
-    $stmt = $connexion->prepare($sql);
-    $stmt->bindValue(':id_rdv', $id_rdv, PDO::PARAM_INT);
-    $stmt->execute();
+/**
+ * Annule un RDV et remet automatiquement le créneau en disponibilité.
+ * - Si la ligne de disponibilité existe: on met est_disponible = 1.
+ * - Si elle n'existe pas (par ex. supprimée lors de la réservation): on la recrée.
+ */
+function annulerRDV(PDO $connexion, int $id_rdv, int $granularite = 30) {
+    $connexion->beginTransaction();
+    try {
+        $rdv = getRDVById($connexion, $id_rdv);
+        if (!$rdv) {
+            throw new Exception("RDV introuvable (id={$id_rdv}).");
+        }
+
+        // 1) Annuler le RDV
+        $sql = "UPDATE Rendez_Vous SET statut = 'annulé' WHERE id_rendezvous = :id_rdv";
+        $stmt = $connexion->prepare($sql);
+        $stmt->bindValue(':id_rdv', $id_rdv, PDO::PARAM_INT);
+        $stmt->execute();
+
+        // 2) Remettre / recréer la disponibilité correspondante
+        $heure = $rdv['heure_rdv'];
+        $heure = (strlen($heure) === 5) ? ($heure . ":00") : $heure;
+
+        // Tentative: si le créneau existe déjà dans Disponibilite_Veterinaire, on le remet dispo
+        $sql = "UPDATE Disponibilite_Veterinaire
+                SET est_disponible = 1
+                WHERE id_veterinaire = :id_vet
+                  AND date_dispo = :date_dispo
+                  AND heure_debut = :heure_debut";
+        $stmt = $connexion->prepare($sql);
+        $stmt->bindValue(':id_vet', (int)$rdv['id_veterinaire'], PDO::PARAM_INT);
+        $stmt->bindValue(':date_dispo', $rdv['date_rdv'], PDO::PARAM_STR);
+        $stmt->bindValue(':heure_debut', $heure, PDO::PARAM_STR);
+        $stmt->execute();
+
+        // Si aucune ligne n'a été mise à jour => le créneau n'existe pas => on le recrée
+        if ($stmt->rowCount() === 0) {
+            recreerDisponibiliteDepuisRDV(
+                $connexion,
+                (int)$rdv['id_veterinaire'],
+                $rdv['date_rdv'],
+                $heure,
+                $granularite
+            );
+        }
+
+        $connexion->commit();
+    } catch (Throwable $e) {
+        $connexion->rollBack();
+        throw $e;
+    }
 }
 
 function terminerRDV(PDO $connexion, int $id_rdv) {

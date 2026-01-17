@@ -1,128 +1,159 @@
-<?php 
-require_once "headerAdmin.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
+<?php
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+
 require_once "../Back-End/pdo.php";
 
-
+// 1. RÉCUPÉRATION DES FILTRES
 $recherche = isset($_GET['q']) ? trim($_GET['q']) : '';
-$filtre_tri = $_GET['tri'] ?? 'nom_asc';
+$filtre_espece = $_GET['espece'] ?? 'tous';
+$tri = $_GET['tri'] ?? 'nom_asc';
 
+// 2. FONCTIONS DE DONNÉES
+function getEspeces(PDO $connexion) {
+    $sql = "SELECT DISTINCT espece FROM Animal WHERE espece IS NOT NULL AND espece <> '' ORDER BY espece ASC";
+    $st = $connexion->prepare($sql);
+    $st->execute();
+    return $st->fetchAll(PDO::FETCH_ASSOC);
+}
 
-// Récupération des données filtrées
-$clients = rechercherClientsAvance($connexion, $recherche, $filtre_tri);
+function rechercherClientsAvecAnimaux(PDO $connexion, string $recherche, string $espece, string $tri) {
+    $sql = "
+        SELECT 
+            u.id_utilisateur, u.nom, u.prenom, u.email, u.telephone,
+            COUNT(a.id_animal) AS nb_animaux,
+            GROUP_CONCAT(
+                DISTINCT CONCAT(a.nom, ' (', COALESCE(NULLIF(a.espece,''),'?'), ')')
+                ORDER BY a.nom ASC SEPARATOR ' • '
+            ) AS animaux_affichage
+        FROM Utilisateur u
+        LEFT JOIN Animal a ON a.id_proprietaire = u.id_utilisateur
+        WHERE u.role = 'client'
+    ";
+
+    $params = [];
+    if ($espece !== 'tous') {
+        $sql .= " AND u.id_utilisateur IN (SELECT id_proprietaire FROM Animal WHERE espece = :espece)";
+        $params[':espece'] = $espece;
+    }
+
+    if ($recherche !== '') {
+        $sql .= " AND (u.nom LIKE :rech OR u.prenom LIKE :rech OR u.email LIKE :rech OR a.nom LIKE :rech)";
+        $params[':rech'] = '%'.$recherche.'%';
+    }
+
+    $sql .= " GROUP BY u.id_utilisateur ";
+
+    switch ($tri) {
+        case 'nb_animaux_desc': $sql .= " ORDER BY nb_animaux DESC, u.nom ASC"; break;
+        case 'nom_desc': $sql .= " ORDER BY u.nom DESC"; break;
+        default: $sql .= " ORDER BY u.nom ASC"; break;
+    }
+
+    $st = $connexion->prepare($sql);
+    $st->execute($params);
+    return $st->fetchAll(PDO::FETCH_ASSOC);
+}
+
+$especes = getEspeces($connexion);
+$clients = rechercherClientsAvecAnimaux($connexion, $recherche, $filtre_espece, $tri);
+
+// Inclusion du header (qui contient <html>, <head>, <body> et le début du <main>)
+require_once "headerAdmin.php";
+
+function h($v) { return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8'); }
 ?>
 
-<!-- Lien vers le fichier CSS externe -->
+<!-- Lien vers le CSS externe -->
 <link rel="stylesheet" href="cssAdmin/pageListeClient.css">
 
-<h1>Liste des clients</h1>
+<div class="page-clients">
+    <h1>Gestion des clients</h1>
 
-<!-- BARRE DE RECHERCHE ET FILTRES -->
-<section class="filtre-bar">
-    <form method="GET" class="filtre-form">
-        <div class="filtre-ligne">
-            <!-- Champ Recherche -->
-            <div class="filtre-champ recherche">
-                <label>Recherche</label>
-                <div class="champ-icone">
-                    <span>🔍</span>
-                    <input type="text" name="q" placeholder="Nom, prénom, email..." value="<?php echo htmlspecialchars($recherche); ?>">
+    <!-- SECTION FILTRES -->
+    <section class="filtre-bar">
+        <form method="GET" class="filtre-form">
+            <div class="filtre-ligne">
+                <div class="filtre-champ">
+                    <label>Recherche rapide</label>
+                    <div class="champ-icone">
+                        <span>🔍</span>
+                        <input type="text" name="q" placeholder="Nom, email, animal..." value="<?php echo h($recherche); ?>">
+                    </div>
+                </div>
+
+                <div class="filtre-champ">
+                    <label>Espèce</label>
+                    <select name="espece">
+                        <option value="tous" <?php if($filtre_espece==='tous') echo 'selected'; ?>>Toutes les espèces</option>
+                        <?php foreach ($especes as $e): ?>
+                            <option value="<?php echo h($e['espece']); ?>" <?php if($filtre_espece===$e['espece']) echo 'selected'; ?>>
+                                <?php echo h($e['espece']); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <div class="filtre-champ">
+                    <label>Trier par</label>
+                    <select name="tri">
+                        <option value="nom_asc" <?php if($tri==='nom_asc') echo 'selected'; ?>>Nom A → Z</option>
+                        <option value="nom_desc" <?php if($tri==='nom_desc') echo 'selected'; ?>>Nom Z → A</option>
+                        <option value="nb_animaux_desc" <?php if($tri==='nb_animaux_desc') echo 'selected'; ?>>Nombre d'animaux</option>
+                    </select>
                 </div>
             </div>
 
-            <!-- Champ Tri -->
-            <div class="filtre-champ">
-                <label>Trier par</label>
-                <select name="tri">
-                    <option value="nom_asc"    <?php if ($filtre_tri==='nom_asc') echo 'selected'; ?>>Nom (A → Z)</option>
-                    <option value="nom_desc"   <?php if ($filtre_tri==='nom_desc') echo 'selected'; ?>>Nom (Z → A)</option>
-                    <option value="prenom_asc" <?php if ($filtre_tri==='prenom_asc') echo 'selected'; ?>>Prénom (A → Z)</option>
-                    <option value="id_desc"    <?php if ($filtre_tri==='id_desc') echo 'selected'; ?>>Plus récents</option>
-                </select>
+            <div class="filtre-actions">
+                <button class="btn-principal" type="submit">Appliquer les filtres</button>
+                <a class="btn-secondaire" href="pageListeClient.php">Réinitialiser</a>
             </div>
-        </div>
+        </form>
+    </section>
 
-        <div class="filtre-actions">
-            <button type="submit" class="btn-principal">Appliquer</button>
-            <a href="pageListeClient.php" class="btn-secondaire">Réinitialiser</a>
-        </div>
-    </form>
-</section>
+    <!-- GRILLE DES CARTES -->
+    <section class="liste">
+        <?php if (count($clients) === 0): ?>
+            <div class="empty">🚫 Aucun client trouvé dans la base de données.</div>
+        <?php else: foreach ($clients as $c): ?>
+            <article class="carte">
+                <header>
+                    <div class="header-info">
+                        <h2><?php echo h($c['nom'].' '.$c['prenom']); ?></h2>
+                        <p class="sub"><?php echo h($c['email']); ?></p>
+                    </div>
+                    <span class="badge">#<?php echo (int)$c['id_utilisateur']; ?></span>
+                </header>
 
-<!-- RÉSULTAT DU FILTRE -->
-<?php if ($recherche !== '') { ?>
-<p class="resume-filtre">
-    <?php echo count($clients); ?> client(s) trouvé(s).
-</p>
-<?php } ?>
-
-<!-- LISTE DES CLIENTS (GRILLE) -->
-<section class="liste-clients">
-<?php if (count($clients) === 0) { ?>
-    <div class="aucun-resultat">
-        <p>🚫 Aucun client trouvé avec ces critères.</p>
-    </div>
-<?php } else { 
-    foreach ($clients as $client) {
-        // Récupération des animaux de ce client
-        $infosAnimal = getInfosAnimalParProp($connexion, $client['id_utilisateur']);
-?>
-    <article class="carte-client">
-        <!-- HEADER : Infos principales du client -->
-        <header class="carte-client-header">
-            <div>
-                <h2><?php echo htmlspecialchars($client['nom'] ?? 'Nom inconnu'); ?> <?php echo htmlspecialchars($client['prenom'] ?? ''); ?></h2>
-                <p class="contact-info">📧 <?php echo htmlspecialchars($client['email'] ?? 'Non renseigné'); ?></p>
-            </div>
-            <span class="badge-id">#<?php echo $client['id_utilisateur']; ?></span>
-        </header>
-
-        <!-- BODY : Informations détaillées -->
-        <div class="carte-client-body">
-            <p><strong>📞 Téléphone :</strong> <?php echo htmlspecialchars($client['telephone'] ?? 'Non renseigné'); ?></p>
-            <p><strong>🏠 Adresse :</strong> <?php echo htmlspecialchars($client['adresse'] ?? 'Non renseignée'); ?></p>
-        </div>
-
-        <!-- SECTION ANIMAUX -->
-        <section class="carte-client-animaux">
-            <h3>🐾 Animaux</h3>
-            <?php if (!empty($infosAnimal)): ?>
-                <div class="liste-animaux-client">
-                    <?php foreach($infosAnimal as $animal): 
-                        // Récupération du vétérinaire pour cet animal
-                        $vetInfos = getInfosVeterinaireParID($connexion, $animal['id_veterinaire']);
-                    ?>
-                        <div class="animal-item">
-                            <div class="animal-info">
-                                <strong><?php echo htmlspecialchars($animal['nom']); ?></strong>
-                                <span class="espece">(<?php echo htmlspecialchars($animal['espece']); ?>)</span>
-                            </div>
-                            <p class="race-info"><?php echo htmlspecialchars($animal['race'] ?? 'Race non spécifiée'); ?></p>
-                            
-                            <!-- Affichage sécurisé du vétérinaire -->
-                            <p class="vet-info">
-                                👨‍⚕️ 
-                                <?php 
-                                if (empty($vetInfos)) {
-                                    echo "Aucun vétérinaire assigné";
-                                } else {
-                                    $nomVet = !empty($vetInfos['nom']) ? $vetInfos['nom'] : "Non renseigné";
-                                    $prenomVet = !empty($vetInfos['prenom']) ? $vetInfos['prenom'] : "";
-                                    echo "Dr. " . htmlspecialchars($nomVet . ' ' . $prenomVet);
-                                }
-                                ?>
-                            </p>
+                <div class="body">
+                    <div class="info-row">
+                        <strong>📞 Téléphone :</strong> 
+                        <span><?php echo h($c['telephone'] ?? '—'); ?></span>
+                    </div>
+                    
+                    <div class="animaux-section">
+                        <div class="titre-animaux">
+                            <span>🐾 Animaux</span>
+                            <span class="nb-pill"><?php echo (int)$c['nb_animaux']; ?></span>
                         </div>
-                    <?php endforeach; ?>
+                        <div class="animaux-liste <?php echo $c['nb_animaux'] > 0 ? '' : 'muted'; ?>">
+                            <?php echo $c['nb_animaux'] > 0 ? h($c['animaux_affichage']) : 'Aucun animal enregistré'; ?>
+                        </div>
+                    </div>
                 </div>
-            <?php else: ?>
-                <p class="no-animal">Aucun animal enregistré.</p>
-            <?php endif; ?>
-        </section>
-    </article>
-<?php } } ?>
-</section>
+
+                <footer class="foot">
+                    <a href="ficheClient.php?id=<?php echo (int)$c['id_utilisateur']; ?>" class="mini-btn">
+                        Ouvrir la fiche détaillée
+                    </a>
+                </footer>
+            </article>
+        <?php endforeach; endif; ?>
+    </section>
+</div>
 
 <?php 
-include "footerAdmin.php";
+// Inclusion du footer (qui ferme le <main>, <body> et <html>)
+include "footerAdmin.php"; 
 ?>

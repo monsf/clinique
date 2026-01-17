@@ -3,7 +3,6 @@ require_once "headerAdmin.php";
 require_once "../Back-End/pdo.php";
 require_once "../Back-End/RecuperationInformation-Back.php";
 
-
 $UPLOAD_DIR = __DIR__ . "/../uploads/produits/";   // chemin disque
 $UPLOAD_URL = "../uploads/produits/";              // chemin pour afficher
 
@@ -16,16 +15,13 @@ $message_success = "";
 $message_error = "";
 
 $search = trim($_GET['search'] ?? ''); // barre de recherche
-$tri_active = $_GET['tri'] ?? 'AZ';    // AZ | ZA | prix_croissant | prix_decroissant
-$stock_active = $_GET['stock'] ?? 'all'; // all | dispo | indispo
-$categorie_active = $_GET['categorie'] ?? 'all'; // all | <id_categorie>
-
+$tri_active = $_GET['tri'] ?? 'AZ';    
+$stock_active = $_GET['stock'] ?? 'all'; 
+$categorie_active = $_GET['categorie'] ?? 'all'; 
 
 if (!in_array($tri_active, ['AZ', 'ZA', 'prix_croissant', 'prix_decroissant'], true)) $tri_active = 'AZ';
 if (!in_array($stock_active, ['all', 'dispo', 'indispo'], true)) $stock_active = 'all';
 $categorie_active = ($categorie_active === '' ? 'all' : $categorie_active);
-
-
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
@@ -77,7 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $oldImage = $pOld['image'] ?? null;
 
         $supprimer_image = isset($_POST['supprimer_image']) && $_POST['supprimer_image'] === '1';
-        $newImageName = $uploadImage('image'); // peut être null si pas d’upload
+        $newImageName = $uploadImage('image'); 
 
         $finalImage = $oldImage;
         if ($supprimer_image) $finalImage = null;
@@ -111,7 +107,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 
     elseif ($_POST['action'] === 'supprimer') {
         $id = (int)($_POST['id_produit'] ?? 0);
-
         $pOld = getProduitById($connexion, $id);
         $oldImage = $pOld['image'] ?? null;
 
@@ -128,15 +123,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         }
     }
 
-
     elseif ($_POST['action'] === 'ajouter_categorie') {
         $nomCat = trim($_POST['nom_categorie'] ?? '');
         if ($nomCat === '') {
             $message_error = "Nom de catégorie vide.";
         } else {
-            $ok = ajouterCategorie($connexion, $nomCat);
-            if ($ok) $message_success = "Catégorie ajoutée.";
-            else $message_error = "Erreur lors de l'ajout de la catégorie.";
+            // VERIFICATION DOUBLON CATEGORIE
+            if (categorieExiste($connexion, $nomCat)) {
+                $message_error = "La catégorie '" . htmlspecialchars($nomCat) . "' existe déjà.";
+            } else {
+                $ok = ajouterCategorie($connexion, $nomCat);
+                if ($ok) $message_success = "Catégorie ajoutée.";
+                else $message_error = "Erreur lors de l'ajout de la catégorie.";
+            }
         }
     }
 
@@ -155,20 +154,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 $categories_db = getAllCategories($connexion);
 $produits = getAllProduits($connexion);
 
-/* Filtre catégorie (par id) */
+/* Filtres et tris (PHP) */
 if ($categorie_active !== 'all') {
     $idCat = (int)$categorie_active;
     $produits = array_filter($produits, fn($p) => (int)($p['id_categorie'] ?? 0) === $idCat);
 }
 
-/* Filtre stock */
 if ($stock_active === 'dispo') {
     $produits = array_filter($produits, fn($p) => (int)($p['stock'] ?? 0) > 0);
 } elseif ($stock_active === 'indispo') {
     $produits = array_filter($produits, fn($p) => (int)($p['stock'] ?? 0) === 0);
 }
 
-/* Recherche */
 if ($search !== '') {
     $search_lower = mb_strtolower($search);
     $produits = array_filter($produits, function($p) use ($search_lower) {
@@ -178,7 +175,6 @@ if ($search !== '') {
     });
 }
 
-/* Tri */
 $produits = array_values($produits);
 
 if ($tri_active === 'ZA') {
@@ -190,12 +186,6 @@ if ($tri_active === 'ZA') {
 } else {
     usort($produits, fn($a, $b) => strcasecmp($a['nom'] ?? '', $b['nom'] ?? ''));
 }
-
-/* Helpers URL */
-$search_param = ($search !== '') ? '&search=' . urlencode($search) : '';
-$tri_param = ($tri_active !== '') ? '&tri=' . urlencode($tri_active) : '';
-$stock_param = ($stock_active !== '') ? '&stock=' . urlencode($stock_active) : '';
-$categorie_param = ($categorie_active !== '') ? '&categorie=' . urlencode($categorie_active) : '';
 ?>
 
 <link rel="stylesheet" href="cssAdmin/pageGererBoutique.css">
@@ -203,7 +193,7 @@ $categorie_param = ($categorie_active !== '') ? '&categorie=' . urlencode($categ
 <h1>Gérer la Boutique</h1>
 
 <div class="raccourcis-boutique">
-  <a class="btn-raccourci" href="#bottom-grid">Ajouter/Supprimer un produit ou une catégprie</a>
+  <a class="btn-raccourci" href="#bottom-grid">Ajouter/Supprimer un produit ou une catégorie</a>
 </div>
 
 <?php if (!empty($message_success)): ?>
@@ -217,41 +207,29 @@ $categorie_param = ($categorie_active !== '') ? '&categorie=' . urlencode($categ
 <!-- BARRE FILTRES / RECHERCHE -->
 <section class="filtres-produits">
   <h2>Filtres produits</h2>
-
   <form method="GET" class="filtres-form">
     <div class="filtres-row">
-      <input
-        class="input-recherche"
-        type="search"
-        name="search"
-        placeholder="Rechercher (nom/description)..."
-        value="<?php echo htmlspecialchars($search); ?>"
-      >
-
+      <input class="input-recherche" type="search" name="search" placeholder="Rechercher (nom/description)..." value="<?php echo htmlspecialchars($search); ?>">
       <select name="categorie">
         <option value="all" <?php if ($categorie_active === 'all') echo 'selected'; ?>>Toutes catégories</option>
         <?php foreach ($categories_db as $cat): ?>
-          <option value="<?php echo (int)$cat['id_categorie']; ?>"
-            <?php if ((string)$categorie_active === (string)$cat['id_categorie']) echo 'selected'; ?>>
+          <option value="<?php echo (int)$cat['id_categorie']; ?>" <?php if ((string)$categorie_active === (string)$cat['id_categorie']) echo 'selected'; ?>>
             <?php echo htmlspecialchars($cat['nom']); ?>
           </option>
         <?php endforeach; ?>
       </select>
-
       <select name="tri">
         <option value="AZ" <?php if ($tri_active === 'AZ') echo 'selected'; ?>>A-Z</option>
         <option value="ZA" <?php if ($tri_active === 'ZA') echo 'selected'; ?>>Z-A</option>
         <option value="prix_croissant" <?php if ($tri_active === 'prix_croissant') echo 'selected'; ?>>Prix croissant</option>
         <option value="prix_decroissant" <?php if ($tri_active === 'prix_decroissant') echo 'selected'; ?>>Prix décroissant</option>
       </select>
-
       <select name="stock">
         <option value="all" <?php if ($stock_active === 'all') echo 'selected'; ?>>Stock : Tous</option>
         <option value="dispo" <?php if ($stock_active === 'dispo') echo 'selected'; ?>>Disponible</option>
         <option value="indispo" <?php if ($stock_active === 'indispo') echo 'selected'; ?>>Indisponible</option>
       </select>
     </div>
-
     <div class="filtres-actions">
       <button type="submit" class="btn-valider">Valider</button>
       <a class="btn-reset" href="pageGererBoutique.php">Réinitialiser</a>
@@ -262,7 +240,6 @@ $categorie_param = ($categorie_active !== '') ? '&categorie=' . urlencode($categ
 <!-- Liste des produits -->
 <section class="liste-produits">
   <h2>Produits existants</h2>
-
   <?php if (!empty($produits)): ?>
     <table>
       <thead>
@@ -276,7 +253,6 @@ $categorie_param = ($categorie_active !== '') ? '&categorie=' . urlencode($categ
           <th>Actions</th>
         </tr>
       </thead>
-
       <tbody>
       <?php foreach ($produits as $p): ?>
         <tr>
@@ -287,31 +263,24 @@ $categorie_param = ($categorie_active !== '') ? '&categorie=' . urlencode($categ
               <?php else: ?>
                 <div style="width:60px;height:60px;border-radius:10px;background:#eef6fb;border:1px dashed rgba(31,122,168,.28);"></div>
               <?php endif; ?>
-
               <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
               <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:.85em;color:#666;">
-                <input type="checkbox" name="supprimer_image" value="1">
-                Supprimer l'image
+                <input type="checkbox" name="supprimer_image" value="1"> Supprimer l'image
               </label>
             </td>
-
             <td><input type="text" name="nom" value="<?php echo htmlspecialchars($p['nom']); ?>"></td>
             <td><input type="text" name="description" value="<?php echo htmlspecialchars($p['description']); ?>"></td>
             <td><input type="number" step="0.01" name="prix" value="<?php echo htmlspecialchars($p['prix']); ?>"></td>
-
             <td>
               <select name="id_categorie" required>
                 <?php foreach ($categories_db as $cat): ?>
-                  <option value="<?php echo (int)$cat['id_categorie']; ?>"
-                    <?php if ((int)($p['id_categorie'] ?? 0) === (int)$cat['id_categorie']) echo 'selected'; ?>>
+                  <option value="<?php echo (int)$cat['id_categorie']; ?>" <?php if ((int)($p['id_categorie'] ?? 0) === (int)$cat['id_categorie']) echo 'selected'; ?>>
                     <?php echo htmlspecialchars($cat['nom']); ?>
                   </option>
                 <?php endforeach; ?>
               </select>
             </td>
-
             <td><input type="number" name="stock" value="<?php echo (int)($p['stock'] ?? 0); ?>"></td>
-
             <td>
               <input type="hidden" name="id_produit" value="<?php echo (int)$p['id_produit']; ?>">
               <button type="submit" name="action" value="modifier" class="btn-modifier">Modifier</button>
@@ -328,23 +297,16 @@ $categorie_param = ($categorie_active !== '') ? '&categorie=' . urlencode($categ
 </section>
 
 <section class="bottom-grid" id="bottom-grid">
-
-  <!-- Ajouter un produit -->
   <section class="ajouter-produit" id="ajouter-produit">
     <h2>Ajouter un nouveau produit</h2>
-
     <form method="POST" enctype="multipart/form-data">
       <input type="hidden" name="action" value="ajouter">
-
       <label>Nom</label>
       <input type="text" name="nom" required>
-
       <label>Description</label>
       <input type="text" name="description" required>
-
       <label>Prix (€)</label>
       <input type="number" step="0.01" name="prix" required>
-
       <label>Catégorie</label>
       <select name="id_categorie" required>
         <option value="">-- Sélectionner une catégorie --</option>
@@ -354,36 +316,26 @@ $categorie_param = ($categorie_active !== '') ? '&categorie=' . urlencode($categ
           </option>
         <?php endforeach; ?>
       </select>
-
       <label>Stock</label>
       <input type="number" name="stock" min="0" required>
-
       <label>Image</label>
       <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
-
       <button type="submit">Ajouter</button>
     </form>
   </section>
 
-  <!-- Ajouter une catégorie -->
   <section class="ajouter-categorie" id="ajouter-categorie">
     <h2>Ajouter une catégorie</h2>
-
     <form method="POST">
       <input type="hidden" name="action" value="ajouter_categorie">
-
       <label>Nom de la catégorie</label>
       <input type="text" name="nom_categorie" required>
-
       <button type="submit">Ajouter la catégorie</button>
     </form>
-
     <hr style="margin:18px 0; border:none; border-top:1px solid #eee;">
-
     <h2>Supprimer une catégorie</h2>
     <form method="POST" onsubmit="return confirm('Supprimer cette catégorie ? (possible seulement si non utilisée)');">
       <input type="hidden" name="action" value="supprimer_categorie">
-
       <label>Catégorie</label>
       <select name="id_categorie" required>
         <option value="">-- Sélectionner --</option>
@@ -393,11 +345,9 @@ $categorie_param = ($categorie_active !== '') ? '&categorie=' . urlencode($categ
           </option>
         <?php endforeach; ?>
       </select>
-
       <button type="submit" class="btn-supprimer-cat">Supprimer la catégorie</button>
     </form>
   </section>
-
 </section>
 
 <?php include "footerAdmin.php"; ?>

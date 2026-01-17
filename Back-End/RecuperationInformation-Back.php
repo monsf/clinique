@@ -313,41 +313,81 @@ function getInfosRDV(PDO $conn, ?string $statut = null): array {
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
+
+
 function supprimerVeterinaire(PDO $conn, int $id_veterinaire): bool {
     try {
         $conn->beginTransaction();
 
+        $conn->exec("SET FOREIGN_KEY_CHECKS = 0");
+       
+        $stmt = $conn->prepare("SELECT id_utilisateur FROM Utilisateur 
+                                WHERE (lower(role) = 'veterinaire' OR role = 'veterinaire')
+                                AND id_utilisateur != :id 
+                                ORDER BY RAND() LIMIT 1");
+        $stmt->execute([':id' => $id_veterinaire]);
+        $idRemplacant = $stmt->fetchColumn();
 
-        $sqlRdv = "UPDATE Rendez_Vous SET id_veterinaire = NULL WHERE id_veterinaire = :id";
-        $stmtRdv = $conn->prepare($sqlRdv);
-        $stmtRdv->execute([':id' => $id_veterinaire]);
+        if ($idRemplacant) {
+            $update = $conn->prepare("UPDATE Animal SET id_veterinaire = :nouveau WHERE id_veterinaire = :ancien");
+            $update->execute([
+                ':nouveau' => (int)$idRemplacant,
+                ':ancien'  => $id_veterinaire
+            ]);
 
+           
+        }
 
-        $sqlDispo = "DELETE FROM Disponibilite_Veterinaire WHERE id_veterinaire = :id";
-        $stmtDispo = $conn->prepare($sqlDispo);
-        $stmtDispo->execute([':id' => $id_veterinaire]);
-
+        $conn->prepare("UPDATE Rendez_Vous SET statut = 'annulé' WHERE id_veterinaire = :id AND statut = 'prévu'")
+             ->execute([':id' => $id_veterinaire]);
   
-        $sqlSpec = "DELETE FROM Specialisation_Veterinaire WHERE id_veterinaire = :id";
-        $stmtSpec = $conn->prepare($sqlSpec);
-        $stmtSpec->execute([':id' => $id_veterinaire]);
+        $conn->prepare("UPDATE Utilisateur SET role = 'ancien_veterinaire' WHERE id_utilisateur = :id")
+             ->execute([':id' => $id_veterinaire]);
+
         
-
-        $sqlAnimaux = "UPDATE Animal SET id_veterinaire = NULL WHERE id_veterinaire = :id";
-        $stmtAnimaux = $conn->prepare($sqlAnimaux);
-        $stmtAnimaux->execute([':id' => $id_veterinaire]);
-
-
-        $sqlUser = "DELETE FROM Utilisateur WHERE id_utilisateur = :id AND role = 'veterinaire'";
-        $stmtUser = $conn->prepare($sqlUser);
-        $stmtUser->execute([':id' => $id_veterinaire]);
+        $conn->exec("SET FOREIGN_KEY_CHECKS = 1");
 
         return $conn->commit();
+
     } catch (Exception $e) {
-        $conn->rollBack();
+        if ($conn->inTransaction()) {
+            $conn->exec("SET FOREIGN_KEY_CHECKS = 1");
+            $conn->rollBack();
+        }
         return false;
     }
 }
+
+function categorieExiste(PDO $conn, string $nom): bool {
+    $stmt = $conn->prepare("SELECT COUNT(*) FROM Categorie WHERE LOWER(nom) = LOWER(:nom)");
+    $stmt->bindValue(':nom', trim($nom), PDO::PARAM_STR);
+    $stmt->execute();
+    return ((int)$stmt->fetchColumn()) > 0;
+}
+
+function verifierDoublonUtilisateur(PDO $conn, string $email, string $telephone): array {
+    
+    $sql = "SELECT email, telephone FROM Utilisateur WHERE email = :email OR telephone = :telephone LIMIT 1";
+    $stmt = $conn->prepare($sql);
+    $stmt->execute([
+        ':email' => $email,
+        ':telephone' => $telephone
+    ]);
+    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+    
+    return $result ? $result : [];
+}
+
+function basculerStatutVeterinaire(PDO $conn, int $id, string $nouveauRole): bool {
+    try {
+       
+        $stmt = $conn->prepare("UPDATE Utilisateur SET role = :role WHERE id_utilisateur = :id");
+        return $stmt->execute([':role' => $nouveauRole, ':id' => $id]);
+    } catch (Exception $e) {
+        return false;
+    }
+}
+
 
 function majCategorieProduit(PDO $conn, int $id_produit, int $id_categorie): bool {
     try {

@@ -8,166 +8,130 @@ if (empty($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     exit();
 }
 
-/* Messages */
+/* --- TRAITEMENTS --- */
 $erreurAjout = "";
-$erreurSuppr = "";
+$erreurAction = "";
 
-/* Filtre vétérinaire */
-$filtre_veterinaire = isset($_GET['veterinaire']) ? (int)$_GET['veterinaire'] : 0;
+// Réintégration ou Retrait (Simple changement de rôle)
+if (isset($_POST['btnActionStatut'])) {
+    $idVet = (int)$_POST['id_vet'];
+    $nouveauRole = $_POST['btnActionStatut']; 
+    
+    $stmt = $connexion->prepare("UPDATE Utilisateur SET role = :role WHERE id_utilisateur = :id");
+    if ($stmt->execute([':role' => $nouveauRole, ':id' => $idVet])) {
+        header("Location: pageGererEquipe.php?msg=statut_ok");
+        exit();
+    } else {
+        $erreurAction = "Erreur lors du changement de statut.";
+    }
+}
 
-
+// Spécialisation
 if (isset($_POST['btnSpecialisation'])) {
     $idVet = (int)$_POST['btnSpecialisation'];
     $specialisation = trim($_POST['specialisation'] ?? '');
     CreeOuMajSpecialisation($connexion, $idVet, $specialisation);
-
-    header("Location: pageGererEquipe.php?veterinaire=" . $filtre_veterinaire);
+    header("Location: pageGererEquipe.php?msg=spec_ok");
     exit();
 }
 
+/* --- FILTRES ET RECHERCHE --- */
+$rech = isset($_GET['search']) ? trim($_GET['search']) : '';
+$statutFiltre = isset($_GET['statut']) ? $_GET['statut'] : 'tous';
 
-if (isset($_POST['btnSupprimerVet'])) {
-    $idVet = (int)$_POST['btnSupprimerVet'];
+$query = "SELECT * FROM Utilisateur WHERE (role = 'veterinaire' OR role = 'ancien_veterinaire')";
+$params = [];
 
-    if ($idVet > 0) {
-        $ok = supprimerVeterinaire($connexion, $idVet);
-
-        if ($ok) {
-            //si on avait filtré sur ce vétérinaire on enlève le filtre
-            if ($filtre_veterinaire === $idVet) {
-                header("Location: pageGererEquipe.php?veterinaire=0");
-            } else {
-                header("Location: pageGererEquipe.php?veterinaire=" . $filtre_veterinaire);
-            }
-            exit();
-        } else {
-            $erreurSuppr = "Erreur : impossible de supprimer ce vétérinaire (contraintes BD ?).";
-        }
-    } else {
-        $erreurSuppr = "Vétérinaire invalide.";
-    }
+if (!empty($rech)) {
+    $query .= " AND (nom LIKE :rech OR prenom LIKE :rech OR email LIKE :rech)";
+    $params[':rech'] = "%$rech%";
 }
 
-
-if (isset($_POST['btnAjouterVet'])) {
-    $nom = trim($_POST['nom'] ?? '');
-    $prenom = trim($_POST['prenom'] ?? '');
-    $email = trim($_POST['email'] ?? '');
-    $tel = trim($_POST['tel'] ?? '');
-
-    if ($nom && $prenom && $email && $tel) {
-        ajouterVeterinaire($connexion, $nom, $prenom, $email, $tel, 'veterinaire123');
-        header("Location: pageGererEquipe.php");
-        exit();
-    } else {
-        $erreurAjout = "Veuillez remplir tous les champs.";
-    }
+if ($statutFiltre !== 'tous') {
+    $query .= " AND role = :role";
+    $params[':role'] = $statutFiltre;
 }
 
-$veterinaires = getInfosVeterinaire($connexion);
-
-/* Application du filtre */
-if ($filtre_veterinaire > 0) {
-    $veterinaires = array_filter($veterinaires, fn($v) => (int)$v['id_utilisateur'] === $filtre_veterinaire);
-}
+$stmt = $connexion->prepare($query);
+$stmt->execute($params);
+$veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
+
 <link rel="stylesheet" href="cssAdmin/pageGererEquipe.css">
 
 <main class="gerer-equipe">
-
     <h1>Gestion de l'équipe</h1>
 
-    <section class="bloc">
+    <!-- BARRE DE RECHERCHE ET FILTRES -->
+    <section class="barre-outils">
+        <form method="GET" class="form-recherche">
+            <input type="text" name="search" placeholder="Nom, prénom ou email..." value="<?= htmlspecialchars($rech) ?>">
+            
+            <select name="statut" onchange="this.form.submit()">
+                <option value="tous" <?= $statutFiltre == 'tous' ? 'selected' : '' ?>>Tous les statuts</option>
+                <option value="veterinaire" <?= $statutFiltre == 'veterinaire' ? 'selected' : '' ?>>Vétérinaires</option>
+                <option value="ancien_veterinaire" <?= $statutFiltre == 'ancien_veterinaire' ? 'selected' : '' ?>>Anciens Vétérinaires</option>
+            </select>
+            
+            <button type="submit">Rechercher</button>
+            <a href="pageGererEquipe.php" class="btn-reset">Effacer</a>
+        </form>
+    </section>
 
-        <!-- Liste des vétérinaires -->
+    <div class="bloc">
         <section class="info">
-            <h2>Les vétérinaires</h2>
+            <h2>Vétérinaires (<?= count($veterinaires) ?>)</h2>
 
-            <?php if (!empty($erreurSuppr)) : ?>
-                <p style="color:red;"><?= htmlspecialchars($erreurSuppr) ?></p>
-            <?php endif; ?>
+            <?php if (!empty($erreurAction)) echo "<p style='color:red;'>$erreurAction</p>"; ?>
 
-            <!-- FILTRE VETERINAIRE -->
-            <form method="GET" class="filtre-veterinaire">
-                <label for="veterinaire">Filtrer par vétérinaire :</label>
-                <select name="veterinaire" id="veterinaire" onchange="this.form.submit()">
-                    <option value="0">Tous</option>
-                    <?php
-                    $allVets = getInfosVeterinaire($connexion);
-                    foreach ($allVets as $v):
-                    ?>
-                        <option value="<?= (int)$v['id_utilisateur'] ?>" <?php if ($filtre_veterinaire == $v['id_utilisateur']) echo 'selected'; ?>>
-                            <?= htmlspecialchars(($v['nom'] ?? '') . ' ' . ($v['prenom'] ?? '')) ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
-                <noscript><button type="submit">Filtrer</button></noscript>
-            </form>
-
-            <?php foreach ($veterinaires as $vet):
-                $vetInfos = getInfosUtilisateurID($connexion, (int)$vet['id_utilisateur']);
+            <?php foreach ($veterinaires as $vet): 
+                $isAncien = ($vet['role'] === 'ancien_veterinaire');
                 $specialisations = getSpecialisation($connexion, (int)$vet['id_utilisateur']);
-
-                $nomVet = $vetInfos['nom'] ?? '';
-                $prenomVet = $vetInfos['prenom'] ?? '';
-                $emailVet = $vetInfos['email'] ?? '';
                 $nomSpec = $specialisations[0]['specialisation'] ?? "Non spécifié";
             ?>
-                <section class="vet-info">
+                <section class="vet-info <?= $isAncien ? 'vet-archive' : '' ?>">
                     <p>
-                        <?= ($nomVet || $prenomVet)
-                            ? "Docteur " . htmlspecialchars($nomVet) . " " . htmlspecialchars($prenomVet)
-                            : "Docteur email: " . htmlspecialchars($emailVet);
-                        ?>
+                        <?= $isAncien ? "<strong>[ANCIEN]</strong> " : "" ?>
+                        Docteur <?= htmlspecialchars($vet['nom'] . " " . $vet['prenom']) ?> 
+                        <small style="color: #666;">(<?= htmlspecialchars($vet['email']) ?>)</small>
                     </p>
 
-                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-                        <!-- Changer spécialisation -->
-                        <form method="POST" style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                    <div class="actions-vet">
+                        <!-- Formulaire Spécialisation -->
+                        <form method="POST">
                             <input type="text" name="specialisation" value="<?= htmlspecialchars($nomSpec) ?>">
-                            <button type="submit" class="btn-specialisation" name="btnSpecialisation" value="<?= (int)$vet['id_utilisateur'] ?>">
-                                Changer la spécialisation
-                            </button>
+                            <button type="submit" name="btnSpecialisation" value="<?= $vet['id_utilisateur'] ?>" class="btn-specialisation">Modifier</button>
                         </form>
 
-                        <!-- Supprimer vétérinaire -->
-                        <form method="POST" onsubmit="return confirm('Supprimer ce vétérinaire ?');">
-                            <button type="submit" name="btnSupprimerVet" value="<?= (int)$vet['id_utilisateur'] ?>" class="btn-supprimer-vet">
-                                Supprimer vétérinaire
-                            </button>
+                        <!-- Formulaire Statut -->
+                        <form method="POST">
+                            <input type="hidden" name="id_vet" value="<?= $vet['id_utilisateur'] ?>">
+                            <?php if ($isAncien): ?>
+                                <button type="submit" name="btnActionStatut" value="veterinaire" class="btn-reintegrer">
+                                    Réintégrer
+                                </button>
+                            <?php else: ?>
+                                <button type="submit" name="btnActionStatut" value="ancien_veterinaire" class="btn-supprimer-vet" onclick="return confirm('Désactiver ce vétérinaire ?');">
+                                    Retirer
+                                </button>
+                            <?php endif; ?>
                         </form>
                     </div>
                 </section>
             <?php endforeach; ?>
         </section>
 
-        <!-- Formulaire ajout vétérinaire -->
         <section class="ajout">
-            <h2>Ajouter un vétérinaire</h2>
-
-            <?php if (!empty($erreurAjout)) : ?>
-                <p style="color:red;"><?= htmlspecialchars($erreurAjout) ?></p>
-            <?php endif; ?>
-
+            <h2>Ajouter un membre</h2>
             <form method="POST">
-                <label for="nom">Nom :</label>
-                <input type="text" name="nom" id="nom" required>
-
-                <label for="prenom">Prénom :</label>
-                <input type="text" name="prenom" id="prenom" required>
-
-                <label for="email">Email :</label>
-                <input type="email" name="email" id="email" required>
-
-                <label for="tel">Téléphone :</label>
-                <input type="text" name="tel" id="tel" required>
-
-                <button type="submit" name="btnAjouterVet">Ajouter le vétérinaire</button>
+                <input type="text" name="nom" placeholder="Nom" required>
+                <input type="text" name="prenom" placeholder="Prénom" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <input type="text" name="tel" placeholder="Téléphone" required>
+                <button type="submit" name="btnAjouterVet">Créer le compte</button>
             </form>
         </section>
-
-    </section>
-
+    </div>
 </main>
 
 <?php include "footerAdmin.php"; ?>

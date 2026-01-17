@@ -1,0 +1,210 @@
+.fiche-page {
+    padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.fiche-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 25px;
+}
+
+/* --- CARTES --- */
+.card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
+    margin-bottom: 25px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.card-header {
+    background: linear-gradient(135deg, #167aa8, #14557e);
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h2 {
+    font-size: 1.1rem;
+    margin: 0;
+    font-weight: 700;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* --- FORMULAIRES --- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #14557e;
+    margin-bottom: 5px;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dcdfe6;
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+/* --- BOUTONS --- */
+.btn-principal,
+.btn-secondaire,
+.btn-danger {
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    display: inline-flex;
+    justify-content: center;
+}
+
+.btn-principal {
+    background: #167aa8;
+    color: #fff;
+}
+
+.btn-secondaire {
+    background: #f1f4fb;
+    color: #555;
+}
+
+.btn-danger {
+    background: #ffecec;
+    color: #c0392b;
+    border: 1px solid #ffd1d1;
+}
+
+.btn-full {
+    width: 100%;
+}
+
+/* --- ANIMAUX --- */
+.animal-item {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+summary {
+    padding: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    color: #14557e;
+    display: flex;
+    justify-content: space-between;
+}
+
+.animal-form {
+    padding: 15px;
+    background: #f9fbff;
+    border-top: 1px solid #eee;
+}
+
+.actions-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.btn-supprimer {
+    background: none;
+    border: 1px solid #ffd1d1;
+    padding: 5px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* --- TABLEAU RDV --- */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    padding: 12px;
+    color: #888;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    border-bottom: 2px solid #eee;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #f9f9f9;
+    font-size: 0.95rem;
+}
+
+.status-pill {
+    background: #eef2f7;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+
+/* --- ALERTES --- */
+.alert {
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.alert.ok {
+    background: #e9f8ef;
+    color: #155724;
+}
+
+.alert.ko {
+    background: #ffecec;
+    color: #8a1f11;
+}
+
+.badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+    .fiche-layout {
+        grid-template-columns: 1fr;
+    }
+}

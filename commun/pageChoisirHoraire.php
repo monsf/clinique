@@ -25,7 +25,6 @@ $selectedDate = isset($_GET['date']) ? $_GET['date'] : null;
     </section>
 </section>
 
-<!--TODO : Modifier le front pour le nouveau bouton -->
 
 <section class="bloc-choix">
     <h2>Choisissez une date et une heure</h2>
@@ -39,7 +38,6 @@ $selectedDate = isset($_GET['date']) ? $_GET['date'] : null;
         <input type="submit" id="valid_day_button" value="Valider la date">
         <br><br>
         <label for="choix">Crénaux disponibles :</label>
-<!-- TODO : Les créneaux selon si la journée prise-->
         <ul class="choix" id="listeCrenau">
             <?php
             if($selectedDate){

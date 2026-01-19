@@ -3,17 +3,21 @@ require_once "../header.php";
 require_once "../Back-End/pdo.php";
 require_once "../Back-End/Back-Choix-Horraire.php";
 
-if(isset($_GET['id_vet'])){
-    $id_vet = (int)$_GET['id_vet'];
+
+$id_vet = isset($_GET['id_vet']) ? (int)$_GET['id_vet'] : 0;
+
+if(isset($_POST['date']) && $_POST['date'] !== ""){
+    header('Location: pageChoisirHoraire.php?id_vet=' . $id_vet . '&date=' . $_POST['date']);
+    exit; 
 }
-
-
 
 $selectedDate = isset($_GET['date']) ? $_GET['date'] : null;
 ?>
+
 <link rel="stylesheet" href="cssCommun/pageChoisirHoraire.css">
+
 <section class="titre-etapes">
-<h1>Réservez votre créneau en quelques étapes simples</h1>
+    <h1>Réservez votre créneau en quelques étapes simples</h1>
     <section class="etapes">
         <p>Vétérinaire</p>
         <hr>
@@ -25,25 +29,24 @@ $selectedDate = isset($_GET['date']) ? $_GET['date'] : null;
     </section>
 </section>
 
-
 <section class="bloc-choix">
     <h2>Choisissez une date et une heure</h2>
     <form name="horairechoix" method="post">
         <label for="date">Date : </label>
-        <select id="date" name="date">
+        <select id="date" name="date" onchange="this.form.submit()">
             <?php
-            renderDispoDay($connexion,$id_vet);
+            renderDispoDay($connexion, $id_vet, $selectedDate);
             ?>
         </select>
-        <input type="submit" id="valid_day_button" value="Valider la date">
+        
         <br><br>
-        <label for="choix">Crénaux disponibles :</label>
+        <label for="choix">Créneaux disponibles :</label>
         <ul class="choix" id="listeCrenau">
             <?php
             if($selectedDate){
                 renderDispoTime($connexion, $id_vet, $selectedDate);
             } else {
-                echo "<option>Pas de date sélectionnée</option>";
+                echo "<li>Veuillez sélectionner une date ci-dessus.</li>";
             }
             ?>
         </ul>
@@ -51,10 +54,4 @@ $selectedDate = isset($_GET['date']) ? $_GET['date'] : null;
     <a class="btn btn-retour" href="pageChoisirVet.php">Retour</a>
 </section>
 
-<?php include "../footer.php"?>
-<?php
-if(isset($_POST['date'])){
-    header('Location: pageChoisirHoraire.php?id_vet=' . $id_vet . '&date=' . $_POST['date']);
-    exit; 
-}
-?>
+<?php include "../footer.php" ?>

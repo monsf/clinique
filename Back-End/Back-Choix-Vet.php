@@ -60,13 +60,16 @@ function getSpecialisation(PDO $connexion){
     return $stmt->fetchAll();
 }
 
-function renduSpecialisation(PDO $connexion){
+function renduSpecialisation(PDO $connexion, $selectedSpec = "0"){
     $specialisation = getSpecialisation($connexion);
-    echo '<option value="0"> N\'importe </option>';
+    echo '<option value="0" ' . ($selectedSpec == "0" ? 'selected' : '') . '> N\'importe </option>';
     foreach ($specialisation as $specia) {
-        echo '<option value="' . htmlspecialchars($specia['specialisation']) . '"> ' . htmlspecialchars($specia['specialisation']) . '</option>';
+        $valeur = htmlspecialchars($specia['specialisation']);
+        $selected = ($valeur === $selectedSpec) ? 'selected' : '';
+        echo '<option value="' . $valeur . '" ' . $selected . '> ' . $valeur . '</option>';
     }
 }
+
 
 function getVetDispoSpecia(PDO $connexion, string $nomSpecia){
     $sql ="SELECT DISTINCT u.id_utilisateur, u.prenom, u.nom, sv.specialisation 

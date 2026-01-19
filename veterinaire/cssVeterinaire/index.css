@@ -1,260 +1,164 @@
-/* TITRES */
-h1 {
-    text-align: center;
-    color: #145A86;
-    margin: 30px 0;
-    font-size: 1.8rem;
-    font-weight: 700;
-}
-
-h2 {
-    color: #333;
-    margin: 20px 0 15px;
-    font-size: 1.4rem;
-}
-
 /* STATISTIQUES */
 .statistiques {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
-    margin-bottom: 40px;
+    margin-bottom: 30px;
 }
-
 .carte-stat {
     background: white;
     padding: 25px;
-    border-radius: 14px;
+    border-radius: 15px;
     text-align: center;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
-    border-top: 4px solid #145A86;
-    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    border-top: 4px solid #2a7da6;
+    transition: transform 0.3s;
 }
-
-.carte-stat:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-}
-
-.carte-stat h3 {
-    color: #666;
-    font-size: 0.9rem;
-    margin-bottom: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.carte-stat .nombre {
-    font-size: 2.8rem;
-    font-weight: bold;
-    color: #145A86;
-    margin: 10px 0;
-}
+.carte-stat:hover { transform: translateY(-5px); }
+.carte-stat h3 { color: #666; font-size: 0.9em; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+.carte-stat .nombre { font-size: 3em; font-weight: bold; color: #2a7da6; margin: 10px 0; }
+.carte-stat .icone { font-size: 3em; margin: 10px 0; }
+.carte-action { border-top-color: #27ae60; }
 
 .btn-stat {
     display: inline-block;
-    padding: 9px 22px;
-    background: white;
-    color: #145A86;
+    padding: 10px 25px;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    color: white;
     text-decoration: none;
-    border-radius: 20px;
-    border: 2px solid #145A86;
-    font-size: 0.9rem;
+    border-radius: 25px;
+    font-size: 0.85em;
     font-weight: 600;
     transition: all 0.3s;
 }
+.btn-stat:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(42,125,166,0.3); }
+.btn-action { background: linear-gradient(135deg, #27ae60, #2ecc71) !important; }
 
-.btn-stat:hover {
-    background: linear-gradient(135deg, #145A86, #0A3D62);
-    color: white;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(20, 90, 134, 0.3);
-}
-
-/* CALENDRIER */
-.calendrier-section {
+/* CALENDRIER SEMAINE */
+.calendrier-semaine {
     background: white;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
-    margin-bottom: 30px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
 }
-
-.calendrier-section h2 {
-    text-align: center;
-    margin-bottom: 20px;
-    color: #145A86;
-}
-
-.nav-calendrier {
+.cal-header {
     display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 20px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 25px;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    color: white;
 }
+.cal-header h2 { margin: 0; font-size: 1.3em; }
 
 .btn-nav {
-    padding: 9px 18px;
-    background: #E8F2FA;
-    color: #145A86;
+    padding: 8px 15px;
+    background: rgba(255,255,255,0.2);
+    color: white;
     text-decoration: none;
     border-radius: 20px;
-    border: 1px solid #d0e8f2;
-    font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.85em;
     transition: all 0.3s;
 }
+.btn-nav:hover { background: rgba(255,255,255,0.3); }
 
-.btn-nav:hover {
-    background: linear-gradient(135deg, #145A86, #0A3D62);
-    color: white;
-    border-color: #145A86;
-}
-
-.calendrier {
+.cal-grille {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
+    min-height: 400px;
+}
+.jour-colonne {
+    border-right: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+.jour-colonne:last-child { border-right: none; }
+.jour-colonne.aujourdhui { background: #f0f8ff; }
+
+.jour-header {
+    padding: 15px 10px;
+    text-align: center;
+    background: #f8f9fa;
+    border-bottom: 2px solid #eee;
+}
+.jour-header.header-aujourdhui {
+    background: #2a7da6;
+    color: white;
+}
+.jour-nom { display: block; font-size: 0.8em; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
+.jour-num { display: block; font-size: 1.5em; font-weight: bold; margin-top: 5px; }
+
+.jour-contenu {
+    flex: 1;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
     gap: 8px;
 }
 
-.jour-header {
-    text-align: center;
-    font-weight: bold;
-    color: #666;
-    padding: 10px;
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+.rdv-bloc {
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 4px solid;
 }
+.rdv-bloc:hover { transform: scale(1.02); box-shadow: 0 3px 10px rgba(0,0,0,0.15); }
+.rdv-prevu { background: #e8f5e9; border-color: #27ae60; }
+.rdv-termine { background: #eceff1; border-color: #78909c; }
+.rdv-annule { background: #ffebee; border-color: #e74c3c; }
 
-.jour {
-    aspect-ratio: 1;
+.rdv-heure { display: block; font-weight: bold; font-size: 0.85em; color: #333; }
+.rdv-animal { display: block; font-size: 0.8em; color: #666; margin-top: 2px; }
+
+.aucun-rdv-jour { text-align: center; color: #ccc; padding: 20px; }
+
+/* MODAL */
+.modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
     display: flex;
-    flex-direction: column;
-    align-items: center;
     justify-content: center;
-    background: #f9f9f9;
-    border-radius: 10px;
-    text-decoration: none;
-    color: #333;
-    font-size: 0.95rem;
-    transition: all 0.2s;
-    position: relative;
-    border: 2px solid transparent;
-}
-
-.jour:hover {
-    background: #E8F2FA;
-    transform: scale(1.05);
-    border-color: #145A86;
-}
-
-.jour.vide {
-    background: transparent;
-    pointer-events: none;
-}
-
-.jour.aujourdhui {
-    background: linear-gradient(135deg, #145A86, #0A3D62);
-    color: white;
-    font-weight: bold;
-    box-shadow: 0 4px 12px rgba(20, 90, 134, 0.3);
-}
-
-.jour.avec-rdv {
-    border: 2px solid #27ae60;
-    background: #e8f5e9;
-}
-
-.badge-rdv {
-    position: absolute;
-    bottom: 4px;
-    right: 4px;
-    background: #27ae60;
-    color: white;
-    font-size: 0.7rem;
-    padding: 2px 6px;
-    border-radius: 10px;
-    font-weight: 600;
-}
-
-/* RDV DU JOUR */
-.rdv-aujourdhui {
-    background: white;
-    padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
-    margin-bottom: 30px;
-}
-
-.liste-rdv-mini {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.rdv-mini {
-    display: grid;
-    grid-template-columns: 70px 1fr 1fr 1fr;
-    gap: 15px;
-    padding: 14px 16px;
-    background: #f9f9f9;
-    border-radius: 10px;
     align-items: center;
-    border-left: 4px solid #145A86;
-    transition: all 0.2s;
+    z-index: 9999;
 }
-
-.rdv-mini:hover {
-    background: #E8F2FA;
-    transform: translateX(3px);
-    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
-}
-
-.rdv-mini .heure {
-    font-weight: bold;
-    color: #145A86;
-    font-size: 1rem;
-}
-
-.rdv-mini .animal {
-    font-weight: 600;
-    color: #333;
-}
-
-.rdv-mini .client {
-    color: #666;
-    font-size: 0.9rem;
-}
-
-.rdv-mini .motif {
-    color: #888;
-    font-size: 0.85rem;
-}
-
-.aucun-rdv {
-    text-align: center;
-    color: #999;
+.modal-content {
+    background: white;
     padding: 30px;
-    font-size: 1rem;
+    border-radius: 15px;
+    max-width: 450px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+}
+.close-modal {
+    position: absolute;
+    top: 15px; right: 20px;
+    font-size: 1.8em;
+    cursor: pointer;
+    color: #999;
+    transition: color 0.3s;
+}
+.close-modal:hover { color: #333; }
+.modal-content h3 { margin: 0 0 20px; color: #2a7da6; }
+.modal-content p { margin: 10px 0; color: #555; }
+.badge { padding: 4px 12px; border-radius: 15px; font-size: 0.85em; font-weight: bold; }
+.badge-prevu { background: #d4edda; color: #155724; }
+.badge-termine { background: #e2e3e5; color: #383d41; }
+.badge-annule { background: #f8d7da; color: #721c24; }
+.modal-actions { margin-top: 20px; text-align: center; }
+.btn-modal {
+    display: inline-block;
+    padding: 10px 25px;
+    background: #2a7da6;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
 }
 
-/* MESSAGES */
-.message-success {
-    background: linear-gradient(135deg, #d4edda, #c3e6cb);
-    color: #155724;
-    padding: 15px 20px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-    text-align: center;
-    font-weight: 600;
-}
-
-@media (max-width: 768px) {
-    .statistiques {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .rdv-mini {
-        grid-template-columns: 1fr;
-    }
+@media (max-width: 900px) {
+    .statistiques { grid-template-columns: repeat(2, 1fr); }
+    .cal-grille { grid-template-columns: 1fr; }
+    .jour-colonne { border-right: none; border-bottom: 1px solid #eee; }
 }

@@ -14,13 +14,13 @@ require_once "../Back-End/Inscription-Back.php";
         <form method="POST">
 
             <div class="input-group">
-                <label for="nom">Nom (optionnel)</label>
-                <input name="nom" type="text">
+                <label for="nom">Nom *</label>
+                <input name="nom" type="text" required>
             </div>
 
             <div class="input-group">
-                <label for="prenom">Prénom (optionnel)</label>
-                <input name="prenom" type="text">
+                <label for="prenom">Prénom *</label>
+                <input name="prenom" type="text" required>
             </div>
 
             <div class="input-group">

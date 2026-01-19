@@ -1,10 +1,8 @@
 <?php
-// 1) Debug / config AVANT tout affichage
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 
-// 2) Back-end / DB AVANT le header (pas de HTML ici)
 require_once "../Back-End/pdo.php";
 
 $recherche = isset($_GET['q']) ? trim($_GET['q']) : '';
@@ -78,10 +76,9 @@ function rechercherClientsAvecAnimaux(PDO $connexion, string $recherche, string 
 $especes = getEspeces($connexion);
 $clients = rechercherClientsAvecAnimaux($connexion, $recherche, $filtre_espece, $tri);
 
-// 3) Header du site JUSTE AVANT le HTML
+
 require_once "headerVeterinaire.php";
 
-// Helper anti NULL + sécurité XSS
 function h($v) { return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8'); }
 ?>
 <!doctype html>
@@ -105,7 +102,6 @@ function h($v) { return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8'
 
     *{ box-sizing:border-box; }
 
-    /* IMPORTANT: pas de padding sur body sinon ça décale la navbar */
     html, body{ margin:0; padding:0; }
 
     body{

@@ -46,6 +46,9 @@ $id_rdv = $_GET['id_rdv'];
             <p>Vétérinaire</p>
             <?php
             renderVet($connexion, $id_rdv);
+            if(isset($_SESSION['User_Mail'])){
+                mailing($connexion,$id_rdv);
+            }
             ?>
         </section>
         <a class="btn btn-retour" href="index.php">Retour à la page d'accueil</a>

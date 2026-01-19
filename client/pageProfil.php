@@ -19,6 +19,11 @@ if(isset($_POST['confirm_modif']) && isset($_POST['new_prenom']) && isset($_POST
     header("Location: ./pageProfil.php");
     exit();
 }
+if(isset($_POST['Annulation'])){
+    annulerRDV($connexion,$_POST['id_rdv_annuler']);
+    header("Location: ./pageProfil.php");
+    exit();
+}
 
 // 2. Vérification de connexion
 if($_SESSION['User_ID'] == null){
@@ -63,6 +68,12 @@ if($_SESSION['User_ID'] == null){
         </div>
     </form>
 </div>
+
+<?php 
+renduRDVPrevu($connexion, $_SESSION['User_ID']);
+
+renduHistoRDV($connexion, $_SESSION['User_ID']);
+?>
 
 <?php
 require_once "../footer.php";

@@ -136,13 +136,15 @@ function renduHistoRDV(PDO $connexion, int $id){
 }
 
 function annulerRDV(PDO $connexion, int $id_rdv){
-    $sql = "UPDATE Disponibilite_Veterinaire as DV RIGHT JOIN Rendez_Vous as RV ON RV.id_veterinaire = DV.id_veterinaire AND RV.heure_rdv = DV.heure_debut AND RV.date_rdv = DV.date_dispo SET DV.est_disponible = 1 WHERE DV.heure_debut = RV.heure_rdv AND DV.date_dispo = RV.date_rdv AND DV.id_veterinaire = RV.id_veterinaire AND RV.id_rendezvous = :idrdv";
+    $sql ="UPDATE Disponibilite_Veterinaire as DV RIGHT JOIN Rendez_Vous AS RV 
+    ON RV.heure_rdv = DV.heure_debut AND RV.id_veterinaire = DV.id_veterinaire AND DV.date_dispo = RV.date_rdv
+    SET DV.est_disponible = 1 WHERE RV.id_rendezvous =:idrdv";
     $stmt = $connexion->prepare($sql);
     $stmt->bindValue(":idrdv",$id_rdv,PDO::PARAM_INT);
     $stmt->execute();
-    $sql = "DELETE FROM Disponibilite_Veterinaire WHERE id_rendezvous = :id_rdv ";
+    $sql="DELETE FROM Rendez_Vous WHERE id_rendezvous = :idrdv";
     $stmt = $connexion->prepare($sql);
-    $stmt->bindValue(":id_rdv", $id_rdv,PDO::PARAM_INT);
+    $stmt->bindValue(":idrdv", $id_rdv,PDO::PARAM_INT);
     $stmt->execute();
 }
 
@@ -157,7 +159,7 @@ function renduRDVPrevu(PDO $connexion, int $id){
         foreach($rdvs as $rdv) {
             if ($rdv['commentaire'] != null){
                 echo '<div class="rdv">
-                    <p> Date : '.$rdv['date_rdv'].' Heure du RDV : '. $rdv['heure_rdv'].' Motif : '. $rdv['motif'].' commentaire : '.$rdv['commentaire'].' Nom de l\'animal : '. $rdv['nom_animal'].' Nom du Veterinaire : '.$rdv['nom_veterinaire'].'</p>
+                    <p><strong> Date :</strong> '.$rdv['date_rdv'].'<br> <strong>Heure du RDV :</strong> '. $rdv['heure_rdv'].'<br><strong> Motif :</strong> '. $rdv['motif'].' <br><strong>commentaire :</strong> '.$rdv['commentaire'].' <br><strong>Nom de l\'animal : </strong>'. $rdv['nom_animal'].' <br><strong>Nom du Veterinaire :</strong> '.$rdv['nom_veterinaire'].'</p>
                     <form method="POST">
                     <input type="hidden" name="id_rdv_annuler" value="'. $rdv['id_rendezvous'] .'" >
                     <input class="btn btn-retour" name="Annulation" Value="Annuler"  type="submit">

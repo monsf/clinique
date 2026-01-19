@@ -1,4 +1,4 @@
-<?php 
+<?php
 require_once "headerVeterinaire.php";
 require_once "../Back-End/Back-Veterinaire.php";
 require_once "../Back-End/pdo.php";
@@ -23,15 +23,16 @@ $prev_week->modify('-7 days');
 $next_week = clone $week_start;
 $next_week->modify('+7 days');
 
-// RDV de la semaine
+// RDV de la semaine (ANNULÉS EXCLUS)
 function getRDVSemaine(PDO $connexion, int $id_vet, string $date_debut, string $date_fin) {
     $sql = "SELECT rv.*, a.nom AS animal_nom, a.espece,
             u.nom AS proprietaire_nom, u.prenom AS proprietaire_prenom
             FROM Rendez_Vous rv
             INNER JOIN Animal a ON rv.id_animal = a.id_animal
             INNER JOIN Utilisateur u ON a.id_proprietaire = u.id_utilisateur
-            WHERE rv.id_veterinaire = :id_vet 
-            AND rv.date_rdv BETWEEN :date_debut AND :date_fin
+            WHERE rv.id_veterinaire = :id_vet
+              AND rv.statut != 'annulé'
+              AND rv.date_rdv BETWEEN :date_debut AND :date_fin
             ORDER BY rv.date_rdv, rv.heure_rdv";
     $stmt = $connexion->prepare($sql);
     $stmt->bindValue(':id_vet', $id_vet, PDO::PARAM_INT);
@@ -41,7 +42,12 @@ function getRDVSemaine(PDO $connexion, int $id_vet, string $date_debut, string $
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-$rdvs_semaine = getRDVSemaine($connexion, $id_veterinaire, $week_start->format('Y-m-d'), $week_end->format('Y-m-d'));
+$rdvs_semaine = getRDVSemaine(
+    $connexion,
+    $id_veterinaire,
+    $week_start->format('Y-m-d'),
+    $week_end->format('Y-m-d')
+);
 
 // Organiser les RDV par jour
 $rdv_par_jour = [];
@@ -62,7 +68,7 @@ $jours_semaine = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 $mois_fr = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 ?>
 
-<link rel="stylesheet" href="cssVeterinaire/index.css">
+<link rel="stylesheet" href="/cssVeterinaire/index.css">
 
 <h1>Bonjour, Docteur <?php echo htmlspecialchars($_SESSION['User_Name'] ?? ''); ?> !</h1>
 
@@ -73,16 +79,19 @@ $mois_fr = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet'
         <p class="nombre"><?php echo count($rdvs_aujourdhui); ?></p>
         <a href="pageprochainrdv.php?date=<?php echo date('Y-m-d'); ?>" class="btn-stat">Voir</a>
     </div>
+
     <div class="carte-stat">
         <h3>RDV à venir</h3>
         <p class="nombre"><?php echo count($rdvs_futurs); ?></p>
         <a href="pageprochainrdv.php" class="btn-stat">Voir l'agenda</a>
     </div>
+
     <div class="carte-stat">
         <h3>Disponibilités</h3>
         <p class="nombre"><?php echo count($disponibilites); ?></p>
         <a href="pagedisponibilité.php" class="btn-stat">Gérer</a>
     </div>
+
     <div class="carte-stat carte-action">
         <h3>Nouveau RDV</h3>
         <p class="icone">📅</p>
@@ -90,14 +99,19 @@ $mois_fr = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet'
     </div>
 </section>
 
-<!-- CALENDRIER SEMAINE STYLE GOOGLE AGENDA -->
+<!-- CALENDRIER SEMAINE -->
 <section class="calendrier-semaine">
     <div class="cal-header">
         <a href="?week_start=<?php echo $prev_week->format('Y-m-d'); ?>" class="btn-nav">← Semaine précédente</a>
-        <h2><?php echo $week_start->format('d') . ' - ' . $week_end->format('d') . ' ' . $mois_fr[(int)$week_end->format('m')] . ' ' . $week_end->format('Y'); ?></h2>
+        <h2>
+            <?php
+            echo $week_start->format('d') . ' - ' . $week_end->format('d') . ' ' .
+                 $mois_fr[(int)$week_end->format('m')] . ' ' . $week_end->format('Y');
+            ?>
+        </h2>
         <a href="?week_start=<?php echo $next_week->format('Y-m-d'); ?>" class="btn-nav">Semaine suivante →</a>
     </div>
-    
+
     <div class="cal-grille">
         <?php
         $current_day = clone $week_start;
@@ -111,17 +125,19 @@ $mois_fr = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet'
                     <span class="jour-nom"><?php echo $jours_semaine[$i]; ?></span>
                     <span class="jour-num"><?php echo $current_day->format('d'); ?></span>
                 </div>
+
                 <div class="jour-contenu">
-                    <?php 
+                    <?php
                     if (isset($rdv_par_jour[$date_str])) {
                         foreach ($rdv_par_jour[$date_str] as $rdv) {
-                            $classe_statut = 'rdv-' . str_replace('é', 'e', $rdv['statut']);
+                            $classe_statut = 'rdv-' . str_replace(['é', 'û'], ['e', 'u'], $rdv['statut']);
                     ?>
-                        <div class="rdv-bloc <?php echo $classe_statut; ?>" onclick="afficherDetails(<?php echo htmlspecialchars(json_encode($rdv)); ?>)">
-                            <span class="rdv-heure"><?php echo substr($rdv['heure_rdv'], 0, 5); ?></span>
-                            <span class="rdv-animal"><?php echo htmlspecialchars($rdv['animal_nom']); ?></span>
-                        </div>
-                    <?php 
+                            <div class="rdv-bloc <?php echo $classe_statut; ?>"
+                                 onclick='afficherDetails(<?php echo json_encode($rdv, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>)'>
+                                <span class="rdv-heure"><?php echo substr($rdv['heure_rdv'], 0, 5); ?></span>
+                                <span class="rdv-animal"><?php echo htmlspecialchars($rdv['animal_nom']); ?></span>
+                            </div>
+                    <?php
                         }
                     } else {
                     ?>
@@ -129,13 +145,59 @@ $mois_fr = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet'
                     <?php } ?>
                 </div>
             </div>
-        <?php 
-            $current_day->modify('+1 day');
-        } 
-        ?>
-        <style>h1 { text-align: center; color: #2a7da6; margin: 20px 0 30px; font-size: 1.8em; }
+        <?php $current_day->modify('+1 day'); } ?>
+    </div>
+</section>
 
-/* STATISTIQUES */
+<div id="modalRDV" class="modal" style="display:none;">
+    <div class="modal-content">
+        <span class="close-modal" onclick="fermerModal()">&times;</span>
+        <h3>Détails du rendez-vous</h3>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+
+
+<script>
+function afficherDetails(rdv) {
+    const modal = document.getElementById('modalRDV');
+    const body = document.getElementById('modalBody');
+
+    const dateObj = new Date(rdv.date_rdv);
+    const dateStr = dateObj.toLocaleDateString('fr-FR');
+
+    const statutClass =
+        rdv.statut === 'prévu' ? 'badge-prevu' :
+        (rdv.statut === 'terminé' ? 'badge-termine' : 'badge-annule');
+
+    body.innerHTML = `
+        <p><strong>Date :</strong> ${dateStr}</p>
+        <p><strong>Heure :</strong> ${String(rdv.heure_rdv).substring(0,5)}</p>
+        <p><strong>Animal :</strong> ${rdv.animal_nom} (${rdv.espece || 'Non spécifié'})</p>
+        <p><strong>Propriétaire :</strong> ${rdv.proprietaire_nom} ${rdv.proprietaire_prenom}</p>
+        <p><strong>Motif :</strong> ${rdv.motif || 'Non spécifié'}</p>
+        <p><strong>Statut :</strong> <span class="badge ${statutClass}">${rdv.statut}</span></p>
+        <div class="modal-actions">
+            <a href="pageprochainrdv.php?date=${rdv.date_rdv}" class="btn-modal">Voir dans l'agenda</a>
+        </div>
+    `;
+    modal.style.display = 'flex';
+}
+
+function fermerModal() {
+    document.getElementById('modalRDV').style.display = 'none';
+}
+
+window.onclick = function(e) {
+    if (e.target.className === 'modal') fermerModal();
+}
+</script>
+
+
+
+
+<style>/* STATISTIQUES */
 .statistiques {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -156,6 +218,7 @@ $mois_fr = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet'
 .carte-stat .nombre { font-size: 3em; font-weight: bold; color: #2a7da6; margin: 10px 0; }
 .carte-stat .icone { font-size: 3em; margin: 10px 0; }
 .carte-action { border-top-color: #27ae60; }
+
 .btn-stat {
     display: inline-block;
     padding: 10px 25px;
@@ -186,6 +249,7 @@ $mois_fr = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet'
     color: white;
 }
 .cal-header h2 { margin: 0; font-size: 1.3em; }
+
 .btn-nav {
     padding: 8px 15px;
     background: rgba(255,255,255,0.2);
@@ -298,52 +362,4 @@ $mois_fr = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet'
     .jour-colonne { border-right: none; border-bottom: 1px solid #eee; }
 }
 </style>
-    </div>
-</section>
-
-<!-- MODAL DÉTAILS RDV -->
-<div id="modalRDV" class="modal" style="display:none;">
-    <div class="modal-content">
-        <span class="close-modal" onclick="fermerModal()">&times;</span>
-        <h3>Détails du rendez-vous</h3>
-        <div id="modalBody"></div>
-    </div>
-</div>
-
-<script>
-function afficherDetails(rdv) {
-    const modal = document.getElementById('modalRDV');
-    const body = document.getElementById('modalBody');
-    
-    const dateObj = new Date(rdv.date_rdv);
-    const dateStr = dateObj.toLocaleDateString('fr-FR');
-    
-    let statutClass = rdv.statut === 'prévu' ? 'badge-prevu' : (rdv.statut === 'terminé' ? 'badge-termine' : 'badge-annule');
-    
-    body.innerHTML = `
-        <p><strong>Date :</strong> ${dateStr}</p>
-        <p><strong>Heure :</strong> ${rdv.heure_rdv.substring(0,5)}</p>
-        <p><strong>Animal :</strong> ${rdv.animal_nom} (${rdv.espece || 'Non spécifié'})</p>
-        <p><strong>Propriétaire :</strong> ${rdv.proprietaire_nom} ${rdv.proprietaire_prenom}</p>
-        <p><strong>Motif :</strong> ${rdv.motif || 'Non spécifié'}</p>
-        <p><strong>Statut :</strong> <span class="badge ${statutClass}">${rdv.statut}</span></p>
-        <div class="modal-actions">
-            <a href="pageprochainrdv.php?date=${rdv.date_rdv}" class="btn-modal">Voir dans l'agenda</a>
-        </div>
-    `;
-    modal.style.display = 'flex';
-}
-
-
-
-
-function fermerModal() {
-    document.getElementById('modalRDV').style.display = 'none';
-}
-
-window.onclick = function(e) {
-    if (e.target.className === 'modal') fermerModal();
-}
-</script>
-
 <?php include "footerVeterinaire.php"; ?>

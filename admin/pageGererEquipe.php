@@ -8,7 +8,6 @@ if (empty($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     exit();
 }
 
-/* --- RÉCUPÉRATION DES MESSAGES DE SUCCÈS --- */
 $messageSucces = "";
 if (isset($_GET['msg'])) {
     if ($_GET['msg'] === 'statut_ok') $messageSucces = "Le statut du vétérinaire a été mis à jour.";
@@ -16,11 +15,36 @@ if (isset($_GET['msg'])) {
     if ($_GET['msg'] === 'vet_ajoute') $messageSucces = "Le nouveau vétérinaire a été ajouté à l'équipe.";
 }
 
-/* --- TRAITEMENTS --- */
+
 $erreurAjout = "";
 $erreurAction = "";
 
-// Réintégration ou Retrait
+if (isset($_POST['btnAjouterVet'])) {
+    $nom = trim($_POST['nom'] ?? '');
+    $prenom = trim($_POST['prenom'] ?? '');
+    $email = trim($_POST['email'] ?? '');
+    $tel = trim($_POST['tel'] ?? '');
+
+    if ($nom && $prenom && $email && $tel) {
+        $doublon = verifierDoublonUtilisateur($connexion, $email, $tel);
+
+        if (!empty($doublon)) {
+            $erreurAjout = ($doublon['email'] === $email) ? "Cet email est déjà utilisé." : "Ce numéro de téléphone est déjà utilisé.";
+
+            $ok = ajouterVeterinaire($connexion, $nom, $prenom, $email, $tel, 'veterinaire123');
+            if ($ok) {
+                header("Location: pageGererEquipe.php?msg=vet_ajoute");
+                exit();
+            } else {
+                $erreurAjout = "Erreur lors de l'ajout du vétérinaire.";
+            }
+        }
+    } else {
+        $erreurAjout = "Veuillez remplir tous les champs.";
+    }
+}
+
+
 if (isset($_POST['btnActionStatut'])) {
     $idVet = (int)$_POST['id_vet'];
     $nouveauRole = $_POST['btnActionStatut']; 
@@ -34,7 +58,6 @@ if (isset($_POST['btnActionStatut'])) {
     }
 }
 
-// Spécialisation
 if (isset($_POST['btnSpecialisation'])) {
     $idVet = (int)$_POST['btnSpecialisation'];
     $specialisation = trim($_POST['specialisation'] ?? '');
@@ -46,7 +69,7 @@ if (isset($_POST['btnSpecialisation'])) {
     }
 }
 
-/* --- FILTRES ET RECHERCHE --- */
+
 $rech = isset($_GET['search']) ? trim($_GET['search']) : '';
 $statutFiltre = isset($_GET['statut']) ? $_GET['statut'] : 'tous';
 
@@ -73,16 +96,17 @@ $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <main class="gerer-equipe">
     <h1>Gestion de l'équipe</h1>
 
-    <!-- AFFICHAGE DES MESSAGES -->
+    <!-- AFFICHAGE DES MESSAGES DE RÉUSSITE -->
     <?php if ($messageSucces): ?>
         <p style="background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #c3e6cb;">
             <?= htmlspecialchars($messageSucces) ?>
         </p>
     <?php endif; ?>
 
-    <?php if ($erreurAction): ?>
+    <!-- AFFICHAGE DES ERREURS D'AJOUT -->
+    <?php if ($erreurAjout): ?>
         <p style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #f5c6cb;">
-            <?= htmlspecialchars($erreurAction) ?>
+            <?= htmlspecialchars($erreurAjout) ?>
         </p>
     <?php endif; ?>
 
@@ -103,6 +127,7 @@ $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
     </section>
 
     <div class="bloc">
+        <!-- LISTE DES VÉTÉRINAIRES -->
         <section class="info">
             <h2>Vétérinaires (<?= count($veterinaires) ?>)</h2>
 
@@ -119,11 +144,13 @@ $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     </p>
 
                     <div class="actions-vet">
+                        <!-- Spécialisation -->
                         <form method="POST">
                             <input type="text" name="specialisation" value="<?= htmlspecialchars($nomSpec) ?>">
                             <button type="submit" name="btnSpecialisation" value="<?= $vet['id_utilisateur'] ?>" class="btn-specialisation">Modifier</button>
                         </form>
 
+                        <!-- Statut -->
                         <form method="POST">
                             <input type="hidden" name="id_vet" value="<?= $vet['id_utilisateur'] ?>">
                             <?php if ($isAncien): ?>
@@ -131,7 +158,7 @@ $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     Réintégrer
                                 </button>
                             <?php else: ?>
-                                <button type="submit" name="btnActionStatut" value="ancien_veterinaire" class="btn-supprimer-vet" onclick="return confirm('Désactiver ce vétérinaire ?');">
+                                <button type="submit" name="btnActionStatut" value="ancien_veterinaire" class="btn-supprimer-vet" onclick="return confirm('Retirer ce vétérinaire ?');">
                                     Retirer
                                 </button>
                             <?php endif; ?>
@@ -141,6 +168,7 @@ $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
             <?php endforeach; ?>
         </section>
 
+        <!-- FORMULAIRE D'AJOUT -->
         <section class="ajout">
             <h2>Ajouter un membre</h2>
             <form method="POST">
@@ -148,7 +176,7 @@ $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <input type="text" name="prenom" placeholder="Prénom" required>
                 <input type="email" name="email" placeholder="Email" required>
                 <input type="text" name="tel" placeholder="Téléphone" required>
-                <button type="submit" name="btnAjouterVet">Créer le compte</button>
+                <button type="submit" name="btnAjouterVet">Ajouter le vétérinaire</button>
             </form>
         </section>
     </div>

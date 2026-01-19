@@ -144,6 +144,20 @@ function getProduitById(PDO $conn, $id) {
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
+function ajouterVeterinaire(PDO $conn, string $nom, string $prenom, string $email, string $telephone, string $motdepasse): int {
+    $sql = "INSERT INTO Utilisateur (nom, prenom, email, telephone, mot_de_passe, role) 
+            VALUES (:nom, :prenom, :email, :telephone, :mot_de_passe, 'veterinaire')";
+    $stmt = $conn->prepare($sql);
+    return $stmt->execute([
+        ':nom' => $nom,
+        ':prenom' => $prenom,
+        ':email' => $email,
+        ':telephone' => $telephone,
+        ':mot_de_passe' => password_hash($motdepasse, PASSWORD_DEFAULT)
+    ]);
+}
+
+
 
 function ajouterProduit(PDO $conn, $nom, $description, $prix, $stock, $id_categorie, $image = null) {
     try {

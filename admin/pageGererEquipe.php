@@ -8,11 +8,19 @@ if (empty($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     exit();
 }
 
+/* --- RÉCUPÉRATION DES MESSAGES DE SUCCÈS --- */
+$messageSucces = "";
+if (isset($_GET['msg'])) {
+    if ($_GET['msg'] === 'statut_ok') $messageSucces = "Le statut du vétérinaire a été mis à jour.";
+    if ($_GET['msg'] === 'spec_ok') $messageSucces = "La spécialisation a été enregistrée avec succès.";
+    if ($_GET['msg'] === 'vet_ajoute') $messageSucces = "Le nouveau vétérinaire a été ajouté à l'équipe.";
+}
+
 /* --- TRAITEMENTS --- */
 $erreurAjout = "";
 $erreurAction = "";
 
-// Réintégration ou Retrait (Simple changement de rôle)
+// Réintégration ou Retrait
 if (isset($_POST['btnActionStatut'])) {
     $idVet = (int)$_POST['id_vet'];
     $nouveauRole = $_POST['btnActionStatut']; 
@@ -30,9 +38,12 @@ if (isset($_POST['btnActionStatut'])) {
 if (isset($_POST['btnSpecialisation'])) {
     $idVet = (int)$_POST['btnSpecialisation'];
     $specialisation = trim($_POST['specialisation'] ?? '');
-    CreeOuMajSpecialisation($connexion, $idVet, $specialisation);
-    header("Location: pageGererEquipe.php?msg=spec_ok");
-    exit();
+    if (CreeOuMajSpecialisation($connexion, $idVet, $specialisation)) {
+        header("Location: pageGererEquipe.php?msg=spec_ok");
+        exit();
+    } else {
+        $erreurAction = "Erreur lors de la modification de la spécialisation.";
+    }
 }
 
 /* --- FILTRES ET RECHERCHE --- */
@@ -62,6 +73,19 @@ $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
 <main class="gerer-equipe">
     <h1>Gestion de l'équipe</h1>
 
+    <!-- AFFICHAGE DES MESSAGES -->
+    <?php if ($messageSucces): ?>
+        <p style="background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #c3e6cb;">
+            <?= htmlspecialchars($messageSucces) ?>
+        </p>
+    <?php endif; ?>
+
+    <?php if ($erreurAction): ?>
+        <p style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #f5c6cb;">
+            <?= htmlspecialchars($erreurAction) ?>
+        </p>
+    <?php endif; ?>
+
     <!-- BARRE DE RECHERCHE ET FILTRES -->
     <section class="barre-outils">
         <form method="GET" class="form-recherche">
@@ -82,8 +106,6 @@ $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <section class="info">
             <h2>Vétérinaires (<?= count($veterinaires) ?>)</h2>
 
-            <?php if (!empty($erreurAction)) echo "<p style='color:red;'>$erreurAction</p>"; ?>
-
             <?php foreach ($veterinaires as $vet): 
                 $isAncien = ($vet['role'] === 'ancien_veterinaire');
                 $specialisations = getSpecialisation($connexion, (int)$vet['id_utilisateur']);
@@ -97,13 +119,11 @@ $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     </p>
 
                     <div class="actions-vet">
-                        <!-- Formulaire Spécialisation -->
                         <form method="POST">
                             <input type="text" name="specialisation" value="<?= htmlspecialchars($nomSpec) ?>">
                             <button type="submit" name="btnSpecialisation" value="<?= $vet['id_utilisateur'] ?>" class="btn-specialisation">Modifier</button>
                         </form>
 
-                        <!-- Formulaire Statut -->
                         <form method="POST">
                             <input type="hidden" name="id_vet" value="<?= $vet['id_utilisateur'] ?>">
                             <?php if ($isAncien): ?>

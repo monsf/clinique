@@ -83,7 +83,7 @@ function modif_account(PDO $connexion,String $prenom, String $nom, String $email
 }
 
 function getRDVPrevus(PDO $connexion, int $id){
-    $sql="SELECT RV.date_rdv, RV.heure_rdv, RV.motif, RV.commentaire, RV.statut, 
+    $sql="SELECT RV.id_rendezvous, RV.date_rdv, RV.heure_rdv, RV.motif, RV.commentaire, RV.statut, 
                 an.nom AS nom_animal, u.nom AS nom_veterinaire 
                 FROM Rendez_Vous AS RV 
                 LEFT JOIN Animal AS an ON RV.id_animal = an.id_animal 
@@ -158,11 +158,19 @@ function renduRDVPrevu(PDO $connexion, int $id){
             if ($rdv['commentaire'] != null){
                 echo '<div class="rdv">
                     <p> Date : '.$rdv['date_rdv'].' Heure du RDV : '. $rdv['heure_rdv'].' Motif : '. $rdv['motif'].' commentaire : '.$rdv['commentaire'].' Nom de l\'animal : '. $rdv['nom_animal'].' Nom du Veterinaire : '.$rdv['nom_veterinaire'].'</p>
+                    <form method="POST">
+                    <input type="hidden" name="id_rdv_annuler" value="'. $rdv['id_rendezvous'] .'" >
+                    <input class="btn btn-retour" name="Annulation" Value="Annuler"  type="submit">
+                    </form>
                     </div>';
             }
             else {
                 echo '<div class="rdv">
                     <p> <strong>Date :</strong> '.$rdv['date_rdv'].'<br> <strong>Heure du RDV :</strong> '. $rdv['heure_rdv'].'<br> <strong>Motif :</strong> '. $rdv['motif'].'<br> <strong>Nom de l\'animal :</strong> '. $rdv['nom_animal'].'<br> <strong>Nom du Veterinaire :</strong> '.$rdv['nom_veterinaire'].'</p>
+                    <form method="POST">
+                    <input type="hidden" name="id_rdv_annuler" value="'. $rdv['id_rendezvous'] .'" >
+                    <input class="btn btn-retour" name="Annulation" Value="Annuler" type="submit"> 
+                    </form>
                     </div>';
             }
         }

@@ -205,7 +205,7 @@ require_once "headerAdmin.php";
             </section>
 
             <section class="card danger-box">
-                <header class="card-header"><h2>Zone de danger</h2></header>
+                <header class="card-header"><h2>Suppression</h2></header>
                 <div class="card-body">
                     <p class="muted">Supprime le client et tous ses dossiers.</p>
                     <form method="POST" onsubmit="return confirm('Supprimer définitivement ce client ?');">

@@ -8,7 +8,6 @@ if (empty($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
     exit();
 }
 
-
 $messageSucces = "";
 if (isset($_GET['msg'])) {
     if ($_GET['msg'] === 'statut_ok') $messageSucces = "Le statut du vétérinaire a été mis à jour.";
@@ -18,7 +17,6 @@ if (isset($_GET['msg'])) {
 
 $erreurAjout = "";
 $erreurAction = "";
-
 
 if (isset($_POST['btnAjouterVet'])) {
     $nom = trim($_POST['nom'] ?? '');
@@ -41,7 +39,6 @@ if (isset($_POST['btnAjouterVet'])) {
         $erreurAjout = "Veuillez remplir tous les champs.";
     }
 }
-
 
 if (isset($_POST['btnActionStatut'])) {
     $idVet = (int)$_POST['id_vet'];
@@ -77,7 +74,6 @@ $stmt = $connexion->prepare($query);
 $stmt->execute($params);
 $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-
 $actifs = array_filter($veterinaires, function($v) { return $v['role'] === 'veterinaire'; });
 $anciens = array_filter($veterinaires, function($v) { return $v['role'] === 'ancien_veterinaire'; });
 ?>
@@ -110,20 +106,28 @@ $anciens = array_filter($veterinaires, function($v) { return $v['role'] === 'anc
 
     <div class="bloc">
         <section class="info">
-
-            <h2>Vétérinaires Actifs (<?= count($actifs) ?>)</h2>
+            
+            <?php if ($statutFiltre === 'ancien_veterinaire'): ?>
+                <h2>Anciens Vétérinaires (<?= count($anciens) ?>)</h2>
+            <?php else: ?>
+                <h2>Vétérinaires Actifs (<?= count($actifs) ?>)</h2>
+            <?php endif; ?>
 
             <?php foreach ($veterinaires as $vet): 
                 $isAncien = ($vet['role'] === 'ancien_veterinaire');
                 $specialisations = getSpecialisation($connexion, (int)$vet['id_utilisateur']);
                 $nomSpec = $specialisations[0]['specialisation'] ?? "Non spécifié";
+                $telephone = (!empty($vet['telephone'])) ? htmlspecialchars($vet['telephone']) : "Non renseigné";
             ?>
-                
                 <section class="vet-info <?= $isAncien ? 'vet-archive' : '' ?>">
                     <p>
                         <?= $isAncien ? "<strong>[ANCIEN]</strong> " : "" ?>
                         Docteur <?= htmlspecialchars($vet['nom'] . " " . $vet['prenom']) ?> 
-                        <small style="color: #666;">(<?= htmlspecialchars($vet['email']) ?>)</small>
+                        <br>
+                        <small style="color: #666;">
+                            Email : <?= htmlspecialchars($vet['email']) ?> | 
+                            Tél : <?= $telephone ?>
+                        </small>
                     </p>
 
                     <div class="actions-vet">
@@ -144,7 +148,6 @@ $anciens = array_filter($veterinaires, function($v) { return $v['role'] === 'anc
                 </section>
             <?php endforeach; ?>
 
-            
             <?php if(count($anciens) > 0 && $statutFiltre === 'tous'): ?>
                 <p style="margin-top:20px; color:#666; font-style:italic;"> <?= count($anciens) ?> ancien(s) vétérinaire(s) archivé(s).</p>
             <?php endif; ?>

@@ -1,5 +1,8 @@
-<?php require_once "../header.php"?>
-<link rel="stylesheet" href="cssCommun/pageContact.css">
+<?php 
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+?>
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pageContact.css">
 
 <main>
 <h1>Contactez-nous !</h1>
@@ -40,4 +43,4 @@
 Notre équipe de vétérinaires et d’assistants expérimentés met tout en œuvre pour assurer une prise en charge complète : prévention, diagnostics avancés, médecine générale, chirurgie, imagerie et suivi personnalisé. Nous travaillons avec les dernières technologies et restons en veille constante sur les évolutions de la médecine vétérinaire afin de proposer à vos animaux les meilleurs traitements possibles.
 Au-delà des soins, nous nous engageons à informer et accompagner chaque propriétaire, car la relation entre l’animal, sa famille et le vétérinaire est au cœur de notre philosophie.  Notre objectif : offrir à vos compagnons une vie plus longue, saine et sereine, en toute confiance.</p>
 </main>
-<?php include "../footer.php"?>
+<?php include __DIR__ . "/../footer.php"?>

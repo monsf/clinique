@@ -1,10 +1,11 @@
 <?php
-require_once "../header.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
-require_once "../Back-End/pdo.php";
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
 
 
-$UPLOAD_URL = "../uploads/produits/";
+$UPLOAD_URL = UPLOADS_URL . "produits/";
 
 
 $search = trim($_GET['search'] ?? '');

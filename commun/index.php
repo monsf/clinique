@@ -1,16 +1,24 @@
-<?php require_once "../header.php";
+<?php 
+// Chemins adaptés pour quand ce fichier sera déplacé à la racine (htdocs/)
+// En dev: __DIR__ . '/../config.php' | En prod: __DIR__ . '/config.php'
+$configPath = file_exists(__DIR__ . '/config.php') ? __DIR__ . '/config.php' : __DIR__ . '/../config.php';
+$headerPath = file_exists(__DIR__ . '/header.php') ? __DIR__ . '/header.php' : __DIR__ . '/../header.php';
+
+require_once $configPath;
+require_once $headerPath;
+
 if (isset($_SESSION['role'])) {
 
  if ($_SESSION['role']=='admin') { 
 
-        header('Location: ../admin/index.php');
+        header('Location: ' . ADMIN_URL . 'index.php');
         exit();
 
     }
 
     if ($_SESSION['role']=='veterinaire') { 
 
-        header('Location: ../veterinaire/index.php');
+        header('Location: ' . VETERINAIRE_URL . 'index.php');
         exit();
 
     }
@@ -19,7 +27,7 @@ if (isset($_SESSION['role'])) {
 
 ?>
 
-<link rel="stylesheet" href="cssCommun/index.css">
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>index.css">
     <section class="intro">
         <section class="contenu">
             <h1>Votre compagnon mérite les meilleurs soins</h1>
@@ -56,7 +64,7 @@ if (isset($_SESSION['role'])) {
         </section>
 
         <section class="serv">
-            <p><a href="../client/pageSuivis.php">Suivi de vos Animaux</a></p>
+            <p><a href="<?php echo CLIENT_URL; ?>pageSuivis.php">Suivi de vos Animaux</a></p>
             <p>services 2</p>
             <p>services 3</p>
             <p>services 4</p>
@@ -64,4 +72,7 @@ if (isset($_SESSION['role'])) {
             <p>services 6</p>
         </section>
 
-<?php include "../footer.php"?>
+<?php 
+$footerPath = file_exists(__DIR__ . '/footer.php') ? __DIR__ . '/footer.php' : __DIR__ . '/../footer.php';
+include $footerPath;
+?>

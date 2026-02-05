@@ -1,10 +1,11 @@
 <?php
+require_once __DIR__ . '/../config.php';
 require_once "headerAdmin.php";
-require_once "../Back-End/pdo.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
+require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
 
 $UPLOAD_DIR = __DIR__ . "/../uploads/produits/";   // chemin disque
-$UPLOAD_URL = "../uploads/produits/";              // chemin pour afficher
+$UPLOAD_URL = UPLOADS_URL . "produits/";              // chemin pour afficher
 
 if (!is_dir($UPLOAD_DIR)) {
     mkdir($UPLOAD_DIR, 0775, true);

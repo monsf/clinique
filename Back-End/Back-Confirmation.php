@@ -1,6 +1,6 @@
 <?php 
-require_once "Back-Choix-Horraire.php";
-require_once "Mailing.php";
+require_once __DIR__ . "/Back-Choix-Horraire.php";
+require_once __DIR__ . "/Mailing.php";
 
 function getInfo(PDO $connexion, int $id_rdv){
     $sql = "SELECT rv.id_veterinaire, rv.date_rdv, rv.heure_rdv,rv.motif FROM Rendez_Vous as rv WHERE id_rendezvous = :id_rdv";
@@ -21,10 +21,10 @@ function getDateConf(PDO $connexion, int $id_rdv){
     $jours = array('Mon' => 'Lundi', 'Tue' => 'Mardi', 'Wed' => 'Mercredi', 'Thu' => 'Jeudi', 'Fri' => 'Vendredi', 'Sat' => 'Samedi', 'Sun' => 'Dimanche');
     $mois = array('Jan' => 'Janvier', 'Feb' => 'Février', 'Mar' => 'Mars', 'Apr' => 'Avril', 'May' => 'Mai', 'Jun' => 'Juin', 'Jul' => 'Juillet', 'Aug' => 'Août', 'Sep' => 'Septembre', 'Oct' => 'Octobre', 'Nov' => 'Novembre', 'Dec' => 'Décembre');
     
-    foreach($jours as $en => $fr) {
+    foreach($mois as $en => $fr) {
         $date_formatted = str_replace($en, $fr, $date_formatted);
     }
-    foreach($mois as $en => $fr) {
+    foreach($jours as $en => $fr) {
         $date_formatted = str_replace($en, $fr, $date_formatted);
     }
     

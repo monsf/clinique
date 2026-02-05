@@ -1,9 +1,9 @@
 <?php 
+require_once __DIR__ . '/../config.php';
 require_once "headerVeterinaire.php";
-require_once "../Back-End/Back-Veterinaire.php";
-require_once "../Back-End/pdo.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
-
+require_once __DIR__ . "/../Back-End/Back-Veterinaire.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
+require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
 $id_veterinaire = getInfosUtilisateurMail($connexion, $_SESSION['User_Mail'])['id_utilisateur'];
 
 // Calcul de la semaine
@@ -62,7 +62,7 @@ $jours_semaine = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 $mois_fr = ['', 'Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
 ?>
 
-<link rel="stylesheet" href="cssVeterinaire/index.css">
+<link rel="stylesheet" href="<?php echo CSS_VETERINAIRE_URL; ?>index.css">
 
 <h1>Bonjour, Docteur <?php echo htmlspecialchars($_SESSION['User_Name'] ?? ''); ?> !</h1>
 

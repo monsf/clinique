@@ -1,5 +1,5 @@
 <?php
-require_once "pdo.php";
+require_once __DIR__ . "/pdo.php";
 try {
     function verif_email(PDO $connexion, $mail){
         $sql = "SELECT a.email, a.id_utilisateur, a.role FROM Utilisateur as a Where a.email = :mail";

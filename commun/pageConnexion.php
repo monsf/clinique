@@ -1,9 +1,10 @@
 <?php 
-require_once "../header.php";
-require_once "../Back-End/Connection-Back.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+require_once __DIR__ . "/../Back-End/Connection-Back.php";
+require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
 ?>
-<link rel="stylesheet" href="cssCommun/pageConexion.css">
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pageConexion.css">
 
 
 <h2>Connectez vous</h2>
@@ -32,7 +33,7 @@ if(isset($_POST['mail'])){
         $_SESSION['role']=$userInfos['role'];
         
         if ($_SESSION['role']=="admin") {
-            header('Location: ../admin/index.php');
+            header('Location: ' . ADMIN_URL . 'index.php');
             exit();
         }
 

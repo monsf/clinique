@@ -1,7 +1,8 @@
 <?php 
-require_once "../header.php";
-require_once "../Back-End/pdo.php";
-require_once "../Back-End/Back-Info-Animal-RDV.php";
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
+require_once __DIR__ . "/../Back-End/Back-Info-Animal-RDV.php";
 
 if (!isset($_GET['id_rdv']) || empty($_GET['id_rdv'])) {
     die("Erreur : id_rdv manquant");
@@ -10,7 +11,7 @@ $id_creneau = $_GET['id_creneau'];
 $id_vet = $_GET['id_vet'];
 $id_rdv = $_GET['id_rdv'];
 ?>
-<link rel="stylesheet" href="cssCommun/pageInfoAnimalRDV.css">
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pageInfoAnimalRDV.css">
 <section class="titre-etapes">
 <h1>Réservez votre créneau en quelques étapes simples</h1>
     <section class="etapes">

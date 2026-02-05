@@ -1,9 +1,10 @@
 <?php 
-require_once "../header.php";
-require_once "../Back-End/Back-End-Client/Back-Ajout-Animal.php"
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+require_once __DIR__ . "/../Back-End/Back-End-Client/Back-Ajout-Animal.php";
 ?>
 
-<link rel="stylesheet" href="./cssClient/pageAjoutAnimal.css">
+<link rel="stylesheet" href="<?php echo CSS_CLIENT_URL; ?>pageAjoutAnimal.css">
 
 <h1>Ajout de votre animal</h1>
 <form method="post">
@@ -31,5 +32,5 @@ if(isset($_POST['validation'])){
     header("Location: PageSuivis.php");
     exit();
 }
-require_once "../footer.php";
+require_once __DIR__ . "/../footer.php";
 ?>

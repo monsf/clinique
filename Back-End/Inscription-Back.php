@@ -1,5 +1,5 @@
 <?php 
-require_once "pdo.php";
+require_once __DIR__ . "/pdo.php";
 try {
 
     function usedMail(PDO $connexion, $email) {

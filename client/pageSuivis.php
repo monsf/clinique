@@ -1,9 +1,10 @@
 <?php 
-require_once "../header.php";
-require_once "../Back-End/Back-End-Client/Back-End-Suivi.php";
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+require_once __DIR__ . "/../Back-End/Back-End-Client/Back-End-Suivi.php";
 ?>
 
-<link rel="stylesheet" href="./cssClient/pageSuivis.css">
+<link rel="stylesheet" href="<?php echo CSS_CLIENT_URL; ?>pageSuivis.css">
 
 
 <?php
@@ -11,5 +12,5 @@ renduAnimalOfUser($connexion);
 renduBtnAjoutAnimal();
 
 
-require_once "../footer.php";
+require_once __DIR__ . "/../footer.php";
 ?>

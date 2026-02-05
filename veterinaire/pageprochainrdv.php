@@ -1,9 +1,9 @@
 <?php 
+require_once __DIR__ . '/../config.php';
 require_once "headerVeterinaire.php";
-require_once "../Back-End/Back-Veterinaire.php";
-require_once "../Back-End/pdo.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
-
+require_once __DIR__ . "/../Back-End/Back-Veterinaire.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
+require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
 $id_veterinaire = getInfosUtilisateurMail($connexion, $_SESSION['User_Mail'])['id_utilisateur'];
 
 

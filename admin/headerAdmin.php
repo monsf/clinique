@@ -1,8 +1,11 @@
-<?php session_start();
-error_reporting(E_ALL); 
+<?php 
+session_start();
+error_reporting(E_ALL);
+require_once __DIR__ . '/../config.php';
+
 if (empty($_SESSION['role']) || $_SESSION['role']!='admin') { 
 
-header('Location: ../commun/index.php');
+header('Location: ' . COMMUN_URL . 'index.php');
         exit();
 
     }
@@ -12,7 +15,7 @@ header('Location: ../commun/index.php');
     <head>
     <meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="cssAdmin/headerAdmin.css">
+    <link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>headerAdmin.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
     <title>Clinique Vétérinaire - Espace Administrateur</title>
   </head>
@@ -23,7 +26,7 @@ header('Location: ../commun/index.php');
     <header>
         <nav>
             <a href="index.php">
-                <img src="../imageSite/logo.png" class="logo">
+                <img src="<?php echo IMAGES_URL; ?>logo.png" class="logo">
             </a>
 
             <section class="menu"> 
@@ -37,7 +40,7 @@ header('Location: ../commun/index.php');
             </section>
 
             <section class="deconnexion">
-                <a href="../commun/deconnexion.php" class="btn btn-deconnexion">
+                <a href="<?php echo COMMUN_URL; ?>deconnexion.php" class="btn btn-deconnexion">
                     Déconnexion
                 </a>
             </section>

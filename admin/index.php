@@ -1,8 +1,9 @@
 <?php
+require_once __DIR__ . '/../config.php';
 require_once "headerAdmin.php";
-require_once "../Back-End/Back-Veterinaire.php";
-require_once "../Back-End/pdo.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
+require_once __DIR__ . "/../Back-End/Back-Veterinaire.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
+require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
 
 // 1. STATISTIQUES GLOBALES
 $veterinaires = getInfosVeterinaire($connexion);

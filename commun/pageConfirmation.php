@@ -1,9 +1,11 @@
-<?php require_once "../header.php";
-require_once "../Back-End/PDO.php";
-require_once "../Back-End/Back-Confirmation.php";
+<?php 
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
+require_once __DIR__ . "/../Back-End/Back-Confirmation.php";
 $id_rdv = $_GET['id_rdv'];
 ?>
-<link rel="stylesheet" href="cssCommun/pageConfirmation.css">
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pageConfirmation.css">
 <section class="titre-etapes">
 <h1>Réservez votre créneau en quelques étapes simples</h1>
     <section class="etapes">
@@ -54,4 +56,4 @@ $id_rdv = $_GET['id_rdv'];
         <a class="btn btn-retour" href="index.php">Retour à la page d'accueil</a>
 </section>
 
-<?php include "../footer.php"?>
+<?php include __DIR__ . "/../footer.php"?>

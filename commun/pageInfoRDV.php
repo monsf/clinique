@@ -1,11 +1,13 @@
-<?php require_once "../header.php";
-require_once "../Back-End/Back-Info-RDV.php";
-require_once "../Back-End/pdo.php";
+<?php 
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+require_once __DIR__ . "/../Back-End/Back-Info-RDV.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
 $creneau = $_GET['id_creneau'];
 $id_vet = $_GET['id_vet'];
 
 ?>
-<link rel="stylesheet" href="cssCommun/pageInfoRDV.css">
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pageInfoRDV.css">
 <section class="titre-etapes">
 <h1>Réservez votre créneau en quelques étapes simples</h1>
     <section class="etapes">

@@ -1,5 +1,5 @@
 <?php
-require_once "pdo.php";
+require_once __DIR__ . "/pdo.php";
 function getFreeVet(PDO $connexion){
     $sql = "SELECT DISTINCT u.id_utilisateur, u.prenom, u.nom, sv.specialisation FROM Utilisateur AS u INNER JOIN Disponibilite_Veterinaire AS dv ON u.id_utilisateur = dv.id_veterinaire INNER JOIN Specialisation_Veterinaire AS sv ON u.id_utilisateur = sv.id_veterinaire WHERE dv.est_disponible = 1 AND u.role = 'veterinaire'";
     $stmt = $connexion->prepare($sql);

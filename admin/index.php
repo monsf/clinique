@@ -5,7 +5,7 @@ require_once __DIR__ . "/../Back-End/Back-Veterinaire.php";
 require_once __DIR__ . "/../Back-End/pdo.php";
 require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
 
-// 1. STATISTIQUES GLOBALES
+
 $veterinaires = getInfosVeterinaire($connexion);
 $total_veterinaires = count($veterinaires);
 $clients = getAllClients($connexion);
@@ -24,7 +24,6 @@ foreach ($veterinaires as $vet) {
 }
 $total_rdv_futurs = count($rdvs_futurs);
 
-// 2. LOGIQUE CALENDRIER SEMAINE
 $today = new DateTime();
 if (isset($_GET['week_start'])) {
     $week_start = new DateTime($_GET['week_start']);
@@ -55,7 +54,7 @@ function getRDVSemaineAdmin(PDO $connexion, string $debut, string $fin) {
 
 $rdvs_semaine = getRDVSemaineAdmin($connexion, $week_start->format('Y-m-d'), $week_end->format('Y-m-d'));
 
-// CONFIGURATION ÉCHELLE (MATCH CSS)
+
 $start_h = 7; 
 $end_h = 19;
 $px_h = 60; 

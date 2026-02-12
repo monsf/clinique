@@ -1,11 +1,10 @@
 <?php
-// ⚠️ TRAITEMENT AJAX EN TOUT PREMIER
 if (isset($_GET['ajax'])) {
     session_start();
     require_once "../Back-End/pdo.php";
     require_once "../Back-End/Back-Veterinaire.php";
 
-    header('Content-Type: application/json'); // JSON response [web:70]
+    header('Content-Type: application/json'); 
 
     if ($_GET['ajax'] == 'animaux' && isset($_GET['client_id'])) {
         $animaux = getAnimauxClient($connexion, (int)$_GET['client_id']);
@@ -13,7 +12,6 @@ if (isset($_GET['ajax'])) {
         exit();
     }
 
-    // ✅ Dispos filtrées par date (optionnel)
     if ($_GET['ajax'] == 'disponibilites' && isset($_GET['vet_id'])) {
         $date = isset($_GET['date']) && $_GET['date'] !== '' ? $_GET['date'] : null;
         $dispos = getDisponibilitesVeterinaire($connexion, (int)$_GET['vet_id'], $date);
@@ -34,9 +32,6 @@ require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
 $id_veterinaire = (int)getInfosUtilisateurMail($connexion, $_SESSION['User_Mail'])['id_utilisateur'];
 
 
-// ==============================
-// Traitement formulaire (POST)
-// ==============================
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['creer_rdv'])) {
 
     $connexion->beginTransaction();
@@ -44,7 +39,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['creer_rdv'])) {
     try {
         $client_type = $_POST['client_type'] ?? 'existant';
 
-        // ---- 1) Créer / récupérer animal
         if ($client_type === 'nouveau') {
             $nom = trim($_POST['nouveau_nom'] ?? '');
             $prenom = trim($_POST['nouveau_prenom'] ?? '');
@@ -93,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['creer_rdv'])) {
             }
         }
 
-        // ---- 2) Données RDV
+        //2) Données RDV
         $id_vet_rdv = isset($_POST['veterinaire']) ? (int)$_POST['veterinaire'] : $id_veterinaire;
 
         $date = $_POST['date_rdv'] ?? '';
@@ -105,15 +99,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['creer_rdv'])) {
             throw new Exception("Infos RDV incomplètes");
         }
 
-        // ---- 3) Check anti doublon côté PHP
+        // 3) Check anti doublon côté PHP
         if (creneauEstPris($connexion, $id_vet_rdv, $date, $heure)) {
             throw new Exception("Créneau déjà pris");
         }
 
-        // ---- 4) Création RDV
+        //4) Création RDV
         creerRDVParVeterinaire($connexion, $id_vet_rdv, $id_animal, $date, $heure, $motif, $commentaire);
 
-        // ---- 5) Suppression de la dispo en BD (disparaît totalement)
+        // 5) Suppression de la dispo en BD (disparaît totalement)
         supprimerDisponibiliteExacte($connexion, $id_vet_rdv, $date, $heure);
 
         $connexion->commit();
@@ -130,9 +124,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['creer_rdv'])) {
 }
 
 
-// ==============================
-// Affichage page
-// ==============================
+
 require_once "headerVeterinaire.php";
 
 $clients = getAllClients($connexion);
@@ -326,9 +318,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     selectClient.addEventListener('change', chargerAnimaux);
     selectVeterinaire.addEventListener('change', chargerDisponibilites);
-    dateRDV.addEventListener('change', chargerDisponibilites); // ✅ update quand la date change [web:13]
+    dateRDV.addEventListener('change', chargerDisponibilites); 
 
-    // Optionnel: si une date est déjà remplie au chargement, charger les dispos filtrées
     if (dateRDV.value) {
         chargerDisponibilites();
     }
@@ -382,7 +373,7 @@ function chargerAnimaux() {
 
 function chargerDisponibilites() {
     const vetId = document.getElementById('selectVeterinaire').value;
-    const date = document.getElementById('dateRDV').value; // YYYY-MM-DD (format normalisé) [web:68]
+    const date = document.getElementById('dateRDV').value; 
     const container = document.getElementById('dispos-container');
 
     if (!vetId) return;
@@ -392,10 +383,10 @@ function chargerDisponibilites() {
     const params = new URLSearchParams();
     params.append('ajax', 'disponibilites');
     params.append('vet_id', vetId);
-    if (date) params.append('date', date); // ✅ filtre par date [web:61]
+    if (date) params.append('date', date); 
 
     fetch(`pagePrendreRDV.php?${params.toString()}`)
-        .then(response => response.json()) // parse JSON [web:70]
+        .then(response => response.json()) 
         .then(data => {
             if (!data || data.length === 0) {
                 container.innerHTML = '<p style="text-align:center;color:#999;">Aucune disponibilité pour cette date</p>';
@@ -407,7 +398,6 @@ function chargerDisponibilites() {
             data.slice(0, 5).forEach(dispo => {
                 const heure = dispo.heure_debut.substring(0, 5);
 
-                // Évite new Date('YYYY-MM-DD') (risque timezone), on formate en string
                 const parts = dispo.date_dispo.split('-'); // YYYY-MM-DD
                 const dateStr = `${parts[2]}/${parts[1]}`; // dd/mm
 

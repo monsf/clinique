@@ -53,12 +53,19 @@ function getFreeTime(PDO $connexion, int $id_vet_concerned, String $date_concern
     return $result;
 }
 
-function renderDispoDay(PDO $connexion, int $id_vet_concerned){
+
+function renderDispoDay(PDO $connexion, int $id_vet_concerned, $selectedDate = null){
     $DayDispo = getFreeDay($connexion, $id_vet_concerned);
+    echo '<option value="">Choisir une date</option>';
+    
     foreach($DayDispo as $Day){
-        echo '<option value="' . unformatDate($Day) . '">' . $Day . '</option>';
+        $valeurSql = unformatDate($Day);
+        $selected = ($valeurSql === $selectedDate) ? 'selected' : '';
+        
+        echo '<option value="' . $valeurSql . '" ' . $selected . '>' . $Day . '</option>';
     }
 }
+
 
 function renderDispoTime(PDO $connexion, int $id_vet_concerned, String $date_concerned){
     $timeDispo = getFreeTime($connexion,$id_vet_concerned,$date_concerned);

@@ -56,26 +56,36 @@ function renduVetDispo(PDO $connexion){
 }
 
 function getSpecialisation(PDO $connexion){
-    $sql = "SELECT DISTINCT id_specialisation,  specialisation FROM Specialisation_Veterinaire";
+    $sql = "SELECT DISTINCT specialisation FROM Specialisation_Veterinaire";
     $stmt = $connexion->prepare($sql);
     $stmt->execute();
     return $stmt->fetchAll();
 }
 
-function renduSpecialisation(PDO $connexion){
+function renduSpecialisation(PDO $connexion, $selectedSpec = "0"){
     $specialisation = getSpecialisation($connexion);
-    echo'<option value="0"> N\'importe </option>';
+    echo '<option value="0" ' . ($selectedSpec == "0" ? 'selected' : '') . '> N\'importe </option>';
     foreach ($specialisation as $specia) {
-        echo '<option value="' . $specia['id_specialisation'] . '"> ' . $specia['specialisation'] . '</option>';
+        $valeur = htmlspecialchars($specia['specialisation']);
+        $selected = ($valeur === $selectedSpec) ? 'selected' : '';
+        echo '<option value="' . $valeur . '" ' . $selected . '> ' . $valeur . '</option>';
     }
 }
 
-function getVetDispoSpecia(PDO $connexion,int $idspecia){
-    $sql ="SELECT DISTINCT u.id_utilisateur, u.prenom, u.nom, sv.specialisation FROM Utilisateur AS u INNER JOIN Disponibilite_Veterinaire AS dv ON u.id_utilisateur = dv.id_veterinaire INNER JOIN Specialisation_Veterinaire AS sv ON u.id_utilisateur = sv.id_veterinaire WHERE sv.id_specialisation = :idspecia AND dv.est_disponible = 1 AND u.role = 'veterinaire'";
+
+function getVetDispoSpecia(PDO $connexion, string $nomSpecia){
+    $sql ="SELECT DISTINCT u.id_utilisateur, u.prenom, u.nom, sv.specialisation 
+           FROM Utilisateur AS u 
+           INNER JOIN Disponibilite_Veterinaire AS dv ON u.id_utilisateur = dv.id_veterinaire 
+           INNER JOIN Specialisation_Veterinaire AS sv ON u.id_utilisateur = sv.id_veterinaire 
+           WHERE sv.specialisation = :nomSpecia 
+           AND dv.est_disponible = 1 
+           AND u.role = 'veterinaire'";
+           
     $stmt = $connexion->prepare($sql);
-    $stmt->bindValue(":idspecia", $idspecia,PDO::PARAM_INT);
+    $stmt->bindValue(":nomSpecia", $nomSpecia, PDO::PARAM_STR);
     $stmt->execute();
-    $resultats = $stmt->fetchAll();
+    $resultats = $stmt->fetchAll(PDO::FETCH_ASSOC);
     $vetosGroupes = [];
 
     foreach($resultats as $row) {
@@ -93,21 +103,22 @@ function getVetDispoSpecia(PDO $connexion,int $idspecia){
     return $vetosGroupes;
 }
 
-function renduVetDispoSpecia(PDO $connexion, int $idspecia){
-    $vets = getVetDispoSpecia($connexion, $idspecia);
-    if($vets != null){
+
+function renduVetDispoSpecia(PDO $connexion, string $nomSpecia){
+    $vets = getVetDispoSpecia($connexion, $nomSpecia);
+    if(!empty($vets)){
         foreach($vets as $vet){
             $specs = implode(', ', $vet['specialisations']);
             echo "<a href=\"../commun/pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . "\">
                         <li class=\"infoVet\">
-                            <span class=\"nomVet\">" . $vet['prenom'] . ' ' . $vet['nom'] . "</span>
-                            <span class=\"specVet\">" . $specs . "</span>
+                            <span class=\"nomVet\">" . htmlspecialchars($vet['prenom']) . ' ' . htmlspecialchars($vet['nom']) . "</span>
+                            <span class=\"specVet\">" . htmlspecialchars($specs) . "</span>
                         </li>
                     </a>";
         }
     }
     else {
-        echo "<p> Aucun Veterinaire ne semble disponible, merci de repasser ultérieurement </p>";
+        echo "<p> Aucun vétérinaire ne semble disponible pour cette spécialité. </p>";
     }
 }
 ?>

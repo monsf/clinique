@@ -83,44 +83,41 @@ function getInfosVeterinaireParID(PDO $conn, ?int $id_veterinaire): array {
 }
 
     function CreeOuMajSpecialisation(PDO $conn, int $id_veterinaire, string $specialisation): bool {
+    
+    $specialisation = trim($specialisation);
+    
+    $specialisation = mb_ucfirst(mb_strtolower($specialisation)); 
 
+    if (empty($specialisation)) return false;
+
+   
     $sql = "SELECT id_specialisation FROM Specialisation_Veterinaire 
             WHERE id_veterinaire = :id_veterinaire";
     $stmt = $conn->prepare($sql);
     $stmt->bindValue(':id_veterinaire', $id_veterinaire, PDO::PARAM_INT);
     $stmt->execute();
-    $existing = $stmt->fetch(PDO::FETCH_ASSOC);
+    $exist = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // Si aucune spécialisation on INSERT
-    if (!$existing) {
-        $sqlInsert = "INSERT INTO Specialisation_Veterinaire (id_veterinaire, specialisation)
+    if (!$exist) {
+        
+        $sqlAction = "INSERT INTO Specialisation_Veterinaire (id_veterinaire, specialisation)
                       VALUES (:id_veterinaire, :specialisation)";
-        $insert = $conn->prepare($sqlInsert);
-        return $insert->execute([':id_veterinaire' => $id_veterinaire, ':specialisation' => $specialisation]);
+        $params = [':id_veterinaire' => $id_veterinaire, ':specialisation' => $specialisation];
+    } else {
+        
+        $sqlAction = "UPDATE Specialisation_Veterinaire 
+                      SET specialisation = :specialisation
+                      WHERE id_specialisation = :id_spec";
+        $params = [':specialisation' => $specialisation, ':id_spec' => $exist['id_specialisation']];
     }
 
-    // Sinon on UPDATE
-    $sqlUpdate = "UPDATE Specialisation_Veterinaire 
-                  SET specialisation = :specialisation
-                  WHERE id_specialisation = :id_specialisation";
+    $stmtAction = $conn->prepare($sqlAction);
+    return $stmtAction->execute($params);
+}
 
-    $update = $conn->prepare($sqlUpdate);
-    return $update->execute([':specialisation'   => $specialisation,':id_specialisation' => $existing['id_specialisation']
-    ]);
 
-    }
-
-    function ajouterVeterinaire(PDO $conn, string $nom, string $prenom, string $email, string $telephone, string $motdepasse): int {
-    $sql = "INSERT INTO Utilisateur (nom, prenom, email, telephone, mot_de_passe, role) 
-            VALUES (:nom, :prenom, :email, :telephone, :mot_de_passe, 'veterinaire')";
-    $stmt = $conn->prepare($sql);
-    return $stmt->execute([
-        ':nom' => $nom,
-        ':prenom' => $prenom,
-        ':email' => $email,
-        ':telephone' => $telephone,
-        ':mot_de_passe' => password_hash($motdepasse, PASSWORD_DEFAULT)
-    ]);
+function mb_ucfirst($str) {
+    return mb_strtoupper(mb_substr($str, 0, 1)) . mb_substr($str, 1);
 }
 
 function getAllVeterinaires(PDO $conn): array {
@@ -135,8 +132,7 @@ function getAllVeterinaires(PDO $conn): array {
 
 
 function getProduitById(PDO $conn, $id) {
-    // 1. WHERE déplacé avant (et ORDER BY supprimé car inutile pour un seul produit)
-    // 2. id changé en p.id_produit
+  
     $stmt = $conn->prepare("SELECT p.*, c.nom as categorie, c.id_categorie 
         FROM Produit p
         LEFT JOIN Produit_Categorie pc ON p.id_produit = pc.id_produit
@@ -147,6 +143,20 @@ function getProduitById(PDO $conn, $id) {
     $stmt->execute();
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
+
+function ajouterVeterinaire(PDO $conn, string $nom, string $prenom, string $email, string $telephone, string $motdepasse): int {
+    $sql = "INSERT INTO Utilisateur (nom, prenom, email, telephone, mot_de_passe, role) 
+            VALUES (:nom, :prenom, :email, :telephone, :mot_de_passe, 'veterinaire')";
+    $stmt = $conn->prepare($sql);
+    return $stmt->execute([
+        ':nom' => $nom,
+        ':prenom' => $prenom,
+        ':email' => $email,
+        ':telephone' => $telephone,
+        ':mot_de_passe' => password_hash($motdepasse, PASSWORD_DEFAULT)
+    ]);
+}
+
 
 
 function ajouterProduit(PDO $conn, $nom, $description, $prix, $stock, $id_categorie, $image = null) {

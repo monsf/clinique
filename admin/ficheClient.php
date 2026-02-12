@@ -55,8 +55,17 @@ function deleteClientComplet(PDO $connexion, int $id_client) {
   $st->execute([':id'=>$id_client]);
 }
 
+/**
+ * MODIFICATION : Jointure ajoutée pour récupérer le nom/prénom du vétérinaire
+ */
 function getRDVByClient(PDO $connexion, int $id_client) {
-  $sql="SELECT rv.*, a.nom AS animal_nom, a.id_animal FROM Rendez_Vous rv INNER JOIN Animal a ON a.id_animal = rv.id_animal WHERE a.id_proprietaire = :id_client ORDER BY rv.date_rdv DESC, rv.heure_rdv DESC";
+  $sql="SELECT rv.*, a.nom AS animal_nom, a.id_animal, 
+               u.nom AS vet_nom, u.prenom AS vet_prenom 
+        FROM Rendez_Vous rv 
+        INNER JOIN Animal a ON a.id_animal = rv.id_animal 
+        LEFT JOIN Utilisateur u ON u.id_utilisateur = rv.id_veterinaire
+        WHERE a.id_proprietaire = :id_client 
+        ORDER BY rv.date_rdv DESC, rv.heure_rdv DESC";
   $st=$connexion->prepare($sql);
   $st->execute([':id_client'=>$id_client]);
   return $st->fetchAll(PDO::FETCH_ASSOC);
@@ -109,7 +118,6 @@ require_once "headerAdmin.php";
     <?php if ($err) { ?><div class="alert ko"><?php echo h($err); ?></div><?php } ?>
 
     <div class="fiche-layout">
-        <!-- COLONNE GAUCHE -->
         <div class="fiche-col">
             <section class="card">
                 <header class="card-header">
@@ -140,12 +148,20 @@ require_once "headerAdmin.php";
                     <?php else: ?>
                         <div class="table-wrap">
                             <table>
-                                <thead><tr><th>Date</th><th>Animal</th><th>Motif</th><th>Statut</th></tr></thead>
+                                <thead><tr><th>Date</th><th>Animal</th><th>Docteur</th><th>Motif</th><th>Statut</th></tr></thead>
                                 <tbody>
                                     <?php foreach ($rdvs as $rv): ?>
                                     <tr>
                                         <td><?php echo h(date('d/m/Y', strtotime($rv['date_rdv']))); ?></td>
                                         <td><strong><?php echo h($rv['animal_nom']); ?></strong></td>
+                                        <!-- AFFICHAGE DU DOCTEUR -->
+                                        <td>
+                                            <?php 
+                                            echo ($rv['vet_nom']) 
+                                                ? "Dr " . h($rv['vet_nom']) . " " . h($rv['vet_prenom']) 
+                                                : '<span class="muted">Non assigné</span>'; 
+                                            ?>
+                                        </td>
                                         <td><?php echo h($rv['motif']); ?></td>
                                         <td><span class="status-pill"><?php echo h($rv['statut']); ?></span></td>
                                     </tr>
@@ -158,7 +174,6 @@ require_once "headerAdmin.php";
             </section>
         </div>
 
-        <!-- COLONNE DROITE -->
         <div class="fiche-col">
             <section class="card">
                 <header class="card-header">
@@ -191,7 +206,7 @@ require_once "headerAdmin.php";
             </section>
 
             <section class="card danger-box">
-                <header class="card-header"><h2>Zone de danger</h2></header>
+                <header class="card-header"><h2>Suppression</h2></header>
                 <div class="card-body">
                     <p class="muted">Supprime le client et tous ses dossiers.</p>
                     <form method="POST" onsubmit="return confirm('Supprimer définitivement ce client ?');">

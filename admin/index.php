@@ -81,7 +81,7 @@ foreach ($rdvs_semaine as $rdv) {
 $jours_sem = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 ?>
 
-<link rel="stylesheet" href="cssAdmin/index.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>index.css">
 
 <div class="main-wrapper">
     <h1>Bienvenue administrateur</h1>

@@ -1,8 +1,8 @@
 <?php 
 // Chemins adaptés pour quand ce fichier sera déplacé à la racine (htdocs/)
 // En dev: __DIR__ . '/../config.php' | En prod: __DIR__ . '/config.php'
-$configPath = file_exists(__DIR__ . '/config.php') ? __DIR__ . '/config.php' : __DIR__ . '/../config.php';
-$headerPath = file_exists(__DIR__ . '/header.php') ? __DIR__ . '/header.php' : __DIR__ . '/../header.php';
+$configPath = file_exists(__DIR__ . '/config.php') ? __DIR__ . '/config.php' : __DIR__ . '/clinique_vet_sae_s3/config.php';
+$headerPath = file_exists(__DIR__ . '/header.php') ? __DIR__ . '/header.php' : __DIR__ . '/clinique_vet_sae_s3/header.php';
 
 require_once $configPath;
 require_once $headerPath;
@@ -33,7 +33,7 @@ if (isset($_SESSION['role'])) {
             <h1>Votre compagnon mérite les meilleurs soins</h1>
             <p>Prenez rendez-vous en ligne 24h/24 avec nos veterinaires experts. Une prise en charge rapide et personnalisée pour votre animal</p>
             <div class="btn-contenu">
-                <a href="pageChoisirVet.php" class="btn btn-prendre">Prendre rendez-vous</a>
+                <a href="<?php echo COMMUN_URL; ?>pageChoisirVet.php" class="btn btn-prendre">Prendre rendez-vous</a>
                 <a href="#services" class="btn btn-dec">Découvrir nos services</a>
             </div>
         </section>

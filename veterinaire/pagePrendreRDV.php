@@ -139,7 +139,7 @@ $clients = getAllClients($connexion);
 $disponibilites = getDisponibilitesVeterinaire($connexion, $id_veterinaire, null); // toutes (>= aujourd'hui)
 $veterinaires = getAllVeterinaires($connexion);
 ?>
-<link rel="stylesheet" href="cssVeterinaire/pagePrendreRDV.css">
+<link rel="stylesheet" href="<?php echo CSS_VETERINAIRE_URL; ?>pagePrendreRDV.css">
 
 <h1>Prendre un rendez-vous</h1>
 

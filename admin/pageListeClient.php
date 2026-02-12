@@ -67,7 +67,7 @@ function h($v) { return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8'
 ?>
 
 <!-- Lien vers le CSS externe -->
-<link rel="stylesheet" href="cssAdmin/pageListeClient.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>pageListeClient.css">
 
 <div class="page-clients">
     <h1>Gestion des clients</h1>

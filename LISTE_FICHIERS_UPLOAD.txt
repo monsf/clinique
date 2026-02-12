@@ -1,0 +1,227 @@
+═══════════════════════════════════════════════════════════════════════
+  📦 LISTE COMPLÈTE DES FICHIERS À UPLOADER SUR INFINITYFREE
+═══════════════════════════════════════════════════════════════════════
+
+IMPORTANT : Uploadez UNIQUEMENT le contenu du dossier 
+"clinique_vet_sae_s3" dans htdocs/ sur InfinityFree.
+
+NE PAS uploader le dossier "index.php" qui est à la racine locale.
+
+═══════════════════════════════════════════════════════════════════════
+✅ FICHIERS À UPLOADER (depuis clinique_vet_sae_s3/)
+═══════════════════════════════════════════════════════════════════════
+
+📁 RACINE (htdocs/)
+  ├── .htaccess                 ⚠️ TRÈS IMPORTANT !
+  ├── composer.json
+  ├── config.php               ⚠️ Configuration automatique
+  ├── footer.css
+  ├── footer.php
+  ├── header.css
+  ├── header.php
+  ├── DEPLOIEMENT_INFINITYFREE.md
+  ├── DEPLOIEMENT_PROD.txt
+  ├── README.md
+  └── README_DEPLOIEMENT.txt   ⚠️ Ce fichier (documentation)
+
+📁 admin/
+  ├── ficheClient.php
+  ├── footerAdmin.php
+  ├── headerAdmin.php
+  ├── index.php
+  ├── pageCalendrier.php
+  ├── pageGererBoutique.php
+  ├── pageGererEquipe.php
+  ├── pageListeClient.php
+  └── cssAdmin/
+      ├── ficheClient.css
+      ├── headerAdmin.css
+      ├── index.css
+      ├── pageCalendrier.css
+      ├── pageGererBoutique.css
+      ├── pageGererEquipe.css
+      └── pageListeClient.css
+
+📁 Back-End/
+  ├── Back-Choix-Horraire.php
+  ├── Back-Choix-Vet.php       ✅ Modifié
+  ├── Back-Confirmation.php
+  ├── Back-Info-Animal-RDV.php
+  ├── Back-Info-RDV.php
+  ├── Back-Veterinaire.php
+  ├── Connection-Back.php
+  ├── Inscription-Back.php
+  ├── Mailing.php
+  ├── pdo.php                   ⚠️ Configuration BDD
+  ├── RecuperationInformation-Back.php
+  ├── VerificationRole-Back.php
+  └── Back-End-Client/
+      ├── Back-Ajout-Animal.php
+      ├── Back-End-Animal.php
+      ├── Back-End-Suivi.php
+      └── Back-Profil.php
+
+📁 certificat/
+  ├── ca.pem                    ⚠️ ESSENTIEL pour BDD Aiven !
+  └── SAE_S3.session.sql
+
+📁 client/
+  ├── PageAjoutAnimal.php
+  ├── PageAnimal.php
+  ├── pageProfil.php
+  ├── pageSuivis.php
+  └── cssClient/
+      ├── pageAjoutAnimal.css
+      ├── pageAnimal.css
+      ├── pageProfil.css
+      └── pageSuivis.css
+
+📁 commun/
+  ├── deconnexion.php
+  ├── pageBoutique.php
+  ├── pageChoisirHoraire.php
+  ├── pageChoisirVet.php
+  ├── pageConfirmation.php
+  ├── pageConnexion.php
+  ├── pageContact.php
+  ├── pageCreeCompte.php
+  ├── pageInfoAnimalRDV.php
+  ├── pageInfoRDV.php
+  ├── pagePanier.php
+  └── cssCommun/
+      ├── index.css
+      ├── pageBoutique.css
+      ├── pageChoisirHoraire.css
+      ├── pageChoisirVet.css
+      ├── pageConexion.css
+      ├── pageConfirmation.css
+      ├── pageContact.css
+      ├── pagecreationcompte.css
+      ├── pageInfoAnimalRDV.css
+      └── pageInfoRDV.css
+
+📁 imageSite/
+  ├── logo.png                  (ajoutez vos images)
+  └── imageBoutique/
+      └── (vos images de produits)
+
+📁 uploads/                     ⚠️ Permissions 755 ou 777
+  └── produits/
+      └── (uploads dynamiques)
+
+📁 vendor/                      (Composer)
+  ├── autoload.php
+  ├── composer/
+  ├── guzzlehttp/
+  ├── psr/
+  ├── ralouphie/
+  ├── sendinblue/
+  └── symfony/
+
+📁 veterinaire/
+  ├── footerVeterinaire.php
+  ├── headerVeterinaire.php
+  ├── index.php
+  ├── pageAnimal.php
+  ├── pageClient.php
+  ├── pagedisponibilité.php
+  ├── pagelisteanimeau.php
+  ├── pageListeClients.php
+  ├── pagePrendreRDV.php
+  ├── pageprochainrdv.php
+  └── cssVeterinaire/
+      ├── (vos fichiers CSS)
+
+═══════════════════════════════════════════════════════════════════════
+⚠️ FICHIERS CRITIQUES
+═══════════════════════════════════════════════════════════════════════
+
+Ces fichiers sont ESSENTIELS au bon fonctionnement :
+
+1. .htaccess
+   → Configuration Apache, redirections, sécurité
+   → Sans ce fichier, le site ne fonctionnera pas correctement
+
+2. config.php
+   → Configuration centralisée des chemins
+   → Détection automatique de l'environnement
+
+3. certificat/ca.pem
+   → Certificat SSL pour la connexion BDD Aiven
+   → Sans ce fichier, connexion BDD impossible
+
+4. Back-End/pdo.php
+   → Configuration de la base de données
+   → Modifiez si vous n'utilisez pas Aiven
+
+5. vendor/
+   → Dépendances Composer (pour Sendinblue, etc.)
+   → Nécessaire pour l'envoi d'emails
+
+═══════════════════════════════════════════════════════════════════════
+📤 MÉTHODE D'UPLOAD
+═══════════════════════════════════════════════════════════════════════
+
+OPTION 1 : FTP (Recommandé)
+  1. Télécharger FileZilla : https://filezilla-project.org/
+  2. Connectez-vous avec vos identifiants InfinityFree
+  3. Naviguez vers htdocs/
+  4. Glissez-déposez tous les fichiers du dossier clinique_vet_sae_s3
+
+OPTION 2 : Gestionnaire de fichiers web
+  1. Connectez-vous au panneau InfinityFree
+  2. Allez dans "File Manager"
+  3. Naviguez vers htdocs/
+  4. Uploadez les fichiers (peut être lent pour beaucoup de fichiers)
+
+OPTION 3 : ZIP + Extraction
+  1. Compressez le dossier clinique_vet_sae_s3 en .zip
+  2. Uploadez le fichier .zip via le gestionnaire de fichiers
+  3. Extrayez dans htdocs/
+
+═══════════════════════════════════════════════════════════════════════
+🚫 NE PAS UPLOADER
+═══════════════════════════════════════════════════════════════════════
+
+❌ .vscode/                    (configuration VS Code locale)
+❌ .git/                       (si présent)
+❌ node_modules/               (si présent)
+❌ Le fichier index.php à la racine locale (hors clinique_vet_sae_s3)
+
+═══════════════════════════════════════════════════════════════════════
+✅ APRÈS L'UPLOAD
+═══════════════════════════════════════════════════════════════════════
+
+1. Vérifier les permissions :
+   chmod 755 uploads/
+   chmod 755 imageSite/
+   chmod 644 *.php
+
+2. Tester l'accès :
+   https://votre-site.infinityfreeapp.com/
+
+3. Vérifier les logs d'erreur :
+   Panneau InfinityFree → Error Logs
+
+4. Tester toutes les fonctionnalités :
+   □ Navigation
+   □ Connexion
+   □ Formulaires
+   □ Uploads
+   □ Images
+
+═══════════════════════════════════════════════════════════════════════
+💡 CONSEILS
+═══════════════════════════════════════════════════════════════════════
+
+→ Gardez une copie locale de tous vos fichiers
+→ Testez d'abord sur un sous-domaine de test
+→ Activez les logs d'erreur pour le débogage
+→ Utilisez .htpasswd pour protéger les pages admin pendant le développement
+→ Configurez un certificat SSL gratuit (Let's Encrypt) une fois déployé
+
+═══════════════════════════════════════════════════════════════════════
+
+Vous êtes prêt à déployer ! 🚀
+
+═══════════════════════════════════════════════════════════════════════

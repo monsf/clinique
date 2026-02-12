@@ -13,8 +13,7 @@ if (IS_LOCAL) {
     define('BASE_PATH', '/PHP/SAE_S3/clinique_vet_sae_s3/');
 } else {
     // Configuration pour InfinityFree (ou autre hébergement)
-    // Si votre site est à la racine : '/'
-    // Si dans un sous-dossier : '/sous-dossier/'
+    // Le site sera à la racine du domaine (htdocs/)
     define('BASE_PATH', '/');
 }
 

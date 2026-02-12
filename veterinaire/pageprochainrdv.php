@@ -50,7 +50,7 @@ if (isset($_GET['action']) && isset($_GET['id'])) {
     }
 }
 ?>
-<link rel="stylesheet" href="cssVeterinaire/pageprochainrdv.css">
+<link rel="stylesheet" href="<?php echo CSS_VETERINAIRE_URL; ?>pageprochainrdv.css">
 
 <h1>Mon Agenda</h1>
 

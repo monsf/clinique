@@ -189,7 +189,7 @@ if ($tri_active === 'ZA') {
 }
 ?>
 
-<link rel="stylesheet" href="cssAdmin/pageGererBoutique.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>pageGererBoutique.css">
 
 <h1>Gérer la Boutique</h1>
 

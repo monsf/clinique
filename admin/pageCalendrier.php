@@ -155,7 +155,7 @@ if ($filtre_date !== '' && !empty($rdvs)) {
 }
 ?>
 
-<link rel="stylesheet" href="cssAdmin/pageCalendrier.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>pageCalendrier.css">
 
 <h1>Agenda de la Clinique</h1>
 

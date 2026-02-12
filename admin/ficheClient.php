@@ -97,7 +97,7 @@ $rdvs = getRDVByClient($connexion, $id_client);
 require_once "headerAdmin.php"; 
 ?>
 
-<link rel="stylesheet" href="cssAdmin/ficheClient.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>ficheClient.css">
 
 <div class="fiche-page">
     <div class="topbar">

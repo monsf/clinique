@@ -5,9 +5,7 @@
 <IfModule mod_rewrite.c>
     RewriteEngine On
     
-    # Définir le chemin de base (ajustez si vous êtes dans un sous-dossier)
-    # Pour la racine : RewriteBase /
-    # Pour un sous-dossier : RewriteBase /sous-dossier/
+    # Définir le chemin de base - À LA RACINE pour InfinityFree
     RewriteBase /
     
     # Rediriger HTTP vers HTTPS (recommandé)
@@ -15,9 +13,9 @@
     # RewriteCond %{HTTPS} off
     # RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
     
-    # Rediriger vers commun/index.php si on accède à la racine
+    # Rediriger vers index.php (page d'accueil) si on accède à la racine
     RewriteCond %{REQUEST_URI} ^/$
-    RewriteRule ^$ /commun/index.php [L]
+    RewriteRule ^$ index.php [L]
 </IfModule>
 
 # Configuration PHP
@@ -54,7 +52,7 @@
 <IfModule mod_rewrite.c>
     RewriteCond %{REQUEST_URI} ^/Back-End/
     RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^(.*)$ /commun/index.php [L]
+    RewriteRule ^(.*)$ index.php [L]
 </IfModule>
 
 # Empêcher le listage des répertoires
@@ -86,9 +84,9 @@ Options -Indexes
 </IfModule>
 
 # Pages d'erreur personnalisées (optionnel)
-# ErrorDocument 404 /commun/index.php
-# ErrorDocument 403 /commun/index.php
-# ErrorDocument 500 /commun/index.php
+# ErrorDocument 404 /index.php
+# ErrorDocument 403 /index.php
+# ErrorDocument 500 /index.php
 
 # Forcer UTF-8
 AddDefaultCharset UTF-8

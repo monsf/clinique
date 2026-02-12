@@ -63,7 +63,7 @@ $tri_param = ($tri_active !== '') ? '&tri=' . urlencode($tri_active) : '';
 $stock_param = ($stock_active !== '') ? '&stock=' . urlencode($stock_active) : '';
 ?>
 
-<link rel="stylesheet" href="cssCommun/pageBoutique.css">
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pageBoutique.css">
 
 <section class="titre-boutique">
     <h1>Bienvenue dans la boutique de notre clinique !</h1>

@@ -58,7 +58,7 @@ $stmt->execute($params);
 $veterinaires = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<link rel="stylesheet" href="cssAdmin/pageGererEquipe.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>pageGererEquipe.css">
 
 <main class="gerer-equipe">
     <h1>Gestion de l'équipe</h1>

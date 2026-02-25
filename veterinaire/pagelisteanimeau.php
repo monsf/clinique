@@ -36,11 +36,14 @@ function rechercherClientsAvecAnimaux(PDO $connexion, string $recherche, string 
         FROM Utilisateur u
         LEFT JOIN Animal a
             ON a.id_proprietaire = u.id_utilisateur
-            AND (:espece = 'tous' OR a.espece = :espece)
+            AND (:espece_filtre = 'tous' OR a.espece = :espece_valeur)
         WHERE u.role = 'client'
     ";
 
-    $params = [ ':espece' => $espece ];
+    $params = [
+        ':espece_filtre' => $espece,
+        ':espece_valeur' => $espece
+    ];
 
     if ($recherche !== '') {
         $sql .= " AND (

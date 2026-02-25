@@ -6,7 +6,7 @@ require_once __DIR__ . "/../Back-End/Back-End-Client/Back-Profil.php";
 // 1. Traitement du formulaire AVANT tout affichage
 if(isset($_POST['Suppress'])){
     supprimer_compte($connexion);
-    header("Location: " . COMMUN_URL . "index.php");
+    header("Location: " . BASE_URL . "index.php");
     exit(); // Toujours mettre exit() après une redirection
 }
 if(isset($_POST['Modification'])){

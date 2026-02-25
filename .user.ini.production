@@ -1,0 +1,23 @@
+; Configuration PHP pour PRODUCTION (InfinityFree)
+; À copier/renommer en .user.ini lors du déploiement
+
+; Désactiver l'affichage des erreurs en production
+display_errors = Off
+display_startup_errors = Off
+error_reporting = 0
+
+; Enregistrer les erreurs dans un fichier log
+log_errors = On
+error_log = error_log.txt
+
+; Limites de mémoire et temps d'exécution
+memory_limit = 256M
+max_execution_time = 300
+max_input_time = 300
+
+; Uploads
+upload_max_filesize = 10M
+post_max_size = 12M
+
+; Sessions
+session.gc_maxlifetime = 3600

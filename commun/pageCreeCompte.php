@@ -105,7 +105,7 @@ if (isset($_POST['mail'])) {
 
         if ($connected === true) {
             verif_other_info($connexion,$mail);
-            header("Location: " . BASE_URL . "index.php");
+            header("Location: ../index.php");
             exit();
         }
 

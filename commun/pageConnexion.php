@@ -38,7 +38,7 @@ if(isset($_POST['mail'])){
         }
 
         verif_other_info($connexion,$_POST['mail']);
-        header('Location: ' . BASE_URL . 'index.php');
+        header('Location: ../index.php');
         exit();
     }
     else {

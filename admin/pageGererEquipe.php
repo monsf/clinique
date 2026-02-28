@@ -109,8 +109,10 @@ $anciens = array_filter($veterinaires, function($v) { return $v['role'] === 'anc
             
             <?php if ($statutFiltre === 'ancien_veterinaire'): ?>
                 <h2>Anciens Vétérinaires (<?= count($anciens) ?>)</h2>
-            <?php else: ?>
+            <?php elseif ($statutFiltre === 'veterinaire'): ?>
                 <h2>Vétérinaires Actifs (<?= count($actifs) ?>)</h2>
+            <?php else: ?>
+                <h2>Tous les vétérinaires (<?= count($veterinaires) ?>)</h2>
             <?php endif; ?>
 
             <?php foreach ($veterinaires as $vet): 

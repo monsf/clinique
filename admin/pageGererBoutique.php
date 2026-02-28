@@ -317,7 +317,7 @@ if ($tri_active === 'ZA') {
       <input type="number" step="0.01" name="prix" required>
       <label>Catégorie</label>
       <select name="id_categorie" required>
-        <option value="">-- Sélectionner une catégorie --</option>
+        <option value="">Sélectionner une catégorie</option>
         <?php foreach ($categories_db as $cat): ?>
           <option value="<?php echo (int)$cat['id_categorie']; ?>">
             <?php echo htmlspecialchars($cat['nom']); ?>
@@ -346,7 +346,7 @@ if ($tri_active === 'ZA') {
       <input type="hidden" name="action" value="supprimer_categorie">
       <label>Catégorie</label>
       <select name="id_categorie" required>
-        <option value="">-- Sélectionner --</option>
+        <option value="">Sélectionner</option>
         <?php foreach ($categories_db as $cat): ?>
           <option value="<?php echo (int)$cat['id_categorie']; ?>">
             <?php echo htmlspecialchars($cat['nom']); ?>

@@ -1,0 +1,174 @@
+═══════════════════════════════════════════════════════════════════════
+  📋 GUIDE : CONFIGURER LA BDD INFINITYFREE (5 MINUTES)
+═══════════════════════════════════════════════════════════════════════
+
+ÉTAPE 1 : CRÉER LA BASE DE DONNÉES
+═══════════════════════════════════════════════════════════════════════
+
+1. Allez sur : https://app.infinityfree.net/
+
+2. Connectez-vous avec votre compte
+
+3. Cliquez sur votre site web
+
+4. Dans le menu de gauche, cliquez sur "MySQL Databases"
+
+5. Remplissez le formulaire :
+   - Database Name: cliniquevet (ou le nom que vous voulez)
+   
+6. Cliquez sur "Create Database"
+
+7. NOTEZ CES 4 INFORMATIONS (apparaissent après création) :
+   
+   ┌─────────────────────────────────────────────────────────────┐
+   │ Database Name:  epiz_XXXXX_cliniquevet                      │
+   │ Database Host:  sqlXXX.infinityfree.com                     │
+   │ Username:       epiz_XXXXX                                  │
+   │ Password:       ****************                            │
+   └─────────────────────────────────────────────────────────────┘
+   
+   ⚠️ COPIEZ CES INFOS QUELQUE PART !
+
+
+═══════════════════════════════════════════════════════════════════════
+ÉTAPE 2 : IMPORTER VOTRE STRUCTURE SQL
+═══════════════════════════════════════════════════════════════════════
+
+1. Dans votre panneau InfinityFree, cliquez sur "phpMyAdmin"
+   (à côté de votre base de données)
+
+2. Connectez-vous (utilise vos identifiants automatiquement)
+
+3. Dans le menu de gauche, cliquez sur votre BDD (epiz_XXXXX_cliniquevet)
+
+4. Cliquez sur l'onglet "Import" en haut
+
+5. Cliquez sur "Choose File" / "Choisir un fichier"
+
+6. Sélectionnez le fichier :
+   certificat/.vscode/BDD.sql
+   (dans votre projet local)
+
+7. Descendez en bas et cliquez sur "Go" / "Exécuter"
+
+8. Attendez... (peut prendre 10-30 secondes)
+
+9. Vérifiez que ça affiche "Import has been successfully finished"
+
+10. Vérifiez que les tables sont créées :
+    Cliquez sur votre BDD dans le menu gauche
+    Vous devez voir vos tables : Utilisateur, Animal, Rendez_Vous, etc.
+
+
+═══════════════════════════════════════════════════════════════════════
+ÉTAPE 3 : MODIFIER Back-End/pdo.php
+═══════════════════════════════════════════════════════════════════════
+
+1. Ouvrez le fichier : Back-End/pdo.php
+
+2. Allez à la ligne 42 (section PRODUCTION)
+
+3. Vous voyez ça :
+   
+   $dsn = 'mysql:host=VOTRE_HOST_ICI;dbname=VOTRE_DATABASE_ICI;charset=utf8mb4';
+   $user = 'VOTRE_USERNAME_ICI';
+   $password = 'VOTRE_PASSWORD_ICI';
+
+4. REMPLACEZ avec VOS identifiants d'InfinityFree :
+
+   EXEMPLE (avec de fausses valeurs) :
+   ┌──────────────────────────────────────────────────────────────┐
+   │ $dsn = 'mysql:host=sql306.infinityfree.com;                 │
+   │         dbname=epiz_12345_cliniquevet;charset=utf8mb4';      │
+   │ $user = 'epiz_12345';                                        │
+   │ $password = 'Ab123XyZ789';                                   │
+   └──────────────────────────────────────────────────────────────┘
+
+5. Sauvegardez le fichier (Ctrl+S)
+
+
+═══════════════════════════════════════════════════════════════════════
+ÉTAPE 4 : UPLOADER LE FICHIER MODIFIÉ
+═══════════════════════════════════════════════════════════════════════
+
+1. Connectez-vous à InfinityFree via FTP (FileZilla)
+
+2. Allez dans htdocs/Back-End/
+
+3. Supprimez le fichier pdo.php qui est déjà là
+
+4. Uploadez votre NOUVEAU pdo.php modifié
+
+5. Vérifiez qu'il est bien transféré (100%)
+
+
+═══════════════════════════════════════════════════════════════════════
+ÉTAPE 5 : TESTER
+═══════════════════════════════════════════════════════════════════════
+
+1. Allez sur votre site : https://votre-site.infinityfreeapp.com/
+
+2. Essayez de naviguer
+
+3. Si vous voyez une erreur PDO :
+   - Vérifiez vos identifiants dans pdo.php
+   - Vérifiez que la BDD est bien créée
+   - Vérifiez que le fichier pdo.php est bien uploadé
+
+4. Si ça marche : BRAVO ! ✅
+
+
+═══════════════════════════════════════════════════════════════════════
+RÉSUMÉ DES VALEURS À REMPLACER
+═══════════════════════════════════════════════════════════════════════
+
+Dans Back-End/pdo.php ligne 48-50 :
+
+AVANT :
+  mysql:host=VOTRE_HOST_ICI         → sqlXXX.infinityfree.com
+  dbname=VOTRE_DATABASE_ICI         → epiz_XXXXX_cliniquevet
+  VOTRE_USERNAME_ICI                → epiz_XXXXX
+  VOTRE_PASSWORD_ICI                → votre mot de passe
+
+APRÈS :
+  mysql:host=sql306.infinityfree.com    (VOTRE valeur)
+  dbname=epiz_12345_cliniquevet         (VOTRE valeur)
+  epiz_12345                            (VOTRE valeur)
+  Ab123XyZ789                           (VOTRE valeur)
+
+
+═══════════════════════════════════════════════════════════════════════
+❓ PROBLÈMES FRÉQUENTS
+═══════════════════════════════════════════════════════════════════════
+
+❌ "Access denied for user"
+   → Vérifiez username et password dans pdo.php
+
+❌ "Unknown database"
+   → Vérifiez le nom de la BDD (dbname)
+
+❌ "Can't connect to MySQL"
+   → Vérifiez le host (sqlXXX.infinityfree.com)
+
+❌ "Table doesn't exist"
+   → Réimportez le fichier BDD.sql via phpMyAdmin
+
+
+═══════════════════════════════════════════════════════════════════════
+✅ CHECKLIST
+═══════════════════════════════════════════════════════════════════════
+
+□ BDD créée sur InfinityFree
+□ Identifiants notés (host, database, user, password)
+□ Structure SQL importée via phpMyAdmin
+□ Tables visibles dans phpMyAdmin
+□ pdo.php modifié avec les bons identifiants
+□ pdo.php uploadé sur InfinityFree
+□ Site testé et fonctionnel
+
+
+═══════════════════════════════════════════════════════════════════════
+
+Une question ? Appelez-moi ! 🚀
+
+═══════════════════════════════════════════════════════════════════════

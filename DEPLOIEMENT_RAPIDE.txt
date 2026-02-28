@@ -1,0 +1,33 @@
+═══════════════════════════════════════════
+  DÉPLOIEMENT RAPIDE - 3 ÉTAPES
+═══════════════════════════════════════════
+
+1️⃣  Télécharger FileZilla
+    → https://filezilla-project.org/
+
+2️⃣  Connectez-vous à InfinityFree
+    Hôte : ftpupload.net
+    Utilisateur : [vos identifiants]
+    Mot de passe : [votre mot de passe]
+
+3️⃣  Uploadez TOUT dans htdocs/
+    Glissez-déposez le contenu du dossier
+    "clinique_vet_sae_s3" dans htdocs/
+
+═══════════════════════════════════════════
+
+✅ Tout est déjà configuré !
+   Aucune modification nécessaire.
+
+🌐 Accédez à : votre-site.infinityfreeapp.com
+
+═══════════════════════════════════════════
+
+⚠️  IMPORTANT : Uploadez aussi le fichier 
+    .htaccess (peut être invisible !)
+
+═══════════════════════════════════════════
+
+Pour plus d'infos : START_HERE.txt
+
+═══════════════════════════════════════════

@@ -1,0 +1,126 @@
+═══════════════════════════════════════════════════════════════════════
+  GUIDE RAPIDE - DÉPLOIEMENT SUR INFINITYFREE
+═══════════════════════════════════════════════════════════════════════
+
+✅ PROJET CONFIGURÉ POUR LA PRODUCTION
+
+Tous les liens sont adaptés automatiquement. 
+Copiez simplement les fichiers sur InfinityFree !
+
+═══════════════════════════════════════════════════════════════════════
+📦 ÉTAPES DE DÉPLOIEMENT
+═══════════════════════════════════════════════════════════════════════
+
+1️⃣  CONNECTEZ-VOUS À INFINITYFREE
+   - Allez sur https://infinityfree.net
+   - Créez un compte (gratuit)
+   - Créez un nouveau site web
+   - Notez vos identifiants FTP
+
+2️⃣  UPLOADEZ LES FICHIERS VIA FTP
+   - Utilisez FileZilla (ou autre client FTP)
+   - Connectez-vous avec vos identifiants InfinityFree
+   - Allez dans le dossier htdocs/
+   - Uploadez TOUS les fichiers du projet :
+     
+     ✓ .htaccess (IMPORTANT !)
+     ✓ config.php
+     ✓ header.php
+     ✓ footer.php
+     ✓ index.php
+     ✓ admin/ (dossier complet)
+     ✓ Back-End/ (dossier complet)
+     ✓ client/ (dossier complet)
+     ✓ commun/ (dossier complet)
+     ✓ veterinaire/ (dossier complet)
+     ✓ imageSite/ (dossier complet)
+     ✓ uploads/ (dossier complet)
+     ✓ certificat/ (dossier complet)
+     ✓ vendor/ (dossier complet)
+
+3️⃣  CONFIGURER LA BASE DE DONNÉES
+   
+   Option A - Utiliser Aiven (actuelle) :
+   ═══════════════════════════════════════
+   ✅ Déjà configuré dans Back-End/pdo.php
+   ✅ Vérifiez que le fichier certificat/ca.pem est bien uploadé
+   ✅ Aucune modification nécessaire
+   
+   Option B - Utiliser MySQL InfinityFree :
+   ════════════════════════════════════════
+   1. Créez une BDD MySQL depuis le panneau InfinityFree
+   2. Importez votre structure SQL via phpMyAdmin
+   3. Modifiez Back-End/pdo.php (section production, lignes 46-56)
+      Décommentez et configurez :
+      
+      $dsn = 'mysql:host=sqlXXX.infinityfree.com;dbname=votre_bdd;charset=utf8mb4';
+      $user = 'votre_utilisateur';
+      $password = 'votre_mot_de_passe';
+
+4️⃣  VÉRIFIER LES PERMISSIONS
+   - Dossier uploads/ : 755 ou 777
+   - Dossier imageSite/ : 755 ou 777
+   - Fichiers .php : 644
+
+5️⃣  TESTER LE SITE
+   - Accédez à votre-site.infinityfreeapp.com
+   - Testez la connexion
+   - Testez la navigation
+   - Vérifiez les images et uploads
+
+═══════════════════════════════════════════════════════════════════════
+⚙️ CONFIGURATION AUTOMATIQUE
+═══════════════════════════════════════════════════════════════════════
+
+Le fichier config.php détecte automatiquement l'environnement :
+
+  🖥️  LOCAL (localhost)
+     → BASE_PATH = /PHP/SAE_S3/clinique_vet_sae_s3/
+  
+  🌐 PRODUCTION (InfinityFree)
+     → BASE_PATH = /
+     → Tous les liens pointent vers la racine
+
+RIEN À MODIFIER ! Tout est automatique.
+
+═══════════════════════════════════════════════════════════════════════
+❓ PROBLÈMES FRÉQUENTS
+═══════════════════════════════════════════════════════════════════════
+
+🔴 Erreur 404 sur les pages
+   → Vérifiez que .htaccess est bien uploadé
+   → Vérifiez les permissions des fichiers
+
+🔴 Erreur de connexion BDD
+   → Vérifiez les identifiants dans Back-End/pdo.php
+   → Vérifiez que le certificat/ca.pem est uploadé
+   → Testez avec une BDD locale InfinityFree
+
+🔴 Images ne s'affichent pas
+   → Vérifiez les permissions du dossier imageSite/
+   → Vérifiez que tous les fichiers sont uploadés
+
+🔴 Erreur 500
+   → Vérifiez les logs d'erreur PHP (panneau InfinityFree)
+   → Vérifiez la version PHP (7.4+ recommandé)
+
+═══════════════════════════════════════════════════════════════════════
+📱 SUPPORT
+═══════════════════════════════════════════════════════════════════════
+
+Documentation complète : DEPLOIEMENT_INFINITYFREE.md
+InfinityFree Forum : https://forum.infinityfree.com/
+
+═══════════════════════════════════════════════════════════════════════
+✅ CHECKLIST AVANT DÉPLOIEMENT
+═══════════════════════════════════════════════════════════════════════
+
+□ Compte InfinityFree créé
+□ Site web créé sur InfinityFree
+□ Identifiants FTP notés
+□ BDD configurée (Aiven ou InfinityFree MySQL)
+□ Tous les fichiers prêts à uploader
+□ Client FTP installé (FileZilla)
+
+PRÊT À DÉPLOYER ! 🚀
+

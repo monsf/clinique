@@ -10,12 +10,26 @@ if (empty($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
 $messageSucces = "";
 if (isset($_GET['msg'])) {
-    if ($_GET['msg'] === 'statut_ok') $messageSucces = "Le statut du vétérinaire a été mis à jour.";
-    if ($_GET['msg'] === 'spec_ok') $messageSucces = "La spécialisation a été enregistrée avec succès.";
-    if ($_GET['msg'] === 'vet_ajoute') $messageSucces = "Le nouveau vétérinaire a été ajouté à l'équipe.";
-    if ($_GET['msg'] === 'vet_retire') $messageSucces = "Le vétérinaire a été retiré, ses RDV gérés et ses animaux réattribués.";
-}
+    switch ($_GET['msg']) {
+        case 'statut_ok':
+            $messageSucces = "Le statut du vétérinaire a été mis à jour.";
+            break;
+        case 'spec_ok':
+            $messageSucces = "La spécialisation a été enregistrée avec succès.";
+            break;
+        case 'vet_ajoute':
+            $messageSucces = "Le nouveau vétérinaire a été ajouté à l'équipe.";
+            break;
+        case 'vet_retire':
+            $messageSucces = "Le vétérinaire a été retiré, ses RDV gérés et ses animaux réattribués.";
+            break;
+    }
 
+    // Supprime le paramètre 'msg' de l'URL pour éviter que le message reste
+    $urlSansMsg = strtok($_SERVER["REQUEST_URI"], '?');
+    header("Location: $urlSansMsg");
+    exit();
+}
 $erreurAjout = "";
 $erreurAction = "";
 

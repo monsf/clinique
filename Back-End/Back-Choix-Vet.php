@@ -46,7 +46,7 @@ function renduVetDispo(PDO $connexion){
             </li></a> ';
     foreach($vetosGroupes as $vet){
         $specs = implode(', ', $vet['specialisations']);
-        echo "<a href=\"" . COMMUN_URL . "pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . ">
+        echo "<a href=\"" . COMMUN_URL . "pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . "\">
                     <li class=\"infoVet\">
                         <span class=\"nomVet\">" . $vet['prenom'] . ' ' . $vet['nom'] . "</span>
                         <span class=\"specVet\">" . $specs . "</span>
@@ -109,7 +109,7 @@ function renduVetDispoSpecia(PDO $connexion, string $nomSpecia){
     if(!empty($vets)){
         foreach($vets as $vet){
             $specs = implode(', ', $vet['specialisations']);
-            echo "<a href=\"../commun/pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . "\">
+            echo "<a href=\"" . COMMUN_URL . "pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . "\">
                         <li class=\"infoVet\">
                             <span class=\"nomVet\">" . htmlspecialchars($vet['prenom']) . ' ' . htmlspecialchars($vet['nom']) . "</span>
                             <span class=\"specVet\">" . htmlspecialchars($specs) . "</span>

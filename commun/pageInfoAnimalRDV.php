@@ -10,6 +10,28 @@ if (!isset($_GET['id_rdv']) || empty($_GET['id_rdv'])) {
 $id_creneau = $_GET['id_creneau'];
 $id_vet = $_GET['id_vet'];
 $id_rdv = $_GET['id_rdv'];
+
+// Traitement des formulaires
+$error_message = '';
+if(isset($_POST['Submit'])){
+    if (!empty($_POST['nom']) && !empty($_POST['race']) && !empty($_POST['dateNaiss']) && !empty($_POST['listeEspece'])) {
+        try {
+            $id_animal = add_animal($connexion,$_POST['nom'],$_POST['race'], $_POST['dateNaiss'], $_POST['listeEspece']);
+            addAnimalRDV($connexion,$id_rdv,$id_animal);
+            header("Location: pageConfirmation.php?id_rdv=". $id_rdv);
+            exit();
+        } catch (Exception $e) {
+            $error_message = "Erreur lors de l'ajout de l'animal : " . $e->getMessage();
+        }
+    } else {
+        $error_message = "Veuillez remplir tous les champs.";
+    }
+}
+if (isset($_POST['submit_Animal'])){
+    addAnimalRDV($connexion,$id_rdv,$_POST['Animals']);
+    header("Location: pageConfirmation.php?id_rdv=" . $id_rdv);
+    exit();
+}
 ?>
 <link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pageInfoAnimalRDV.css">
 <section class="titre-etapes">
@@ -25,15 +47,21 @@ $id_rdv = $_GET['id_rdv'];
     </section>
 </section>
 
+<?php if (!empty($error_message)): ?>
+<div class="error-message" style="color: red; padding: 10px; margin: 10px; background: #ffe6e6; border: 1px solid red; border-radius: 5px;">
+    <?php echo htmlspecialchars($error_message); ?>
+</div>
+<?php endif; ?>
+
 <section class="bloc-choix">
         <h2>Entrez les informations d'un nouvel animal</h2>
         <form name="infosClient" method="POST">
             <label>Nom
-            <input type="text" name="nom"/>
+            <input type="text" name="nom" required/>
             </label>
 
             <label>Espèce
-            <select name="listeEspece">
+            <select name="listeEspece" required>
                 <?php 
                 renduEspeceAnimal($connexion);
                 ?>
@@ -41,11 +69,11 @@ $id_rdv = $_GET['id_rdv'];
             </label>
 
             <label>Race
-            <input type="text" name="race"/>
+            <input type="text" name="race" required/>
             </label>
 
-            <label>Date de naissance (jj/mm/aaaa)
-            <input type="text" name="dateNaiss"/>
+            <label>Date de naissance
+            <input type="date" name="dateNaiss" required/>
             </label>
 
             <section class="contenu">
@@ -69,19 +97,4 @@ $id_rdv = $_GET['id_rdv'];
         ?>
 </section>
 
-<?php 
-if(isset($_POST['Submit'])){
-    if (!empty($_POST['nom']) && !empty($_POST['race']) && !empty($_POST['dateNaiss']) && !empty($_POST['listeEspece'])) {
-        $id_animal = add_animal($connexion,$_POST['nom'],$_POST['race'], $_POST['dateNaiss'], $_POST['listeEspece']);
-        addAnimalRDV($connexion,$id_rdv,$id_animal);
-        header("Location: pageConfirmation.php?id_rdv=". $id_rdv);
-        exit();
-    }
-}
-if (isset($_POST['submit_Animal'])){
-    addAnimalRDV($connexion,$id_rdv,$_POST['Animals']);
-    header("Location: pageConfirmation.php?id_rdv=" . $id_rdv);
-    exit();
-}
-
-include "../footer.php"?>
+<?php include "../footer.php"?>

@@ -29,7 +29,7 @@ require_once __DIR__ . "/../Back-End/Back-End-Client/Back-Ajout-Animal.php";
 <?php 
 if(isset($_POST['validation'])){
     createAnimal($connexion,$_POST['Name'],$_POST['Specie'], $_POST['Race'],$_POST['Birthday']);
-    header("Location: PageSuivis.php");
+    header("Location: pageSuivis.php");
     exit();
 }
 require_once __DIR__ . "/../footer.php";

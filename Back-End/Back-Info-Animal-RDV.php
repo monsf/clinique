@@ -15,12 +15,23 @@ function renduEspeceAnimal(PDO $connexion){
 }
 
 function add_animal(PDO $connexion, $Nom, $race, $date_naissance, $espece){
-    // Convertir jj/mm/aaaa en aaaa-mm-jj
-    $date = DateTime::createFromFormat('d/m/Y', $date_naissance);
-    if ($date === false) {
-        throw new Exception('Format de date invalide');
+    // Accepter les formats : aaaa-mm-jj (input date HTML) ou jj/mm/aaaa
+    $date_sql = $date_naissance;
+    
+    // Si le format est jj/mm/aaaa, convertir en aaaa-mm-jj
+    if (strpos($date_naissance, '/') !== false) {
+        $date = DateTime::createFromFormat('d/m/Y', $date_naissance);
+        if ($date === false) {
+            throw new Exception('Format de date invalide (attendu: jj/mm/aaaa)');
+        }
+        $date_sql = $date->format('Y-m-d');
+    } else {
+        // Vérifier que le format aaaa-mm-jj est valide
+        $date = DateTime::createFromFormat('Y-m-d', $date_naissance);
+        if ($date === false) {
+            throw new Exception('Format de date invalide');
+        }
     }
-    $date_sql = $date->format('Y-m-d');
     
     $sql = "SELECT id_animal FROM Animal WHERE race = :race AND date_naissance = :date_naissance AND espece = :espece AND nom = :nom";
     $stmt = $connexion->prepare($sql);
@@ -34,8 +45,8 @@ function add_animal(PDO $connexion, $Nom, $race, $date_naissance, $espece){
         return $result['id_animal'];
     }
     else {
-        // Insert l'animal
-        $sql = "INSERT INTO Animal (nom,espece,race,date_naissance,id_proprietaire,id_veterinaire) VALUES ( :nom, :espece, :race, :date_naissance,:id_proprio,4)";
+        // Insert l'animal (id_veterinaire sera NULL par défaut)
+        $sql = "INSERT INTO Animal (nom, espece, race, date_naissance, id_proprietaire) VALUES (:nom, :espece, :race, :date_naissance, :id_proprio)";
         $stmt = $connexion->prepare($sql);
         $stmt->bindValue(":date_naissance", $date_sql, PDO::PARAM_STR);
         $stmt->bindValue(":race", $race, PDO::PARAM_STR);

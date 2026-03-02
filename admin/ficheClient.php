@@ -179,6 +179,7 @@ require_once "headerAdmin.php";
                     <h2>Ses Animaux</h2>
                     <span class="badge"><?php echo count($animaux); ?></span>
                 </header>
+                <p>Cliquer pour modifier les informations d'un animal</p>
                 <div class="card-body">
                     <?php if (empty($animaux)) { echo '<p class="muted">Aucun animal enregistré.</p>'; } ?>
                     <?php foreach ($animaux as $a): ?>

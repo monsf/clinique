@@ -147,19 +147,32 @@ function getProduitById(PDO $conn, $id) {
     return $stmt->fetch(PDO::FETCH_ASSOC);
 }
 
-function ajouterVeterinaire(PDO $conn, string $nom, string $prenom, string $email, string $telephone, string $motdepasse): int {
+function ajouterVeterinaire(PDO $conn, string $nom, string $prenom, string $email, string $telephone, string $motdepasse, ?string $specialisation = null): int {
     $sql = "INSERT INTO Utilisateur (nom, prenom, email, telephone, mot_de_passe, role) 
             VALUES (:nom, :prenom, :email, :telephone, :mot_de_passe, 'veterinaire')";
     $stmt = $conn->prepare($sql);
-    return $stmt->execute([
+    $ok = $stmt->execute([
         ':nom' => $nom,
         ':prenom' => $prenom,
         ':email' => $email,
         ':telephone' => $telephone,
         ':mot_de_passe' => password_hash($motdepasse, PASSWORD_DEFAULT)
     ]);
+    
+    if (!$ok) return 0;
+    
+    $id_vet = $conn->lastInsertId();
+    
+    // Ajoute spécialisation si fournie
+    if ($specialisation && trim($specialisation) !== '') {
+        $specialisation = trim(mb_ucfirst(mb_strtolower($specialisation)));
+        $sqlSpec = "INSERT INTO Specialisation_Veterinaire (id_veterinaire, specialisation) VALUES (:id, :spec)";
+        $stmtSpec = $conn->prepare($sqlSpec);
+        $stmtSpec->execute([':id' => $id_vet, ':spec' => $specialisation]);
+    }
+    
+    return $id_vet;
 }
-
 
 
 function ajouterProduit(PDO $conn, $nom, $description, $prix, $stock, $id_categorie, $image = null) {

@@ -77,7 +77,7 @@ $params_url = "&type=$filtre_type&veterinaire=$filtre_veterinaire&client=$filtre
 
 $agenda_data = [];
 $px_per_min = 1;
-$start_day_min = 7 * 60;
+$start_day_min = 8 * 60;
 $end_day_min   = 20 * 60;
 
 if ($filtre_date !== '' && !empty($rdvs)) {
@@ -156,7 +156,7 @@ if ($filtre_date !== '' && !empty($rdvs)) {
 
 <link rel="stylesheet" href="cssAdmin/pageCalendrier.css">
 
-<h1>Agenda de la Clinique</h1>
+<h1>Agenda de la clinique</h1>
 
 <section class="contenu-agenda">
     <!-- COLONNE GAUCHE -->
@@ -285,7 +285,7 @@ if ($filtre_date !== '' && !empty($rdvs)) {
         <?php if ($filtre_date !== ''): ?>
             <div class="edt-container">
                 <div class="edt-heures">
-                    <?php for($h=7; $h<20; $h++): ?>
+                    <?php for($h=8; $h<20; $h++): ?>
                         <div class="edt-heure-label"><?php echo sprintf('%02d:00', $h); ?></div>
                     <?php endfor; ?>
                 </div>
@@ -317,9 +317,9 @@ if ($filtre_date !== '' && !empty($rdvs)) {
 
                                 <div class="rdv-hovercard">
                                     <div class="hc-title"><?php echo htmlspecialchars($heure_debut . ' - ' . $heure_fin); ?></div>
-                                    <div class="hc-line"><span class="hc-k">Véto :</span> <span class="hc-v"><?php echo htmlspecialchars($vet_ligne); ?></span></div>
-                                    <div class="hc-line"><span class="hc-k">Animal :</span> <span class="hc-v"><?php echo htmlspecialchars($animal_nom); ?></span></div>
-                                    <div class="hc-line"><span class="hc-k">Proprio :</span> <span class="hc-v"><?php echo htmlspecialchars($prop_ligne); ?></span></div>
+                                    <div class="hc-line"><span class="hc-k">Vétérinaire: </span> <span class="hc-v"><?php echo htmlspecialchars($vet_ligne); ?></span></div>
+                                    <div class="hc-line"><span class="hc-k">Animal: </span> <span class="hc-v"><?php echo htmlspecialchars($animal_nom); ?></span></div>
+                                    <div class="hc-line"><span class="hc-k">Propriétaire: </span> <span class="hc-v"><?php echo htmlspecialchars($prop_ligne); ?></span></div>
                                 </div>
 
                                 <div class="rdv-bloc-body">

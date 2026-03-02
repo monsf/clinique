@@ -1,357 +1,461 @@
+/* =========================================================
+   pageGererBoutique.css (STYLE INDEX-2)
+   Design Glassmorphism + BLEU #2a7da6
+   ========================================================= */
+
 /* TITRES */
 h1 {
     text-align: center;
-    color: #2a7da6;
-    margin: 20px 0;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 30px 0;
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 2.5rem);
 }
 
 h2 {
-    color: #333;
-    margin: 0 0 14px 0;
-    font-size: 1.25em;
-    text-align: center;
+    color: #2a7da6;
+    margin: 0 0 20px 0;
+    font-size: 1.3em;
+    font-weight: 900;
+    text-align: left;
+    position: relative;
+    padding-left: 15px;
+}
+
+h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 5px;
+    height: 22px;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    border-radius: 3px;
+}
+
+/* RACCOURCIS */
+.raccourcis-boutique {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 10px 0 25px 0;
+}
+
+.btn-raccourci {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, rgba(42, 125, 166, 0.1), transparent);
+    color: #2a7da6;
+    border: 2px solid rgba(42, 125, 166, 0.3);
+    text-decoration: none;
+    font-weight: 800;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-raccourci:hover {
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(42, 125, 166, 0.3);
 }
 
 /* MESSAGES */
 .message-success {
-    background: #d4edda;
-    color: #155724;
-    padding: 12px 20px;
-    border-radius: 10px;
-    margin: 0 auto 18px auto;
+    background: rgba(46, 204, 113, 0.15);
+    color: #1e8449;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin: 0 auto 20px auto;
     text-align: center;
     max-width: 1200px;
-    font-weight: 700;
+    font-weight: 800;
+    backdrop-filter: blur(10px);
 }
 
 .message-error {
-    background: #f8d7da;
-    color: #721c24;
-    padding: 12px 20px;
-    border-radius: 10px;
-    margin: 0 auto 18px auto;
+    background: rgba(231, 76, 60, 0.15);
+    color: #c0392b;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+    padding: 14px 20px;
+    border-radius: 12px;
+    margin: 0 auto 20px auto;
     text-align: center;
     max-width: 1200px;
-    font-weight: 700;
+    font-weight: 800;
+    backdrop-filter: blur(10px);
 }
 
-/* FILTRES */
+/* FILTRES - Style Glassmorphism */
 .filtres-produits {
     max-width: 1200px;
-    margin: 0 auto 18px auto;
-    background: #fff;
-    padding: 18px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    margin: 0 auto 25px auto;
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(20px);
+    padding: 24px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(42, 125, 166, 0.1);
 }
 
 .filtres-row {
     display: flex;
-    gap: 10px;
+    gap: 15px;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
 }
 
 .input-recherche {
     flex: 1;
-    min-width: 220px;
-    padding: 10px 12px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    min-width: 250px;
+    padding: 12px 16px;
+    border: 2px solid rgba(42, 125, 166, 0.2);
+    border-radius: 12px;
     font-size: 0.95em;
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.input-recherche:focus {
+    outline: none;
+    border-color: #2a7da6;
+    box-shadow: 0 0 0 4px rgba(42, 125, 166, 0.15);
 }
 
 .filtres-form select {
-    padding: 10px 12px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
+    padding: 12px 16px;
+    border: 2px solid rgba(42, 125, 166, 0.2);
+    border-radius: 12px;
     font-size: 0.95em;
-    background: #fff;
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filtres-form select:focus {
+    outline: none;
+    border-color: #2a7da6;
+    box-shadow: 0 0 0 4px rgba(42, 125, 166, 0.15);
 }
 
 .filtres-actions {
-    margin-top: 12px;
+    margin-top: 20px;
     display: flex;
-    gap: 10px;
-    justify-content: center;
+    gap: 15px;
     flex-wrap: wrap;
 }
 
 .btn-valider {
-    padding: 10px 16px;
+    padding: 12px 24px;
     border-radius: 999px;
-    background: #2a7da6;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
     color: #fff;
     border: none;
     cursor: pointer;
     font-weight: 800;
-    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
-    /* hover doux [web:814] */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-valider:hover {
-    background: #1f5d83;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(42, 125, 166, 0.3);
 }
 
 .btn-reset {
-    padding: 10px 16px;
+    padding: 12px 24px;
     border-radius: 999px;
-    background: #eef6fb;
+    background: rgba(238, 246, 251, 0.8);
     color: #2a7da6;
-    border: 1px solid rgba(31, 122, 168, .28);
+    border: 2px solid rgba(42, 125, 166, 0.2);
     text-decoration: none;
     font-weight: 800;
-    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: inline-flex;
+    align-items: center;
 }
 
 .btn-reset:hover {
-    background: #e4f1f9;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.10);
+    background: #2a7da6;
+    color: #fff;
+    border-color: #2a7da6;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(42, 125, 166, 0.2);
 }
 
-/* LISTE PRODUITS */
+/* LISTE PRODUITS - Glassmorphism */
 .liste-produits {
     max-width: 1200px;
-    margin: 0 auto 22px auto;
-    padding: 18px;
-    background: #fff;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
-
-    /* mobile: scroll horizontal si tableau trop large [web:812] */
+    margin: 0 auto 30px auto;
+    padding: 24px;
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(20px);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(42, 125, 166, 0.1);
     overflow-x: auto;
 }
 
 .liste-produits table {
     width: 100%;
-    border-collapse: collapse;
-    min-width: 980px;
-}
-
-.liste-produits th,
-.liste-produits td {
-    padding: 12px 10px;
-    border: 1px solid #ddd;
-    text-align: left;
-    vertical-align: top;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    min-width: 1000px;
 }
 
 .liste-produits th {
-    background: #2a7da6;
-    color: #fff;
-    font-weight: 800;
+    background: transparent;
+    color: #555;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: 0.85em;
+    padding: 10px 15px;
+    border-bottom: 2px solid #e0e6ed;
+    text-align: left;
 }
 
-.liste-produits tbody tr:nth-child(even) {
-    background: #fbfdff;
+.liste-produits td {
+    padding: 15px;
+    background: #fff;
+    vertical-align: middle;
+    border-top: 1px solid #f1f5f9;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.liste-produits td:first-child {
+    border-left: 1px solid #f1f5f9;
+    border-radius: 12px 0 0 12px;
+}
+
+.liste-produits td:last-child {
+    border-right: 1px solid #f1f5f9;
+    border-radius: 0 12px 12px 0;
+    min-width: 200px;
+}
+
+.liste-produits tbody tr {
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+}
+
+.liste-produits tbody tr:hover {
+    transform: translateY(-2px) scale(1.005);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 10;
 }
 
 .liste-produits input[type="text"],
 .liste-produits input[type="number"],
 .liste-produits select {
     width: 100%;
-    padding: 8px 10px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background: #f8fafc;
     font-size: 0.95em;
+    font-weight: 600;
+    color: #333;
+    transition: all 0.3s ease;
 }
 
-.liste-produits td:last-child {
-    min-width: 190px;
+.liste-produits input:focus,
+.liste-produits select:focus {
+    outline: none;
+    border-color: #2a7da6;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(42, 125, 166, 0.1);
 }
 
-/* BOUTONS ACTIONS */
+/* BOUTONS ACTIONS (Tableau) */
 .btn-modifier,
 .btn-supprimer {
-    padding: 10px 14px;
+    padding: 10px 16px;
     border-radius: 10px;
-    font-size: 0.95em;
+    font-size: 0.9em;
     font-weight: 800;
     cursor: pointer;
-    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
-    /* [web:814] */
-    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     border: none;
+    margin-right: 5px;
 }
 
 .btn-modifier {
-    background: #27ae60;
-    color: #fff;
+    background: rgba(39, 174, 96, 0.15);
+    color: #27ae60;
 }
 
 .btn-modifier:hover {
-    background: #229954;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    background: #27ae60;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(39, 174, 96, 0.3);
 }
 
 .btn-supprimer {
-    background: #e74c3c;
-    color: #fff;
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
 }
 
 .btn-supprimer:hover {
-    background: #c0392b;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    background: #e74c3c;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(231, 76, 60, 0.3);
 }
 
-/* BAS DE PAGE : 2 BLOCS */
+/* BAS DE PAGE : 2 BLOCS - Glassmorphism */
 .bottom-grid {
     max-width: 1200px;
     margin: 0 auto 40px auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 18px;
+    gap: 24px;
     align-items: start;
 }
 
 .ajouter-produit,
 .ajouter-categorie {
-    background: #fff;
-    padding: 18px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(42, 125, 166, 0.1);
 }
 
 .ajouter-produit form,
 .ajouter-categorie form {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 15px;
 }
 
 .ajouter-produit label,
 .ajouter-categorie label {
-    color: #666;
-    font-weight: 700;
-    font-size: .92em;
+    color: #555;
+    font-weight: 800;
+    font-size: 0.95em;
+    margin-bottom: -5px;
 }
 
 .ajouter-produit input,
 .ajouter-produit select,
 .ajouter-categorie input,
 .ajouter-categorie select {
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2px solid rgba(42, 125, 166, 0.2);
     font-size: 1em;
+    background: #f8fafc;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.ajouter-produit input:focus,
+.ajouter-produit select:focus,
+.ajouter-categorie input:focus,
+.ajouter-categorie select:focus {
+    outline: none;
+    border-color: #2a7da6;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(42, 125, 166, 0.15);
 }
 
 .ajouter-produit button,
 .ajouter-categorie button {
-    margin-top: 6px;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: #2a7da6;
+    margin-top: 10px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
     color: #fff;
     border: none;
     cursor: pointer;
     font-weight: 900;
-    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
-    /* [web:814] */
+    font-size: 1em;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .ajouter-produit button:hover,
 .ajouter-categorie button:hover {
-    background: #1f5d83;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(42, 125, 166, 0.3);
 }
 
 .btn-supprimer-cat {
     width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
-    background: #e74c3c;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e74c3c, #c0392b);
     color: #fff;
     border: none;
     cursor: pointer;
     font-weight: 900;
-    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
-    /* [web:814] */
+    font-size: 1em;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-supprimer-cat:hover {
-    background: #c0392b;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(231, 76, 60, 0.3);
 }
 
-.raccourcis-boutique {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin: 10px 0 18px 0;
-}
-
-.btn-raccourci {
-    display: inline-block;
-    padding: 10px 16px;
-    border-radius: 999px;
-    background: #2a7da6;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 800;
-    transition: background-color .2s ease, transform .2s ease;
-    /* hover doux [web:814] */
-}
-
-.btn-raccourci:hover {
-    background: #1f5d83;
-    transform: translateY(-1px);
-}
-
-/* Bouton input file custom */
+/* UPLOAD FICHIER CUSTOM */
 .file-upload {
     position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 12px;
     margin-top: 6px;
     flex-wrap: wrap;
 }
 
-/* Cacher TOTALEMENT le vrai bouton natif */
 .file-upload input[type="file"] {
     position: absolute;
     inset: 0;
     width: 0 !important;
     height: 0 !important;
-    min-width: 0 !important;
     opacity: 0;
-    overflow: hidden;
     cursor: pointer;
 }
 
-/* bouton bleu style similaire aux autres */
 .file-upload-btn {
-    background-color: #2a7da6;
-    color: #fff;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-weight: 700;
+    background: rgba(42, 125, 166, 0.1);
+    color: #2a7da6;
+    border: 2px dashed rgba(42, 125, 166, 0.4);
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-weight: 800;
     font-size: 0.9rem;
     cursor: pointer;
-    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    transition: all 0.3s;
 }
 
 .file-upload-btn:hover {
-    background-color: #1f5d83;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    background: rgba(42, 125, 166, 0.2);
+    border-color: #2a7da6;
 }
 
-/* texte nom du fichier */
 .file-upload-name {
     font-size: 0.85rem;
-    color: #555;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.input-label-small {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #64748b;
+    margin: 0 0 6px 0;
+    text-transform: none;
+    line-height: 1.2;
 }
 
 
@@ -359,5 +463,15 @@ h2 {
 @media (max-width: 900px) {
     .bottom-grid {
         grid-template-columns: 1fr;
+    }
+
+    .filtres-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .input-recherche,
+    .filtres-form select {
+        width: 100%;
     }
 }

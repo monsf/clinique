@@ -1,11 +1,3 @@
-/* --- BASE --- */
-body {
-    font-family: 'Segoe UI', sans-serif;
-    background-color: #f4f7f6;
-    margin: 0;
-    padding: 0;
-}
-
 .main-wrapper {
     max-width: 1200px;
     margin: 0 auto;
@@ -14,20 +6,20 @@ body {
 
 h1 {
     text-align: center;
-    color: #145A86;
+    color: #2a7da6;
     margin-bottom: 30px;
-    font-weight: 700;
+    font-weight: 800;
 }
 
 h2 {
     color: #333;
     margin: 20px 0;
     font-size: 1.4rem;
-    border-left: 5px solid #145A86;
+    border-left: 5px solid #2a7da6;
     padding-left: 15px;
 }
 
-/* --- STATISTIQUES --- */
+/* --- STATISTIQUES (Style index-2) --- */
 .statistiques {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -37,56 +29,60 @@ h2 {
 
 .carte-stat {
     background: white;
-    padding: 20px;
-    border-radius: 12px;
+    padding: 25px;
+    border-radius: 15px;
     text-align: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    border-top: 4px solid #145A86;
-    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid #2a7da6;
+    transition: transform 0.3s;
 }
 
 .carte-stat:hover {
     transform: translateY(-5px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .carte-stat h3 {
-    color: #888;
-    font-size: 0.85rem;
+    color: #666;
+    font-size: 0.9em;
     text-transform: uppercase;
+    letter-spacing: 1px;
     margin-bottom: 10px;
 }
 
 .carte-stat .nombre {
-    font-size: 2.5rem;
-    font-weight: 800;
-    color: #145A86;
+    font-size: 3em;
+    font-weight: bold;
+    color: #2a7da6;
     margin: 10px 0;
 }
 
 .btn-stat {
     display: inline-block;
-    padding: 8px 20px;
-    background: white;
-    color: #145A86;
+    padding: 10px 25px;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    color: white;
     text-decoration: none;
-    border-radius: 20px;
-    border: 2px solid #145A86;
-    font-size: 0.85rem;
+    border-radius: 25px;
+    font-size: 0.85em;
     font-weight: 600;
+    transition: all 0.3s;
+    border: none;
 }
 
 .btn-stat:hover {
-    background: #145A86;
-    color: white;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(42, 125, 166, 0.3);
 }
 
-/* --- CALENDRIER (STYLE GOOGLE) --- */
+/* --- CALENDRIER (Style index-2 + Google) --- */
 .calendrier-section {
     background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: 0;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 40px;
 }
 
 .cal-header-top {
@@ -95,7 +91,16 @@ h2 {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
-    margin-bottom: 20px;
+    padding: 20px 25px;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    color: white;
+}
+
+.cal-header-top h2 {
+    color: white;
+    border: none;
+    margin: 0;
+    padding: 0;
 }
 
 .nav-calendrier {
@@ -105,25 +110,22 @@ h2 {
 
 .btn-nav {
     padding: 8px 15px;
-    background: #E8F2FA;
-    color: #145A86;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
     text-decoration: none;
     border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 600;
+    font-size: 0.85em;
+    transition: all 0.3s;
 }
 
 .btn-nav:hover {
-    background: #145A86;
-    color: white;
+    background: rgba(255, 255, 255, 0.3);
 }
 
-/* Scroll horizontal sur mobile */
+/* Scroll horizontal */
 .cal-scroll-container {
     width: 100%;
     overflow-x: auto;
-    border: 1px solid #eee;
-    border-radius: 8px;
 }
 
 .cal-semaine-wrapper {
@@ -132,10 +134,11 @@ h2 {
     background: white;
 }
 
+/* Grille 60px (Alignée avec le PHP) */
 .echelle-temps {
     width: 60px;
     flex-shrink: 0;
-    background: #fdfdfd;
+    background: #f8f9fa;
     border-right: 1px solid #eee;
 }
 
@@ -146,11 +149,12 @@ h2 {
 
 .heure-slot {
     height: 60px;
-    font-size: 0.7rem;
-    color: #999;
+    /* IMPORTANT: Doit correspondre à $px_h du PHP */
+    font-size: 0.75rem;
+    color: #666;
     text-align: center;
     line-height: 60px;
-    border-bottom: 1px dashed #f0f0f0;
+    border-bottom: 1px dashed #eee;
 }
 
 .cal-grille-semaine {
@@ -165,7 +169,7 @@ h2 {
 }
 
 .colonne-jour.auj {
-    background: #f4faff;
+    background: #f0f8ff;
 }
 
 .header-jour {
@@ -174,79 +178,93 @@ h2 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #fcfcfc;
+    background: #f8f9fa;
     border-bottom: 2px solid #eee;
 }
 
 .header-jour.act {
-    background: #145A86;
+    background: #2a7da6;
     color: white;
 }
 
 .header-jour .n {
-    font-size: 0.7rem;
+    font-size: 0.8rem;
     text-transform: uppercase;
-    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .header-jour .d {
-    font-size: 1.1rem;
-    font-weight: 800;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-top: 2px;
 }
 
 .corps-jour {
     position: relative;
     background-image: linear-gradient(#eee 1px, transparent 1px);
     background-size: 100% 60px;
+    /* IMPORTANT: 60px pour PHP */
 }
 
-/* RDV ITEMS */
+/* --- RDV ITEMS --- */
 .rdv-item {
     position: absolute;
     min-width: 40px;
-    background: #e3f2fd;
-    border-left: 3px solid #145A86;
-    border-radius: 4px;
-    padding: 4px;
-    font-size: 0.7rem;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 0.75rem;
     cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     z-index: 5;
     overflow: hidden;
     transition: 0.2s;
+    border-left: 4px solid;
 }
 
 .rdv-item:hover {
     z-index: 50;
-    transform: scale(1.05);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transform: scale(1.02);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .rdv-item .t {
-    font-weight: 800;
-    color: #145A86;
+    font-weight: bold;
     display: block;
-    font-size: 0.6rem;
+    font-size: 0.7rem;
 }
 
 .rdv-item .a {
     display: block;
-    font-weight: 700;
+    font-weight: bold;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-.rdv-item .v {
-    display: block;
-    font-size: 0.6rem;
-    color: #666;
-    font-style: italic;
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
     margin-top: 2px;
 }
 
-/* RDV BAS */
+.rdv-item.statut-prévu,
+.rdv-item.statut-prevu {
+    background: #e3f2fd;
+    border-left-color: #2a7da6;
+    color: #0d47a1;
+}
+
+.rdv-item.statut-terminé,
+.rdv-item.statut-termine {
+    background: #e8f5e9;
+    border-left-color: #27ae60;
+    color: #1b5e20;
+}
+
+.rdv-item.statut-annulé,
+.rdv-item.statut-annule {
+    background: #ffebee;
+    border-left-color: #e74c3c;
+    color: #c62828;
+    text-decoration: line-through;
+}
+
+/* --- RDV MINI (Aujourd'hui) --- */
 .liste-rdv-mini {
     display: flex;
     flex-direction: column;
@@ -257,25 +275,26 @@ h2 {
     display: grid;
     grid-template-columns: 60px 1fr 1fr 1fr;
     background: white;
-    padding: 12px;
-    border-radius: 8px;
-    border-left: 4px solid #145A86;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #2a7da6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    align-items: center;
 }
 
 .rdv-mini .heure {
     font-weight: bold;
-    color: #145A86;
+    color: #2a7da6;
 }
 
-/* MODAL */
+/* --- MODAL --- */
 .modal {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.6);
+    background: rgba(0, 0, 0, 0.5);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -287,65 +306,24 @@ h2 {
     padding: 30px;
     border-radius: 15px;
     width: 90%;
-    max-width: 400px;
+    max-width: 450px;
     position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+    color: #2a7da6;
+    margin-top: 0;
 }
 
 .close-modal {
     position: absolute;
-    top: 10px;
-    right: 15px;
+    top: 15px;
+    right: 20px;
     font-size: 1.5rem;
     cursor: pointer;
     color: #999;
 }
-
-/* --- COULEURS DES BLOCS RDV --- */
-
-/* Par défaut (Prévu) - BLEU */
-.rdv-item.statut-prévu,
-.rdv-item.statut-prevu {
-    background: #e3f2fd;
-    /* Bleu clair */
-    border-left: 4px solid #145A86;
-    /* Bleu foncé */
-    color: #0d47a1;
-}
-
-/* Terminé - VERT */
-.rdv-item.statut-terminé,
-.rdv-item.statut-termine {
-    background: #e8f5e9;
-    /* Vert clair */
-    border-left: 4px solid #27ae60;
-    /* Vert foncé */
-    color: #1b5e20;
-}
-
-/* Optionnel : Annulé - ROUGE */
-.rdv-item.statut-annulé,
-.rdv-item.statut-annule {
-    background: #ffebee;
-    border-left: 4px solid #e74c3c;
-    color: #c62828;
-    text-decoration: line-through;
-    opacity: 0.7;
-}
-
-/* Hover pour tous les blocs */
-.rdv-item:hover {
-    z-index: 100;
-    transform: scale(1.02);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
-    filter: brightness(0.95);
-}
-
-/* On ajuste les textes internes pour qu'ils héritent de la couleur du parent */
-.rdv-item .t,
-.rdv-item .a {
-    color: inherit;
-}
-
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
@@ -356,9 +334,5 @@ h2 {
     .rdv-mini {
         grid-template-columns: 1fr;
         gap: 5px;
-    }
-
-    h1 {
-        font-size: 1.5rem;
     }
 }

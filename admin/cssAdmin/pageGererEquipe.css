@@ -1,242 +1,54 @@
+/* =========================================================
+   pageGererEquipe.css (STYLE INDEX-2)
+   ========================================================= */
+
 h1 {
     text-align: center;
-    color: #2a7da6;
-    margin: 30px 0;
-    font-size: 1.8em;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 30px 0 40px 0;
+    font-weight: 900;
+    font-size: clamp(1.8rem, 4vw, 2.3rem);
 }
 
 h2 {
-    color: #333;
-    margin: 20px 0 10px;
-    font-size: 1.5em;
+    color: #2a7da6;
+    margin: 0 0 20px 0;
+    font-size: 1.4em;
+    font-weight: 900;
+    position: relative;
+    padding-left: 18px;
 }
 
-h3,
-h4 {
-    color: #555;
-    margin: 15px 0 5px;
-    font-size: 1.2em;
+h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 6px;
+    height: 24px;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    border-radius: 4px;
 }
-
 
 main.gerer-equipe {
     max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
-    min-height: calc(100vh - 150px);
 }
 
-
-.bloc {
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 30px;
-    align-items: start;
-}
-
-/* LISTE DES VÉTÉRINAIRES */
-.info {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
-}
-
-.vet-info {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 15px;
-    border-bottom: 1px solid #e0e0e0;
-}
-
-.vet-info p {
-    font-weight: 600;
-    color: #2a7da6;
-    margin-bottom: 5px;
-}
-
-.vet-info form {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-}
-
-.vet-info input[type="text"] {
-    flex: 1;
-    padding: 8px 12px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 0.95em;
-    transition: border 0.3s;
-}
-
-.vet-info input[type="text"]:focus {
-    border-color: #2a7da6;
-    outline: none;
-}
-
-.btn-specialisation {
-    background-color: #2a7da6;
-    color: white;
-    border: none;
-    padding: 8px 18px;
-    border-radius: 20px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.3s;
-}
-
-.btn-specialisation:hover {
-    background-color: #1f5c86;
-}
-
-/* FORMULAIRE D’AJOUT */
-.ajout {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-.ajout form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.ajout label {
-    font-weight: 600;
-    color: #333;
-}
-
-.ajout input {
-    padding: 8px 12px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    font-size: 0.95em;
-    transition: border 0.3s;
-}
-
-.ajout input:focus {
-    border-color: #2a7da6;
-    outline: none;
-}
-
-.ajout button {
-    margin-top: 10px;
-    background-color: #2a7da6;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 25px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s;
-}
-
-.ajout button:hover {
-    background-color: #1f5c86;
-}
-
-/* ERREUR AJOUT */
-.ajout p {
-    color: red;
-    font-weight: 600;
-    text-align: center;
-}
-
-/* Filtre vétérinaire */
-.filtre-veterinaire {
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.filtre-veterinaire label {
-    font-weight: bold;
-    font-size: 0.95rem;
-}
-
-.filtre-veterinaire select {
-    padding: 5px 10px;
-    font-size: 0.95rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    background-color: #fff;
-    cursor: pointer;
-}
-
-.filtre-veterinaire select:focus {
-    outline: none;
-    border-color: #007BFF;
-}
-
-.filtre-veterinaire button {
-    padding: 5px 10px;
-    font-size: 0.95rem;
-    border: none;
-    border-radius: 4px;
-    background-color: #007BFF;
-    color: #fff;
-    cursor: pointer;
-    transition: background-color 0.2s;
-}
-
-.filtre-veterinaire button:hover {
-    background-color: #0056b3;
-}
-
-/* Bouton supprimer vétérinaire */
-.btn-supprimer-vet {
-    background-color: #e74c3c;
-    color: white;
-    border: none;
-    padding: 8px 18px;
-    border-radius: 20px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.3s;
-}
-
-.btn-supprimer-vet:hover {
-    background-color: #c0392b;
-}
-
-
-.vet-info .actions-vet {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    align-items: center;
-}
-
-
-@media (max-width: 600px) {
-    .filtre-veterinaire {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .filtre-veterinaire select,
-    .filtre-veterinaire button {
-        width: 100%;
-    }
-}
-
-/* --- BARRE DE RECHERCHE ET FILTRES (Intégration) --- */
+/* BARRE OUTILS - Glassmorphism */
 .barre-outils {
     grid-column: 1 / -1;
-    /* Prend toute la largeur au dessus du grid */
-    background: white;
-    padding: 20px;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
-    margin-bottom: 20px;
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(20px);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(42, 125, 166, 0.1);
+    margin-bottom: 25px;
 }
 
 .form-recherche {
@@ -248,58 +60,317 @@ main.gerer-equipe {
 
 .form-recherche input[type="text"] {
     flex: 2;
-    min-width: 200px;
-    padding: 10px 15px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
+    min-width: 250px;
+    padding: 12px 18px;
+    border: 2px solid rgba(42, 125, 166, 0.2);
+    border-radius: 12px;
+    font-size: 0.95em;
+    background: rgba(255, 255, 255, 0.8);
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.form-recherche input[type="text"]:focus {
+    outline: none;
+    border-color: #2a7da6;
+    box-shadow: 0 0 0 4px rgba(42, 125, 166, 0.15);
 }
 
 .form-recherche select {
     flex: 1;
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    background: white;
-    cursor: pointer;
-}
-
-.form-recherche button {
-    background-color: #2a7da6;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 25px;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.btn-reset {
-    color: #666;
-    text-decoration: none;
-    font-size: 0.9em;
-}
-
-/* --- ÉTAT ANCIEN VÉTÉRINAIRE --- */
-.vet-archive {
-    background-color: #f9f9f9;
-    border-left: 5px solid #bdc3c7;
-    opacity: 0.8;
-}
-
-.btn-reintegrer {
-    background-color: #27ae60;
-    color: white;
-    border: none;
-    padding: 8px 18px;
-    border-radius: 20px;
+    padding: 12px 18px;
+    border: 2px solid rgba(42, 125, 166, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.8);
     font-weight: 700;
     cursor: pointer;
     transition: all 0.3s;
 }
 
-.btn-reintegrer:hover {
-    background-color: #219150;
+.form-recherche select:focus {
+    outline: none;
+    border-color: #2a7da6;
+    box-shadow: 0 0 0 4px rgba(42, 125, 166, 0.15);
 }
+
+.form-recherche button {
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    color: #fff;
+    border: none;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.form-recherche button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(42, 125, 166, 0.3);
+}
+
+.btn-reset {
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: rgba(238, 246, 251, 0.8);
+    color: #2a7da6;
+    border: 2px solid rgba(42, 125, 166, 0.2);
+    text-decoration: none;
+    font-weight: 800;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-reset:hover {
+    background: #2a7da6;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(42, 125, 166, 0.2);
+}
+
+/* GRID PRINCIPAL */
+.bloc {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+/* LISTE VÉTÉRINAIRES */
+.info {
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(42, 125, 166, 0.1);
+}
+
+.vet-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 20px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+    border-left: 4px solid #2a7da6;
+    margin-bottom: 15px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vet-info:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+.vet-info.vet-archive {
+    border-left-color: #95a5a6;
+    background: rgba(240, 244, 248, 0.6);
+    opacity: 0.85;
+}
+
+.vet-info p {
+    font-weight: 700;
+    color: #2a7da6;
+    margin: 0;
+    font-size: 1.1em;
+}
+
+.vet-info p small {
+    display: block;
+    font-size: 0.85em;
+    color: #64748b;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+/* ACTIONS VETO */
+.actions-vet {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.vet-info form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.vet-info input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border: 2px solid rgba(42, 125, 166, 0.2);
+    border-radius: 10px;
+    background: #f8fafc;
+    font-size: 0.95em;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.vet-info input[type="text"]:focus {
+    outline: none;
+    border-color: #2a7da6;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(42, 125, 166, 0.1);
+}
+
+.btn-specialisation {
+    background: rgba(39, 174, 96, 0.15);
+    color: #27ae60;
+    border: 2px solid rgba(39, 174, 96, 0.3);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+}
+
+.btn-specialisation:hover {
+    background: #27ae60;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(39, 174, 96, 0.3);
+}
+
+/* FORMULAIRE AJOUT - Glassmorphism */
+.ajout {
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(20px);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(42, 125, 166, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ajout form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ajout input {
+    padding: 12px 16px;
+    border-radius: 12px;
+    border: 2px solid rgba(42, 125, 166, 0.2);
+    background: #f8fafc;
+    font-size: 1em;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.ajout input:focus {
+    outline: none;
+    border-color: #2a7da6;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(42, 125, 166, 0.15);
+}
+
+.ajout button {
+    margin-top: 8px;
+    background: linear-gradient(135deg, #2a7da6, #1f5d7a);
+    color: #fff;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ajout button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(42, 125, 166, 0.3);
+}
+
+/* BOUTONS ACTIONS SPÉCIAUX */
+.btn-supprimer-vet {
+    background: rgba(231, 76, 60, 0.15);
+    color: #e74c3c;
+    border: 2px solid rgba(231, 76, 60, 0.3);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+}
+
+.btn-supprimer-vet:hover {
+    background: #e74c3c;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(231, 76, 60, 0.3);
+}
+
+.btn-reintegrer {
+    background: rgba(39, 174, 96, 0.15);
+    color: #27ae60;
+    border: 2px solid rgba(39, 174, 96, 0.3);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+}
+
+.btn-reintegrer:hover {
+    background: #27ae60;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(39, 174, 96, 0.3);
+}
+
+/* Messages stylés INDEX-2 */
+.message-success {
+    background: rgba(46, 204, 113, 0.15);
+    color: #1e8449;
+    border: 1px solid rgba(46, 204, 113, 0.4);
+    padding: 16px 24px;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.15);
+    animation: slideIn 0.4s ease-out;
+}
+
+.message-error {
+    background: rgba(231, 76, 60, 0.15);
+    color: #c0392b;
+    border: 1px solid rgba(231, 76, 60, 0.4);
+    padding: 16px 24px;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 25px;
+    backdrop-filter: blur(10px);
+    font-weight: 700;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.15);
+    animation: slideIn 0.4s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 
 /* RESPONSIVE */
 @media (max-width: 1024px) {
@@ -308,8 +379,32 @@ main.gerer-equipe {
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
+    .form-recherche {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-recherche input[type="text"],
+    .form-recherche select {
+        width: 100%;
+    }
+
+    .actions-vet {
+        flex-direction: column;
+    }
+
     .vet-info form {
         flex-direction: column;
+    }
+
+    .vet-info input[type="text"] {
+        min-width: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    main.gerer-equipe {
+        padding: 10px;
     }
 }

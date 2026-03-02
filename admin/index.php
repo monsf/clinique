@@ -87,7 +87,7 @@ usort($rdvs_semaine, function ($a, $b) {
    POSITIONNEMENT VISUEL (inchangé)
    =============================== */
 
-$start_h = 7;
+$start_h = 8;
 $end_h = 19;
 $px_h = 60;
 $px_m = $px_h / 60;

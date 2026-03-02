@@ -276,10 +276,15 @@ if ($tri_active === 'ZA') {
                 <input type="checkbox" name="supprimer_image" value="1"> Supprimer l'image
               </label>
             </td>
-            <td><input type="text" name="nom" value="<?php echo htmlspecialchars($p['nom']); ?>"></td>
-            <td><input type="text" name="description" value="<?php echo htmlspecialchars($p['description']); ?>"></td>
-            <td><input type="number" step="0.01" name="prix" value="<?php echo htmlspecialchars($p['prix']); ?>"></td>
-            <td>
+            <td> <p class="input-label-small"><?php echo htmlspecialchars($p['nom']); ?></p>
+              <input type="text" name="nom" value="<?php echo htmlspecialchars($p['nom']); ?>">
+            </td>
+            <td> <p class="input-label-small"><?php echo htmlspecialchars($p['description']); ?></p>
+              <input type="text" name="description" value="<?php echo htmlspecialchars($p['description']); ?>">
+            </td>
+            <td> <p class="input-label-small"><?php echo htmlspecialchars($p['prix']); ?></p>
+              <input type="number" step="0.01" name="prix" value="<?php echo htmlspecialchars($p['prix']); ?>"></td>
+            <td> <p class="input-label-small"><?php echo htmlspecialchars($p['categorie']); ?></p>
               <select name="id_categorie" required>
                 <?php foreach ($categories_db as $cat): ?>
                   <option value="<?php echo (int)$cat['id_categorie']; ?>" <?php if ((int)($p['id_categorie'] ?? 0) === (int)$cat['id_categorie']) echo 'selected'; ?>>
@@ -288,7 +293,8 @@ if ($tri_active === 'ZA') {
                 <?php endforeach; ?>
               </select>
             </td>
-            <td><input type="number" name="stock" value="<?php echo (int)($p['stock'] ?? 0); ?>"></td>
+            <td> <p class="input-label-small"><?php echo htmlspecialchars($p['stock']); ?></p>
+              <input type="number" name="stock" value="<?php echo (int)($p['stock'] ?? 0); ?>"></td>
             <td>
               <input type="hidden" name="id_produit" value="<?php echo (int)$p['id_produit']; ?>">
               <button type="submit" name="action" value="modifier" class="btn-modifier">Modifier</button>

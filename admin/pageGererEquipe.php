@@ -25,10 +25,7 @@ if (isset($_GET['msg'])) {
             break;
     }
 
-    // Supprime le paramètre 'msg' de l'URL pour éviter que le message reste
-    $urlSansMsg = strtok($_SERVER["REQUEST_URI"], '?');
-    header("Location: $urlSansMsg");
-    exit();
+
 }
 $erreurAjout = "";
 $erreurAction = "";
@@ -45,7 +42,15 @@ if (isset($_POST['btnAjouterVet'])) {
         if (!empty($doublon)) {
             $erreurAjout = ($doublon['email'] === $email) ? "Cet email est déjà utilisé." : "Ce numéro de téléphone est déjà utilisé.";
         } else {
-            $ok = ajouterVeterinaire($connexion, $nom, $prenom, $email, $tel, 'veterinaire123');
+            $ok = ajouterVeterinaire(
+    $connexion, 
+    $nom, 
+    $prenom, 
+    $email, 
+    $tel, 
+    'veterinaire123',
+    $_POST['specialisation'] ?? null 
+);
             if ($ok) {
                 header("Location: pageGererEquipe.php?msg=vet_ajoute");
                 exit();
@@ -112,16 +117,12 @@ $anciens = array_filter($veterinaires, function($v) { return $v['role'] === 'anc
 
 <main class="gerer-equipe">
     <h1>Gestion de l'équipe</h1>
-
-    <?php if ($messageSucces): ?>
-        <p style="background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #c3e6cb;"><?= htmlspecialchars($messageSucces) ?></p>
-    <?php endif; ?>
-
+        
     <?php if ($erreurAjout || $erreurAction): ?>
-        <p style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #f5c6cb;">
-            <?= htmlspecialchars($erreurAjout ? $erreurAjout : $erreurAction) ?>
-        </p>
-    <?php endif; ?>
+    <div class="message-error"><?= htmlspecialchars($erreurAjout ?: $erreurAction) ?></div>
+<?php elseif ($messageSucces): ?>
+    <div class="message-success"><?= htmlspecialchars($messageSucces) ?></div>
+<?php endif; ?>
 
     <section class="barre-outils">
         <form method="GET" class="form-recherche">
@@ -188,15 +189,17 @@ $anciens = array_filter($veterinaires, function($v) { return $v['role'] === 'anc
         </section>
 
         <section class="ajout">
-            <h2>Ajouter un membre</h2>
-            <form method="POST">
-                <input type="text" name="nom" placeholder="Nom" required>
-                <input type="text" name="prenom" placeholder="Prénom" required>
-                <input type="email" name="email" placeholder="Email" required>
-                <input type="text" name="tel" placeholder="Téléphone" required>
-                <button type="submit" name="btnAjouterVet">Ajouter le vétérinaire</button>
-            </form>
-        </section>
+    <h2>Ajouter un membre</h2>
+    <form method="POST">
+        <input type="text" name="nom" placeholder="Nom" required>
+        <input type="text" name="prenom" placeholder="Prénom" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="tel" placeholder="Téléphone" required>
+        <input type="text" name="specialisation" placeholder="Spécialisation (optionnel)"> <!-- NOUVEAU ! -->
+        <button type="submit" name="btnAjouterVet">Ajouter le vétérinaire</button>
+    </form>
+</section>
+
     </div>
 </main>
 

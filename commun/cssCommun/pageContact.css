@@ -3,14 +3,14 @@
    (HTML actuel: <main> + <h1> + <section> + h2/h3/p)
    ============================== */
 
-main{
+main {
   /* on garde le main global de header.css mais on “boost” l’affichage */
   display: grid;
   gap: 18px;
 }
 
 /* Titres principaux */
-main > h1{
+main>h1 {
   margin: 6px 0 2px;
   font-size: var(--fs-h1);
   line-height: var(--lh-tight);
@@ -18,8 +18,9 @@ main > h1{
 }
 
 /* Les sections deviennent des cartes */
-main > section{
-  background: rgba(255,255,255,.90);
+main>section,
+main>section>section {
+  background: rgba(255, 255, 255, .90);
   border: 1px solid var(--border);
   border-radius: 24px;
   box-shadow: var(--shadow-xs);
@@ -28,52 +29,58 @@ main > section{
   overflow: hidden;
 }
 
-main > section::before{
+main>section::before,
+main>section>section::before {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(420px 180px at 8% 0%, rgba(15,122,168,.16), transparent 60%),
-    radial-gradient(420px 180px at 92% 12%, rgba(15,122,168,.10), transparent 65%);
+    radial-gradient(420px 180px at 8% 0%, rgba(15, 122, 168, .16), transparent 60%),
+    radial-gradient(420px 180px at 92% 12%, rgba(15, 122, 168, .10), transparent 65%);
   pointer-events: none;
 }
 
-main > section > *{
+main>section>*,
+main>section>section>* {
   position: relative;
   z-index: 1;
 }
 
 /* Infos rapides (les 2 premiers <p> de la 1ère section) */
-main > section:first-of-type{
+main>section:first-of-type,
+main>section:first-of-type>section {
   display: grid;
   gap: 10px;
 }
 
-main > section:first-of-type > p{
+main>section:first-of-type>p,
+main>section:first-of-type>section p {
   margin: 0;
   padding: 12px 14px;
   border-radius: 16px;
-  border: 1px solid rgba(8,18,37,.10);
+  border: 1px solid rgba(8, 18, 37, .10);
   background: rgba(247, 251, 255, .92);
   font-weight: 750;
   color: var(--text);
 }
 
 /* Adresse / horaires */
-main > section:first-of-type h2{
+main>section:first-of-type h2 {
   margin: 8px 0 6px;
   font-size: 1.2rem;
 }
 
-main > section:first-of-type h3{
+main>section:first-of-type h3 {
   margin: 10px 0 6px;
   font-size: 1rem;
   color: var(--primary-700);
   font-weight: 900;
 }
 
-main > section:first-of-type h3 + p,
-main > section:first-of-type h3 + p + p{
+
+
+main>section:first-of-type h3+p,
+main>section:first-of-type h3+p+p {
   margin: 0;
   color: var(--muted);
   font-weight: 650;
@@ -81,31 +88,31 @@ main > section:first-of-type h3 + p + p{
 
 /* Mettre les horaires en “grille” automatiquement (sans changer le HTML)
    -> on transforme la 1ère section en 2 colonnes sur desktop */
-@media (min-width: 920px){
-  main > section:first-of-type{
+@media (min-width: 920px) {
+  main>section:first-of-type {
     grid-template-columns: 1fr 1fr;
     column-gap: 14px;
   }
 
   /* On laisse les 2 premiers p (tel/email) en pleine largeur */
-  main > section:first-of-type > p:nth-of-type(1),
-  main > section:first-of-type > p:nth-of-type(2),
-  main > section:first-of-type > h2{
+  main>section:first-of-type>p:nth-of-type(1),
+  main>section:first-of-type>p:nth-of-type(2),
+  main>section:first-of-type>h2 {
     grid-column: 1 / -1;
   }
 }
 
 /* Section “A propos” (le 2ème h1 + paragraphe suivant) */
-main > h1:nth-of-type(2){
+main>h1:nth-of-type(2) {
   margin-top: 10px;
 }
 
-main > h1:nth-of-type(2) + p{
+main>h1:nth-of-type(2)+p {
   margin: 0;
   padding: 18px;
   border-radius: 24px;
   border: 1px solid var(--border);
-  background: rgba(255,255,255,.90);
+  background: rgba(255, 255, 255, .90);
   box-shadow: var(--shadow-xs);
   color: var(--muted);
   font-weight: 650;
@@ -113,11 +120,11 @@ main > h1:nth-of-type(2) + p{
 }
 
 /* Liens éventuels dans la page */
-main a{
+main a {
   color: var(--primary-700);
   font-weight: 850;
 }
 
-main a:hover{
+main a:hover {
   text-decoration: underline;
 }

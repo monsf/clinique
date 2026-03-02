@@ -14,10 +14,6 @@ renduAnimalOfUser($connexion);
 renduBtnAjoutAnimal();
 
 
-<<<<<<< HEAD
-require_once __DIR__ . "/../footer.php";
-=======
 
 require_once "../footer.php";
->>>>>>> 35562c48b16a30a48d07fe83ac897c73ed2c9526
 ?>

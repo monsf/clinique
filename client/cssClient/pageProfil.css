@@ -115,7 +115,8 @@
     color: white;
 }
 
-.btn[name="Suppress"]:hover, .btn-sub:hover {
+.btn[name="Suppress"]:hover,
+.btn-sub:hover {
     transform: translateY(-3px);
     box-shadow: 0 12px 32px rgba(239, 68, 68, .4);
 }
@@ -194,6 +195,88 @@
 .btn-annuler:hover {
     transform: scale(1.05);
     box-shadow: 0 8px 24px rgba(245, 158, 11, .4);
+}
+
+/* RDV Profil — Style minimal pour .all_rdv + .rdv */
+.all_rdv {
+    margin-top: 48px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.all_rdv h2 {
+    margin: 0 0 32px;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary-700);
+    text-align: center;
+    letter-spacing: -.3px;
+}
+
+.rdv {
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.rdv::before {
+    content: "📅";
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 1.8rem;
+    opacity: .1;
+}
+
+.rdv:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
+
+.rdv p {
+    margin: 12px 0;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.rdv strong {
+    color: var(--primary-700);
+}
+
+/* Bouton annuler */
+.rdv .btn-retour {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all .3s ease;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, .3);
+    width: 120px;
+}
+
+.rdv .btn-retour:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(239, 68, 68, .4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .rdv {
+        padding: 24px 20px;
+        margin-bottom: 20px;
+    }
 }
 
 /* Responsive */

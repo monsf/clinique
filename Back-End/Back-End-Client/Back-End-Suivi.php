@@ -39,9 +39,10 @@ function renduAnimalOfUser(PDO $connexion){
 }
 
 function renduBtnAjoutAnimal(){
-    echo "<a id=Ajout href=\"./../client/pageAjoutAnimal.php\"> <div class=\"Card_Animal btn btn-confirmer\"> <p> + Ajouter un Animal </p> </div></a>";
+    echo "<a id=Ajout href=\"./../client/pageAjoutAnimal.php\"> <div class=\"Card_Animal btn btn-confirmer\"> <p> Ajouter un Animal </p> </div></a>";
 }
 
+ 
 
 
 

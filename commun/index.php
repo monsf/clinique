@@ -56,12 +56,9 @@ if (isset($_SESSION['role'])) {
         </section>
 
         <section class="serv">
-            <p><a href="../client/pageSuivis.php">Suivi de vos Animaux</a></p>
-            <p>services 2</p>
-            <p>services 3</p>
-            <p>services 4</p>
-            <p>services 5</p>
-            <p>services 6</p>
+            <p><a href="../client/pageSuivis.php">Suivi de vos animaux</a></p>
+            <p><a href="../commun/pageBoutique.php">Boutique vitrine</a></p>
+            <p><a href="../commun/pageChoisirVet.php">Prise de rendez-vous</a></p>
         </section>
 
 <?php include "../footer.php"?>

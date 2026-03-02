@@ -6,6 +6,7 @@ require_once "../Back-End/Back-End-Client/Back-Ajout-Animal.php"
 <link rel="stylesheet" href="./cssClient/pageAjoutAnimal.css">
 
 <h1>Ajout de votre animal</h1>
+
 <form method="post">
     <label for="Name">Nom :</label> <br>
     <input type="text" required name="Name"><br>

@@ -1,11 +1,255 @@
-form {
-    justify-content: space-between ;
-}
-input {
-    margin-bottom: 30px;
-    width: 1100px;
-}
-select {
-    margin-bottom: 40px;
+/* ==============================
+   Ajout Animal — ULTRA modern (ESPACE FIXÉ)
+   (HTML: h1 + form + inputs + select + btn)
+   ============================== */
+
+/* Titre principal hero - Margin réduite */
+
+
+h1 {
+    max-width: 600px;
+    margin: 0 auto 32px;
+    /* ← ESPACE RÉDUIT */
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 900;
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-align: center;
+    letter-spacing: -1px;
+    position: relative;
+    color: black;
 }
 
+h1::after {
+    position: absolute;
+    top: -10px;
+    right: -40px;
+    font-size: 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Formulaire principal - Margin auto + padding top */
+form {
+    max-width: 520px;
+    margin: 0 auto 40px;
+    /* ← MARGIN BOTTOM UNIQUEMENT */
+    background: rgba(255, 255, 255, .92);
+    backdrop-filter: blur(32px);
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 36px;
+    box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, .15),
+        0 0 0 1px rgba(255, 255, 255, .2);
+    padding: 40px 40px 48px;
+    /* ← PADDING TOP RÉDUIT */
+    position: relative;
+    overflow: hidden;
+}
+
+form::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(600px 300px at 20% 20%, rgba(59, 130, 246, .12), transparent 50%),
+        radial-gradient(400px 250px at 80% 80%, rgba(16, 185, 129, .10), transparent 60%),
+        radial-gradient(circle at 50% 10%, rgba(236, 72, 153, .08), transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Tous les éléments du formulaire */
+form>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* Labels premium - Margin réduite au max */
+label {
+    display: block;
+    margin: 8px 0 8px;
+    /* ← ESPACE RÉDUIT (32px → 8px) */
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    letter-spacing: .3px;
+    position: relative;
+}
+
+label::before {
+    content: "🐾";
+    position: absolute;
+    left: -28px;
+    top: 2px;
+    font-size: 1.2rem;
+    opacity: .6;
+    animation: pulse 2s infinite;
+}
+
+/* BR supprimés visuellement */
+form br {
+    display: none;
+    /* ← ADIEU LES <br> INUTILES */
+}
+
+/* Inputs & Select - Margin 0 */
+input[type="text"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 20px 24px;
+    margin-bottom: 0;
+    /* ← ZERO MARGIN */
+    border: 2px solid rgba(8, 18, 37, .06);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .9);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    backdrop-filter: blur(16px);
+    transition: all .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+    appearance: none;
+    display: block;
+    /* ← BLOCK POUR ÉVITER ESPACES */
+}
+
+select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 16px center;
+    background-repeat: no-repeat;
+    background-size: 18px;
+    padding-right: 56px;
+}
+
+/* Focus magique */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow:
+        0 0 0 4px rgba(59, 130, 246, .15),
+        0 16px 40px rgba(59, 130, 246, .12);
+    transform: translateY(-4px) scale(1.02);
+}
+
+/* Hover subtil */
+input:hover,
+select:hover {
+    border-color: rgba(59, 130, 246, .2);
+    transform: translateY(-1px);
+}
+
+/* Bouton validation ÉPIQUE - Margin top réduit */
+.btn-confirmer {
+    margin-top: 24px;
+    /* ← 40px → 24px */
+    padding: 22px 40px;
+    border: none;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+    color: white;
+    font-size: 1.15rem;
+    font-weight: 900;
+    letter-spacing: .5px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 20px 40px rgba(16, 185, 129, .3),
+        0 0 0 1px rgba(255, 255, 255, .2) inset;
+    transition: all .4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    width: 100%;
+    margin-bottom: 0;
+    /* ← ZERO MARGIN */
+}
+
+.btn-confirmer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .3), rgba(255, 255, 255, .1));
+    opacity: 0;
+    transition: opacity .4s;
+}
+
+.btn-confirmer:hover::before {
+    opacity: 1;
+}
+
+.btn-confirmer:hover {
+    transform: translateY(-6px) scale(1.05);
+    box-shadow:
+        0 30px 60px rgba(16, 185, 129, .4),
+        0 0 0 1px rgba(255, 255, 255, .3) inset;
+}
+
+.btn-confirmer:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Animations magiques */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: .6;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+/* Responsive parfait */
+@media (max-width: 640px) {
+    form {
+        padding: 32px 24px 40px;
+        /* ← ENCORE PLUS COMPACT */
+        margin: 0 16px 32px;
+    }
+
+    h1 {
+        margin-bottom: 24px;
+        /* ← ENCORE PLUS RÉDUIT */
+        padding: 0 20px;
+    }
+
+    label::before {
+        left: -24px;
+    }
+
+    label {
+        margin: 6px 0 6px;
+        /* ← ULTRA COMPACT MOBILE */
+    }
+}
+
+@media (min-width: 768px) {
+    form {
+        padding: 48px 48px 56px;
+    }
+}
+
+/* Loading state (bonus) */
+form.submitting {
+    pointer-events: none;
+}
+
+.btn-confirmer.submitting {
+    background: linear-gradient(135deg, #6b7280, #4b5563);
+}

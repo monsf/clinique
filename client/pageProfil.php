@@ -57,12 +57,12 @@ if($_SESSION['User_ID'] == null){
         ?>
         
         <div class="container-Button">
-            <button class="btn" type="submit" name="Suppress" onclick="return confirm('Êtes-vous sûr ?');">Supprimer</button>
+            <button class="btn-sub" type="submit" name="Suppress" onclick="return confirm('Êtes-vous sûr ?');">Supprimer</button>
             <?php 
             if(!isset($_SESSION['modif_asked'])){
-                echo "<button class=\"btn btn-confirmer\" type=\"submit\" name=\"Modification\">Modifier</button>";
+                echo "<button class=\"btn btn-conf\" type=\"submit\" name=\"Modification\">Modifier</button>";
             } else {
-                echo "<button class=\"btn btn-confirmer\" type=\"submit\" name=\"confirm_modif\">Confirmer</button>";
+                echo "<button class=\"btn btn-conf\" type=\"submit\" name=\"confirm_modif\">Confirmer</button>";
             }
             ?>
         </div>

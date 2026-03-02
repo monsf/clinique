@@ -81,7 +81,7 @@
 }
 
 /* Boutons profil */
-.btn {
+.btn-sub {
     padding: 16px 24px;
     border: none;
     border-radius: 20px;
@@ -92,9 +92,11 @@
     box-shadow: var(--shadow-lg);
     position: relative;
     overflow: hidden;
+    background-color: red;
+    color: white;
 }
 
-.btn::before {
+.btn-sub::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -103,7 +105,7 @@
     transition: opacity .3s;
 }
 
-.btn:hover::before {
+.btn-sub:hover::before {
     opacity: 1;
 }
 
@@ -113,18 +115,18 @@
     color: white;
 }
 
-.btn[name="Suppress"]:hover {
+.btn[name="Suppress"]:hover, .btn-sub:hover {
     transform: translateY(-3px);
     box-shadow: 0 12px 32px rgba(239, 68, 68, .4);
 }
 
 /* Boutons Modifier/Confirmer (vert) */
-.btn-confirmer {
+.btn-conf {
     background: linear-gradient(135deg, #10b981, #059669);
     color: white;
 }
 
-.btn-confirmer:hover {
+.btn-conf:hover {
     transform: translateY(-3px);
     box-shadow: 0 12px 32px rgba(16, 185, 129, .4);
 }

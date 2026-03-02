@@ -5,9 +5,10 @@
 <h1>Contactez-nous !</h1>
 
 <section>
-<p>numéro de téléphonne</p>
-<p>email</p>
-<h2>Notre adresse</h2>
+<p>Numéro de téléphonne</p>
+<p>Email</p>
+<p>Adresse</p>
+<h2>Nos horaires</h2>
 
 <section>
 <h3>Lundi</h3>
@@ -46,7 +47,7 @@
 </section>
 
 
-<h3>Dimanche</h3>
+<h3>Dimanche - Fermé</h3>
 
 
 </section>

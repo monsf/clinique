@@ -1,5 +1,5 @@
 <?php
-require_once "pdo.php";
+require_once __DIR__ . "/pdo.php";
 try {
     function verif_email(PDO $connexion, $mail){
         $sql = "SELECT a.email, a.id_utilisateur, a.role FROM Utilisateur as a Where a.email = :mail";
@@ -17,7 +17,21 @@ try {
         $stmt->execute();
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
+        // DEBUG TEMPORAIRE
+        echo "<pre>DEBUG verif_mdp:";
+        echo "\nEmail recherché: " . $email;
+        echo "\nMot de passe saisi: " . $mdp;
+        echo "\nRow trouvé: " . print_r($row, true);
+        if ($row) {
+            echo "\nHash en BDD: " . $row['mot_de_passe'];
+            echo "\nLongueur hash: " . strlen($row['mot_de_passe']);
+            $verify_result = password_verify($mdp, $row['mot_de_passe']);
+            echo "\nRésultat password_verify: " . ($verify_result ? 'TRUE' : 'FALSE');
+        }
+        echo "</pre>";
+
         if (!$row || !isset($row['mot_de_passe'])) {
+            echo "<p>DEBUG: Row non trouvé ou mot_de_passe absent</p>";
             return null;
         }
 
@@ -25,6 +39,7 @@ try {
             return $row; // contient id_utilisateur et mot_de_passe (ou vous pouvez retirer mot_de_passe avant de renvoyer)
         }
 
+        echo "<p>DEBUG: password_verify a échoué</p>";
         return null;
     }
 
@@ -32,7 +47,15 @@ try {
 
         $result_mail = verif_email($connexion,$mail);
         $result_mdp = verif_mdp($connexion,$mdp,$mail);
+        
+        // DEBUG TEMPORAIRE
+        echo "<pre>DEBUG verif_co:";
+        echo "\nresult_mail: " . print_r($result_mail, true);
+        echo "\nresult_mdp: " . print_r($result_mdp, true);
+        echo "</pre>";
+        
         if($result_mail === null || $result_mdp === null){
+            echo "<p>DEBUG: result_mail ou result_mdp est null</p>";
             return null;
         }
         else if($result_mail['id_utilisateur'] === $result_mdp['id_utilisateur']){
@@ -40,6 +63,8 @@ try {
             return true;
         }
         else{
+            echo "<p>DEBUG: Les id_utilisateur ne correspondent pas: '" . $result_mail['id_utilisateur'] . "' !== '" . $result_mdp['id_utilisateur'] . "'</p>";
+            echo "<p>Type result_mail: " . gettype($result_mail['id_utilisateur']) . " | Type result_mdp: " . gettype($result_mdp['id_utilisateur']) . "</p>";
             return null;
         }
     }

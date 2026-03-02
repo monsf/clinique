@@ -1,10 +1,11 @@
 <?php
+require_once __DIR__ . '/../config.php';
 require_once "headerAdmin.php";
-require_once "../Back-End/pdo.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
+require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
 
 if (empty($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
-    header('Location: ../commun/index.php');
+    header('Location: ' . COMMUN_URL . 'index.php');
     exit();
 }
 
@@ -113,7 +114,7 @@ $actifs = array_filter($veterinaires, function($v) { return $v['role'] === 'vete
 $anciens = array_filter($veterinaires, function($v) { return $v['role'] === 'ancien_veterinaire'; });
 ?>
 
-<link rel="stylesheet" href="cssAdmin/pageGererEquipe.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>pageGererEquipe.css">
 
 <main class="gerer-equipe">
     <h1>Gestion de l'équipe</h1>

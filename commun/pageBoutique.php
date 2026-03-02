@@ -1,10 +1,11 @@
 <?php
-require_once "../header.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
-require_once "../Back-End/pdo.php";
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
 
 
-$UPLOAD_URL = "../uploads/produits/";
+$UPLOAD_URL = UPLOADS_URL . "produits/";
 
 
 $search = trim($_GET['search'] ?? '');
@@ -62,7 +63,7 @@ $tri_param = ($tri_active !== '') ? '&tri=' . urlencode($tri_active) : '';
 $stock_param = ($stock_active !== '') ? '&stock=' . urlencode($stock_active) : '';
 ?>
 
-<link rel="stylesheet" href="cssCommun/pageBoutique.css">
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pageBoutique.css">
 
 <section class="titre-boutique">
     <h1>Bienvenue dans la boutique de notre clinique !</h1>

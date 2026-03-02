@@ -1,7 +1,8 @@
 <?php
-require_once "../header.php";
-require_once "../Back-End/pdo.php";
-require_once "../Back-End/Back-Choix-Horraire.php";
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
+require_once __DIR__ . "/../Back-End/Back-Choix-Horraire.php";
 
 
 $id_vet = isset($_GET['id_vet']) ? (int)$_GET['id_vet'] : 0;
@@ -13,9 +14,7 @@ if(isset($_POST['date']) && $_POST['date'] !== ""){
 
 $selectedDate = isset($_GET['date']) ? $_GET['date'] : null;
 ?>
-
-<link rel="stylesheet" href="cssCommun/pageChoisirHoraire.css">
-
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pageChoisirHoraire.css">
 <section class="titre-etapes">
     <h1>Réservez votre créneau en quelques étapes simples</h1>
     <section class="etapes">
@@ -54,4 +53,10 @@ $selectedDate = isset($_GET['date']) ? $_GET['date'] : null;
     <a class="btn btn-retour" href="pageChoisirVet.php">Retour</a>
 </section>
 
-<?php include "../footer.php" ?>
+<?php include __DIR__ . "/../footer.php"?>
+<?php
+if(isset($_POST['date'])){
+    header('Location: pageChoisirHoraire.php?id_vet=' . $id_vet . '&date=' . $_POST['date']);
+    exit; 
+}
+?>

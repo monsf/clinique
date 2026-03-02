@@ -3,7 +3,8 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 
-require_once "../Back-End/pdo.php";
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../Back-End/pdo.php";
 
 // 1. RÉCUPÉRATION DES FILTRES
 $recherche = isset($_GET['q']) ? trim($_GET['q']) : '';
@@ -66,7 +67,7 @@ function h($v) { return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8'
 ?>
 
 <!-- Lien vers le CSS externe -->
-<link rel="stylesheet" href="cssAdmin/pageListeClient.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>pageListeClient.css">
 
 <div class="page-clients">
     <h1>Gestion des clients</h1>

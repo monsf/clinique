@@ -3,7 +3,8 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 
-require_once "../Back-End/pdo.php";
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../Back-End/pdo.php";
 
 // 1. RÉCUPÉRATION DE L'ID
 $id_client = isset($_GET['id']) ? (int)$_GET['id'] : 0;
@@ -105,7 +106,7 @@ $rdvs = getRDVByClient($connexion, $id_client);
 require_once "headerAdmin.php"; 
 ?>
 
-<link rel="stylesheet" href="cssAdmin/ficheClient.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>ficheClient.css">
 
 <div class="fiche-page">
     <div class="topbar">

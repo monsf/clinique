@@ -1,5 +1,7 @@
 <?php
-require_once "pdo.php";
+require_once __DIR__ . "/pdo.php";
+require_once __DIR__ . "/../config.php";
+
 function getFreeVet(PDO $connexion){
     $sql = "SELECT DISTINCT u.id_utilisateur, u.prenom, u.nom, sv.specialisation FROM Utilisateur AS u INNER JOIN Disponibilite_Veterinaire AS dv ON u.id_utilisateur = dv.id_veterinaire INNER JOIN Specialisation_Veterinaire AS sv ON u.id_utilisateur = sv.id_veterinaire WHERE dv.est_disponible = 1 AND u.role = 'veterinaire'";
     $stmt = $connexion->prepare($sql);
@@ -39,12 +41,12 @@ function random_vet($vetosGroupes){
 
 function renduVetDispo(PDO $connexion){
     $vetosGroupes = getFreeVet($connexion);
-    echo '<a href="../commun/pageChoisirHoraire.php?id_vet='. random_vet($vetosGroupes).'"><li class="infoVet">
+    echo '<a href="' . COMMUN_URL . 'pageChoisirHoraire.php?id_vet='. random_vet($vetosGroupes).'"><li class="infoVet">
                 <span class="nimporteVet">N\'importe</span>
             </li></a> ';
     foreach($vetosGroupes as $vet){
         $specs = implode(', ', $vet['specialisations']);
-        echo "<a href=\"../commun/pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . "\">
+        echo "<a href=\"" . COMMUN_URL . "pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . "\">
                     <li class=\"infoVet\">
                         <span class=\"nomVet\">" . $vet['prenom'] . ' ' . $vet['nom'] . "</span>
                         <span class=\"specVet\">" . $specs . "</span>
@@ -107,7 +109,7 @@ function renduVetDispoSpecia(PDO $connexion, string $nomSpecia){
     if(!empty($vets)){
         foreach($vets as $vet){
             $specs = implode(', ', $vet['specialisations']);
-            echo "<a href=\"../commun/pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . "\">
+            echo "<a href=\"" . COMMUN_URL . "pageChoisirHoraire.php?id_vet=" . $vet['id_utilisateur'] . "\">
                         <li class=\"infoVet\">
                             <span class=\"nomVet\">" . htmlspecialchars($vet['prenom']) . ' ' . htmlspecialchars($vet['nom']) . "</span>
                             <span class=\"specVet\">" . htmlspecialchars($specs) . "</span>

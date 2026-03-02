@@ -1,7 +1,8 @@
 <?php
+require_once __DIR__ . '/../config.php';
 require_once "headerAdmin.php";
-require_once "../Back-End/pdo.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
+require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
 
 $filtre_type = $_GET['type'] ?? 'futurs';
 $filtre_animal = isset($_GET['animal']) ? (int)$_GET['animal'] : 0;
@@ -154,7 +155,7 @@ if ($filtre_date !== '' && !empty($rdvs)) {
 }
 ?>
 
-<link rel="stylesheet" href="cssAdmin/pageCalendrier.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>pageCalendrier.css">
 
 <h1>Agenda de la clinique</h1>
 

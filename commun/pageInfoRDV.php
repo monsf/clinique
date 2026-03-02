@@ -1,11 +1,41 @@
-<?php require_once "../header.php";
-require_once "../Back-End/Back-Info-RDV.php";
-require_once "../Back-End/pdo.php";
-$creneau = $_GET['id_creneau'];
-$id_vet = $_GET['id_vet'];
+<?php 
+try {
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+    require_once __DIR__ . '/../config.php';
+    require_once __DIR__ . "/../Back-End/Back-Info-RDV.php";
+    require_once __DIR__ . "/../Back-End/pdo.php";
 
+    $creneau = $_GET['id_creneau'] ?? null;
+    $id_vet = $_GET['id_vet'] ?? null;
+
+    if (!$creneau || !$id_vet) {
+        die("Erreur : paramètres manquants (id_creneau ou id_vet)");
+    }
+
+    // Traitement du formulaire AVANT tout output HTML
+    if(isset($_POST['Envoie'])){
+        save_Information($connexion, $_POST['nom'], $_POST['prenom'], $_POST['tel'], $_POST['mail']);
+        
+        $_SESSION['User_Name'] = $_POST['nom'];
+        $_SESSION['User_prenom'] = $_POST['prenom'];
+        $_SESSION['User_phone'] = $_POST['tel'];
+        $_SESSION['User_Mail'] = $_POST['mail'];
+        
+        $id_rdv = save_rdv($connexion,$_POST['listeMotif'], $_POST['commentaire'], $creneau);
+        
+        $redirect_url = BASE_URL . "commun/pageInfoAnimalRDV.php?id_rdv=" . $id_rdv . "&id_creneau=" . $creneau . "&id_vet=" . $id_vet;
+        header("Location: " . $redirect_url);
+        exit();
+    }
+
+    require_once __DIR__ . "/../header.php";
+} catch (Exception $e) {
+    die("ERREUR pageInfoRDV : " . $e->getMessage() . " dans " . $e->getFile() . " ligne " . $e->getLine());
+}
 ?>
-<link rel="stylesheet" href="cssCommun/pageInfoRDV.css">
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pageInfoRDV.css">
 <section class="titre-etapes">
 <h1>Réservez votre créneau en quelques étapes simples</h1>
     <section class="etapes">
@@ -58,18 +88,5 @@ $id_vet = $_GET['id_vet'];
         </section>
     </form>
 </section>
-
-<?php 
-if(isset($_POST['Envoie'])){
-    save_Information($connexion, $_POST['nom'], $_POST['prenom'], $_POST['tel'], $_POST['mail']);
-    
-    $_SESSION['User_Name'] = $_POST['nom'];
-    $_SESSION['User_prenom'] = $_POST['prenom'];
-    $_SESSION['User_phone'] = $_POST['tel'];
-    
-    $id_rdv = save_rdv($connexion,$_POST['listeMotif'], $_POST['commentaire'], $creneau);
-    header("Location: pageInfoAnimalRDV.php?id_rdv=" . $id_rdv . "&id_creneau=" . $creneau . "&id_vet=" . $id_vet );
-}
-?>
 
 <?php include "../footer.php"?>

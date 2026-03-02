@@ -1,10 +1,11 @@
 <?php 
-require_once "../header.php"; 
-require_once "../Back-End/Connection-Back.php"; 
-require_once "../Back-End/Inscription-Back.php"; 
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php"; 
+require_once __DIR__ . "/../Back-End/Connection-Back.php"; 
+require_once __DIR__ . "/../Back-End/Inscription-Back.php"; 
 ?>
 
-<link rel="stylesheet" href="cssCommun/pagecreationcompte.css">
+<link rel="stylesheet" href="<?php echo CSS_COMMUN_URL; ?>pagecreationcompte.css">
 
 <main class="inscription-container">
 
@@ -104,7 +105,7 @@ if (isset($_POST['mail'])) {
 
         if ($connected === true) {
             verif_other_info($connexion,$mail);
-            header("Location: index.php");
+            header("Location: ../index.php");
             exit();
         }
 

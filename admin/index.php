@@ -1,8 +1,9 @@
 <?php
+require_once __DIR__ . '/../config.php';
 require_once "headerAdmin.php";
-require_once "../Back-End/Back-Veterinaire.php";
-require_once "../Back-End/pdo.php";
-require_once "../Back-End/RecuperationInformation-Back.php";
+require_once __DIR__ . "/../Back-End/Back-Veterinaire.php";
+require_once __DIR__ . "/../Back-End/pdo.php";
+require_once __DIR__ . "/../Back-End/RecuperationInformation-Back.php";
 
 /* ===============================
    DONNÉES GÉNÉRALES
@@ -113,7 +114,7 @@ foreach ($rdvs_semaine as $rdv) {
 $jours_sem = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 ?>
 
-<link rel="stylesheet" href="cssAdmin/index.css">
+<link rel="stylesheet" href="<?php echo CSS_ADMIN_URL; ?>index.css">
 
 <div class="main-wrapper">
     <h1>Bienvenue administrateur</h1>

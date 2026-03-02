@@ -1,11 +1,12 @@
 <?php 
-require_once "../header.php";
-require_once "../Back-End/Back-End-Client/Back-Profil.php";
+require_once __DIR__ . '/../config.php';
+require_once __DIR__ . "/../header.php";
+require_once __DIR__ . "/../Back-End/Back-End-Client/Back-Profil.php";
 
 // 1. Traitement du formulaire AVANT tout affichage
 if(isset($_POST['Suppress'])){
     supprimer_compte($connexion);
-    header("Location: ../commun/index.php");
+    header("Location: ../index.php");
     exit(); // Toujours mettre exit() après une redirection
 }
 if(isset($_POST['Modification'])){
@@ -27,13 +28,13 @@ if(isset($_POST['Annulation'])){
 
 // 2. Vérification de connexion
 if($_SESSION['User_ID'] == null){
-    header("Location: ../commun/pageConnexion.php");
+    header("Location: " . COMMUN_URL . "pageConnexion.php");
     exit();
 }
 
 ?>
 
-<link rel="stylesheet" href="./cssClient/pageProfil.css">
+<link rel="stylesheet" href="<?php echo CSS_CLIENT_URL; ?>pageProfil.css">
 
 <div class="div_info_profil">
     <form class="Form_Modif" method="post">

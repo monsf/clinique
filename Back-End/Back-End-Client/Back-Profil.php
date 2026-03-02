@@ -114,9 +114,9 @@ function getHistoRDV(PDO $connexion, int $id) {
 
 function renduHistoRDV(PDO $connexion, int $id){
     $rdvs = getHistoRDV($connexion,$id);
-    echo '<div class ="all_rdv"> <h2><strong>Historique des rendez-Vous</strong></h2>';
+    echo '<div class ="all_rdv"> <h2><strong>Historique des rendez-vous</strong></h2>';
     if($rdvs == null){
-        echo '<p>Aucun Rendez Vous trouver</p>';
+        echo '<p>Aucun rendez-vous trouvé</p>';
     } else {
         foreach($rdvs as $rdv) {
             if ($rdv['commentaire'] != null){
@@ -152,9 +152,9 @@ function annulerRDV(PDO $connexion, int $id_rdv){
 
 function renduRDVPrevu(PDO $connexion, int $id){
     $rdvs = getRDVPrevus($connexion,$id);
-    echo '<div class ="all_rdv"> <h2><strong>Rendez-Vous à venir</strong></h2>';
+    echo '<div class ="all_rdv"> <h2><strong>Rendez-vous à venir</strong></h2>';
     if($rdvs == null){
-        echo '<p>Aucun Rendez Vous trouver</p>';
+        echo '<p>Aucun rendez-vous trouvé</p>';
     } else {
         foreach($rdvs as $rdv) {
             if ($rdv['commentaire'] != null){

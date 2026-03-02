@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <?php 
 // Chemins adaptés pour quand ce fichier sera déplacé à la racine (htdocs/)
 // En dev: __DIR__ . '/../config.php' | En prod: __DIR__ . '/config.php'
@@ -7,22 +8,34 @@ $headerPath = file_exists(__DIR__ . '/header.php') ? __DIR__ . '/header.php' : _
 require_once $configPath;
 require_once $headerPath;
 
+=======
+<?php
+>>>>>>> 35562c48b16a30a48d07fe83ac897c73ed2c9526
 if (isset($_SESSION['role'])) {
 
  if ($_SESSION['role']=='admin') { 
 
+<<<<<<< HEAD
         header('Location: ' . ADMIN_URL . 'index.php');
+=======
+        header('Location: admin/index.php');
+>>>>>>> 35562c48b16a30a48d07fe83ac897c73ed2c9526
         exit();
 
     }
 
     if ($_SESSION['role']=='veterinaire') { 
 
+<<<<<<< HEAD
         header('Location: ' . VETERINAIRE_URL . 'index.php');
+=======
+        header('Location: veterinaire/index.php');
+>>>>>>> 35562c48b16a30a48d07fe83ac897c73ed2c9526
         exit();
 
     }
 
+<<<<<<< HEAD
 }
 
 ?>
@@ -64,15 +77,36 @@ if (isset($_SESSION['role'])) {
         </section>
 
         <section class="serv">
+<<<<<<<< HEAD:index.php
             <p><a href="<?php echo CLIENT_URL; ?>pageSuivis.php">Suivi de vos Animaux</a></p>
             <p>services 2</p>
             <p>services 3</p>
             <p>services 4</p>
             <p>services 5</p>
             <p>services 6</p>
+========
+            <p><a href="../client/pageSuivis.php">Suivi de vos animaux</a></p>
+            <p><a href="../commun/pageBoutique.php">Boutique vitrine</a></p>
+            <p><a href="../commun/pageChoisirVet.php">Prise de rendez-vous</a></p>
+>>>>>>>> 35562c48b16a30a48d07fe83ac897c73ed2c9526:commun/index.php
         </section>
 
 <?php 
 $footerPath = file_exists(__DIR__ . '/footer.php') ? __DIR__ . '/footer.php' : __DIR__ . '/../footer.php';
 include $footerPath;
+=======
+    if ($_SESSION['role']=='client') { 
+
+        header('Location: client/index.php');
+        exit();
+
+    }
+
+} else { 
+    header('Location: commun/index.php');
+        exit();
+
+}
+
+>>>>>>> 35562c48b16a30a48d07fe83ac897c73ed2c9526
 ?>

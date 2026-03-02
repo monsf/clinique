@@ -67,7 +67,7 @@ $stock_param = ($stock_active !== '') ? '&stock=' . urlencode($stock_active) : '
 
 <section class="titre-boutique">
     <h1>Bienvenue dans la boutique de notre clinique !</h1>
-    <a class="btn-panier" href="pagePanier.php">Voir le panier</a>
+    <p> Ici vous pouvez consulter le catalogue des produits vendues par notre clinique. </p>
 </section>
 
 <section class="page-boutique">

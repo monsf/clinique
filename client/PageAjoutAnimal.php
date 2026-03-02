@@ -7,6 +7,7 @@ require_once __DIR__ . "/../Back-End/Back-End-Client/Back-Ajout-Animal.php";
 <link rel="stylesheet" href="<?php echo CSS_CLIENT_URL; ?>pageAjoutAnimal.css">
 
 <h1>Ajout de votre animal</h1>
+
 <form method="post">
     <label for="Name">Nom :</label> <br>
     <input type="text" required name="Name"><br>

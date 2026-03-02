@@ -116,8 +116,11 @@ function getInfosVeterinaireParID(PDO $conn, ?int $id_veterinaire): array {
 }
 
 
-function mb_ucfirst($str) {
-    return mb_strtoupper(mb_substr($str, 0, 1)) . mb_substr($str, 1);
+if (!function_exists('mb_ucfirst')) {
+    function mb_ucfirst(string $str, string $encoding = 'UTF-8'): string {
+        return mb_strtoupper(mb_substr($str, 0, 1, $encoding), $encoding)
+             . mb_substr($str, 1, null, $encoding);
+    }
 }
 
 function getAllVeterinaires(PDO $conn): array {

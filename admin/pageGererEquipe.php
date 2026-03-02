@@ -11,14 +11,30 @@ if (empty($_SESSION['role']) || $_SESSION['role'] !== 'admin') {
 
 $messageSucces = "";
 if (isset($_GET['msg'])) {
-    if ($_GET['msg'] === 'statut_ok') $messageSucces = "Le statut du vétérinaire a été mis à jour.";
-    if ($_GET['msg'] === 'spec_ok') $messageSucces = "La spécialisation a été enregistrée avec succès.";
-    if ($_GET['msg'] === 'vet_ajoute') $messageSucces = "Le nouveau vétérinaire a été ajouté à l'équipe.";
-}
+    switch ($_GET['msg']) {
+        case 'statut_ok':
+            $messageSucces = "Le statut du vétérinaire a été mis à jour.";
+            break;
+        case 'spec_ok':
+            $messageSucces = "La spécialisation a été enregistrée avec succès.";
+            break;
+        case 'vet_ajoute':
+            $messageSucces = "Le nouveau vétérinaire a été ajouté à l'équipe.";
+            break;
+        case 'vet_retire':
+            $messageSucces = "Le vétérinaire a été retiré, ses RDV gérés et ses animaux réattribués.";
+            break;
+    }
 
+    // Supprime le paramètre 'msg' de l'URL pour éviter que le message reste
+    $urlSansMsg = strtok($_SERVER["REQUEST_URI"], '?');
+    header("Location: $urlSansMsg");
+    exit();
+}
 $erreurAjout = "";
 $erreurAction = "";
 
+// 1. Ajouter un véto
 if (isset($_POST['btnAjouterVet'])) {
     $nom = trim($_POST['nom'] ?? '');
     $prenom = trim($_POST['prenom'] ?? '');
@@ -41,22 +57,36 @@ if (isset($_POST['btnAjouterVet'])) {
     }
 }
 
+// 2. Gérer le statut (Retirer ou Réintégrer)
 if (isset($_POST['btnActionStatut'])) {
     $idVet = (int)$_POST['id_vet'];
     $nouveauRole = $_POST['btnActionStatut']; 
-    $stmt = $connexion->prepare("UPDATE Utilisateur SET role = :role WHERE id_utilisateur = :id");
-    $stmt->execute([':role' => $nouveauRole, ':id' => $idVet]);
-    header("Location: pageGererEquipe.php?msg=statut_ok");
-    exit();
+
+    if ($nouveauRole === 'ancien_veterinaire') {
+        // C'EST ICI QU'ON APPELLE TA FONCTION POUR RETIRER
+        if (supprimerVeterinaire($connexion, $idVet)) {
+            header("Location: pageGererEquipe.php?msg=vet_retire");
+            exit();
+        } else {
+            $erreurAction = "Erreur lors du retrait du vétérinaire.";
+        }
+    } else {
+        // Pour réintégrer, on fait juste un UPDATE classique
+        $stmt = $connexion->prepare("UPDATE Utilisateur SET role = :role WHERE id_utilisateur = :id");
+        $stmt->execute([':role' => $nouveauRole, ':id' => $idVet]);
+        header("Location: pageGererEquipe.php?msg=statut_ok");
+        exit();
+    }
 }
 
+// 3. Spécialisation
 if (isset($_POST['btnSpecialisation'])) {
     CreeOuMajSpecialisation($connexion, (int)$_POST['btnSpecialisation'], trim($_POST['specialisation'] ?? ''));
     header("Location: pageGererEquipe.php?msg=spec_ok");
     exit();
 }
 
-// filtre
+// 4. Filtre et recherche
 $rech = isset($_GET['search']) ? trim($_GET['search']) : '';
 $statutFiltre = isset($_GET['statut']) ? $_GET['statut'] : 'tous';
 
@@ -88,8 +118,10 @@ $anciens = array_filter($veterinaires, function($v) { return $v['role'] === 'anc
         <p style="background: #d4edda; color: #155724; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #c3e6cb;"><?= htmlspecialchars($messageSucces) ?></p>
     <?php endif; ?>
 
-    <?php if ($erreurAjout): ?>
-        <p style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #f5c6cb;"><?= htmlspecialchars($erreurAjout) ?></p>
+    <?php if ($erreurAjout || $erreurAction): ?>
+        <p style="background: #f8d7da; color: #721c24; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; border: 1px solid #f5c6cb;">
+            <?= htmlspecialchars($erreurAjout ? $erreurAjout : $erreurAction) ?>
+        </p>
     <?php endif; ?>
 
     <section class="barre-outils">
@@ -110,8 +142,10 @@ $anciens = array_filter($veterinaires, function($v) { return $v['role'] === 'anc
             
             <?php if ($statutFiltre === 'ancien_veterinaire'): ?>
                 <h2>Anciens Vétérinaires (<?= count($anciens) ?>)</h2>
-            <?php else: ?>
+            <?php elseif ($statutFiltre === 'veterinaire'): ?>
                 <h2>Vétérinaires Actifs (<?= count($actifs) ?>)</h2>
+            <?php else: ?>
+                <h2>Tous les vétérinaires (<?= count($veterinaires) ?>)</h2>
             <?php endif; ?>
 
             <?php foreach ($veterinaires as $vet): 
@@ -142,7 +176,7 @@ $anciens = array_filter($veterinaires, function($v) { return $v['role'] === 'anc
                             <?php if ($isAncien): ?>
                                 <button type="submit" name="btnActionStatut" value="veterinaire" class="btn-reintegrer">Réintégrer</button>
                             <?php else: ?>
-                                <button type="submit" name="btnActionStatut" value="ancien_veterinaire" class="btn-supprimer-vet" onclick="return confirm('Retirer ce vétérinaire ?');">Retirer</button>
+                                <button type="submit" name="btnActionStatut" value="ancien_veterinaire" class="btn-supprimer-vet" onclick="return confirm('Retirer ce vétérinaire ? Ses animaux seront réassignés.');">Retirer</button>
                             <?php endif; ?>
                         </form>
                     </div>

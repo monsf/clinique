@@ -1,62 +1,308 @@
+/* ==============================
+   Profil Client — ULTRA modern
+   (HTML: .div_info_profil + form + boutons + RDV)
+   ============================== */
+
 .div_info_profil {
-    background-color: white;
-    width: 45%;
-    margin-left: 28%;
-    margin-right: 33%;
-    margin-top: 7%;
-    border-radius: 20%;
-    text-align: center;
-    height: 60%;
-    margin-bottom: 15%;
-    padding-top: 4%;
-    
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 24px;
 }
 
-.Form_Modif{
-    gap: 10px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+/* Formulaire principal en carte moderne */
+.Form_Modif {
+    background: rgba(255, 255, 255, .95);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: var(--shadow-md);
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(20px);
 }
 
+.Form_Modif::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(400px 200px at 15% 10%, rgba(59, 130, 246, .15), transparent 60%),
+        radial-gradient(400px 200px at 85% 90%, rgba(16, 185, 129, .12), transparent 65%);
+    pointer-events: none;
+    z-index: 0;
+}
 
+/* Champs infos utilisateur */
+.Form_Modif>* {
+    position: relative;
+    z-index: 1;
+}
+
+/* Labels stylisés */
+.Form_Modif label {
+    display: block;
+    margin: 20px 0 8px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--primary-700);
+    letter-spacing: .5px;
+}
+
+/* Inputs modernes */
+.Form_Modif input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 2px solid rgba(8, 18, 37, .08);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, .85);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text);
+    backdrop-filter: blur(10px);
+    transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.Form_Modif input:focus {
+    outline: none;
+    border-color: var(--primary-700);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .15), 0 8px 24px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+/* Conteneur boutons en grille */
 .container-Button {
-    margin-top: auto;
-    margin-bottom: 30px;
-    display: flex;
-    gap: 200px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(8, 18, 37, .08);
 }
 
+/* Boutons profil */
+.btn-sub {
+    padding: 16px 24px;
+    border: none;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    overflow: hidden;
+    background-color: red;
+    color: white;
+}
+
+.btn-sub::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .2), transparent);
+    opacity: 0;
+    transition: opacity .3s;
+}
+
+.btn-sub:hover::before {
+    opacity: 1;
+}
+
+/* Bouton Supprimer (rouge) */
+.btn[name="Suppress"] {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+}
+
+.btn[name="Suppress"]:hover,
+.btn-sub:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(239, 68, 68, .4);
+}
+
+/* Boutons Modifier/Confirmer (vert) */
+.btn-conf {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.btn-conf:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(16, 185, 129, .4);
+}
+
+/* Sections RDV (renduRDVPrevu & renduHistoRDV) */
+.rdv-section,
+.histo-section {
+    margin-top: 48px;
+}
+
+.rdv-section h2,
+.histo-section h2 {
+    margin: 0 0 24px;
+    font-size: var(--fs-h2);
+    color: var(--primary-700);
+    font-weight: 900;
+    letter-spacing: -.5px;
+}
+
+/* Cartes RDV individuelles */
+.rdv-item,
+.histo-item {
+    background: rgba(255, 255, 255, .92);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 24px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    transition: all .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.rdv-item::before,
+.histo-item::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--primary-500), var(--primary-700));
+}
+
+.rdv-item:hover,
+.histo-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Bouton annulation RDV */
+.btn-annuler {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 16px;
+    font-size: .95rem;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all .3s ease;
+}
+
+.btn-annuler:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(245, 158, 11, .4);
+}
+
+/* RDV Profil — Style minimal pour .all_rdv + .rdv */
 .all_rdv {
-    background-color: white;
+    margin-top: 48px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.all_rdv h2 {
+    margin: 0 0 32px;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary-700);
     text-align: center;
-    border-radius: 20%;
-    padding-top: 5%;
-    padding-left: 5%;
-    padding-bottom: 5%;
-    padding-right: 5%;
-    margin-left: 25%;
-    margin-right: 25%;
-    margin-bottom: 5%;
+    letter-spacing: -.3px;
 }
 
 .rdv {
-    background-color: aliceblue;
-    border-radius: 20%;
-    padding-left: 5%;
-    padding-top: 5%;
-    padding-right: 5%;
-    padding-bottom: 5%;
-    margin-bottom: 5%;
-    margin-top: 5%;
-    text-align: center;
+    background: rgba(255, 255, 255, .95);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: all .3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.rdv::before {
+    content: "📅";
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    font-size: 1.8rem;
+    opacity: .1;
+}
 
+.rdv:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+}
 
+.rdv p {
+    margin: 12px 0;
+    font-weight: 600;
+    line-height: 1.6;
+}
 
+.rdv strong {
+    color: var(--primary-700);
+}
 
+/* Bouton annuler */
+.rdv .btn-retour {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all .3s ease;
+    box-shadow: 0 6px 20px rgba(239, 68, 68, .3);
+    width: 120px;
+}
+
+.rdv .btn-retour:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(239, 68, 68, .4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .rdv {
+        padding: 24px 20px;
+        margin-bottom: 20px;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container-Button {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .Form_Modif {
+        padding: 24px 20px;
+    }
+
+    .div_info_profil {
+        padding: 16px;
+    }
+}
+
+@media (min-width: 920px) {
+    .container-Button {
+        grid-template-columns: auto 1fr;
+        justify-content: start;
+        gap: 20px;
+    }
+
+    .btn[name="Suppress"] {
+        order: 2;
+    }
+}

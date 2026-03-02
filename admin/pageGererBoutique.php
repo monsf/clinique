@@ -260,9 +260,17 @@ if ($tri_active === 'ZA') {
           <form method="POST" enctype="multipart/form-data">
             <td>
               <?php if (!empty($p['image'])): ?>
-                <img src="<?php echo htmlspecialchars($UPLOAD_URL . $p['image']); ?>" alt="image" style="width:60px;height:60px;object-fit:cover;border-radius:10px;">
+                <img
+                  src="<?php echo htmlspecialchars($UPLOAD_URL . $p['image']); ?>"
+                  alt="image"
+                  style="width:60px;height:60px;object-fit:cover;border-radius:10px;">
               <?php else: ?>
-                <div style="width:60px;height:60px;border-radius:10px;background:#eef6fb;border:1px dashed rgba(31,122,168,.28);"></div>
+                <div style="width:80px;min-height:40px;border-radius:10px;
+                            background:#eef6fb;border:1px dashed rgba(31,122,168,.28);
+                            display:flex;align-items:center;justify-content:center;
+                            padding:4px;font-size:0.8rem;color:#555;text-align:center;">
+                  Aucune image<br>pour ce produit
+                </div>
               <?php endif; ?>
               <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
               <label style="display:flex;gap:6px;align-items:center;margin-top:6px;font-size:.85em;color:#666;">
@@ -310,7 +318,7 @@ if ($tri_active === 'ZA') {
       <input type="number" step="0.01" name="prix" required>
       <label>Catégorie</label>
       <select name="id_categorie" required>
-        <option value="">-- Sélectionner une catégorie --</option>
+        <option value="">Sélectionner une catégorie</option>
         <?php foreach ($categories_db as $cat): ?>
           <option value="<?php echo (int)$cat['id_categorie']; ?>">
             <?php echo htmlspecialchars($cat['nom']); ?>
@@ -339,7 +347,7 @@ if ($tri_active === 'ZA') {
       <input type="hidden" name="action" value="supprimer_categorie">
       <label>Catégorie</label>
       <select name="id_categorie" required>
-        <option value="">-- Sélectionner --</option>
+        <option value="">Sélectionner</option>
         <?php foreach ($categories_db as $cat): ?>
           <option value="<?php echo (int)$cat['id_categorie']; ?>">
             <?php echo htmlspecialchars($cat['nom']); ?>

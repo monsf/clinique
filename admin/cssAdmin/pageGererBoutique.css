@@ -307,6 +307,54 @@ h2 {
     transform: translateY(-1px);
 }
 
+/* Bouton input file custom */
+.file-upload {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+/* Cacher TOTALEMENT le vrai bouton natif */
+.file-upload input[type="file"] {
+    position: absolute;
+    inset: 0;
+    width: 0 !important;
+    height: 0 !important;
+    min-width: 0 !important;
+    opacity: 0;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* bouton bleu style similaire aux autres */
+.file-upload-btn {
+    background-color: #2a7da6;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.file-upload-btn:hover {
+    background-color: #1f5d83;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* texte nom du fichier */
+.file-upload-name {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+
 /* RESPONSIVE */
 @media (max-width: 900px) {
     .bottom-grid {

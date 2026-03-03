@@ -53,7 +53,7 @@ $id_rdv = $_GET['id_rdv'];
             }
             ?>
         </section>
-        <a class="btn btn-retour" href="index.php">Retour à la page d'accueil</a>
+        <a class="btn btn-retour" href="../index.php">Retour à la page d'accueil</a>
 </section>
 
 <?php include __DIR__ . "/../footer.php"?>

@@ -23,7 +23,11 @@ function createAnimal(PDO $connexion, String $name,String $Specie, String $Race,
     $stmt->bindValue(":Specie", $Specie, PDO::PARAM_STR);
     $stmt->bindValue(":Race",$Race,PDO::PARAM_STR);
     $stmt->bindValue(":Birthday",$Birthday,PDO::PARAM_STR);
-    $stmt->bindValue(":id_proprietaire", $_SESSION['User_ID'], PDO::PARAM_INT);
+    if (isset($_SESSION['User_ID'])){
+        $stmt->bindValue(":id_proprietaire", $_SESSION['User_ID'], PDO::PARAM_INT);
+    } else {
+        $stmt->bindValue(":id_proprietaire", 9, PDO::PARAM_INT);
+    }
     $stmt->bindValue(":id_veterinaire", null,PDO::PARAM_NULL);
     $stmt->execute();
 }

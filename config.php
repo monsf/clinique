@@ -9,8 +9,12 @@ define('IS_LOCAL', $_SERVER['HTTP_HOST'] === 'localhost' || strpos($_SERVER['HTT
 
 // Définir le chemin de base selon l'environnement
 if (IS_LOCAL) {
-    // Configuration pour localhost (WAMP/XAMPP)
-    define('BASE_PATH', '/PHP/SAE_S3/clinique_vet_sae_s3/');
+    // Configuration pour localhost (WAMP/XAMPP) - DÉTECTION AUTOMATIQUE
+    // Calcule le chemin relatif depuis DOCUMENT_ROOT
+    $scriptDir = str_replace('\\', '/', __DIR__);
+    $docRoot = str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']);
+    $relativePath = str_replace($docRoot, '', $scriptDir);
+    define('BASE_PATH', $relativePath . '/');
 } else {
     // Configuration pour InfinityFree (ou autre hébergement)
     // Le site sera à la racine du domaine (htdocs/)

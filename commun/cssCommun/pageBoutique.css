@@ -21,7 +21,7 @@
   border-radius: 999px;
   font-weight: 950;
   color: #fff;
-  background: linear-gradient(180deg, rgba(31, 122, 168, 1), rgba(23, 103, 143, 1));
+  background: linear-gradient(180deg, #1f7aa8, rgba(23, 103, 143, 1));
   box-shadow: var(--shadow-sm);
   border: 1px solid transparent;
   transition: transform .12s ease, box-shadow .18s ease, background .18s ease;

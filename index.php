@@ -1,4 +1,4 @@
-<?php require_once "../header.php";
+<?php require_once "header.php";
 if (isset($_SESSION['role'])) {
 
  if ($_SESSION['role']=='admin') { 
@@ -19,13 +19,13 @@ if (isset($_SESSION['role'])) {
 
 ?>
 
-<link rel="stylesheet" href="cssCommun/index.css">
+<link rel="stylesheet" href="./commun/cssCommun/index.css">
     <section class="intro">
         <section class="contenu">
             <h1>Votre compagnon mérite les meilleurs soins</h1>
             <p>Prenez rendez-vous en ligne 24h/24 avec nos veterinaires experts. Une prise en charge rapide et personnalisée pour votre animal</p>
             <div class="btn-contenu">
-                <a href="pageChoisirVet.php" class="btn btn-prendre">Prendre rendez-vous</a>
+                <a href="./commun/pageChoisirVet.php" class="btn btn-prendre">Prendre rendez-vous</a>
                 <a href="#services" class="btn btn-dec">Découvrir nos services</a>
             </div>
         </section>
@@ -56,9 +56,9 @@ if (isset($_SESSION['role'])) {
         </section>
 
         <section class="serv">
-            <p><a href="../client/pageSuivis.php">Suivi de vos animaux</a></p>
-            <p><a href="../commun/pageBoutique.php">Boutique vitrine</a></p>
-            <p><a href="../commun/pageChoisirVet.php">Prise de rendez-vous</a></p>
+            <p><a href="client/pageSuivis.php">Suivi de vos animaux</a></p>
+            <p><a href="commun/pageBoutique.php">Boutique vitrine</a></p>
+            <p><a href="commun/pageChoisirVet.php">Prise de rendez-vous</a></p>
         </section>
 
-<?php include "../footer.php"?>
+<?php include "footer.php"?>

@@ -226,7 +226,7 @@ $jours_sem = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim'];
 <div id="modalRDV" class="modal" style="display:none;">
     <div class="modal-content">
         <span class="close-modal" onclick="fermerModal()">&times;</span>
-        <h3>Détails du Rendez-vous</h3>
+        <h3>Détails du rendez-vous</h3>
         <div id="modalBody"></div>
     </div>
 </div>
@@ -238,6 +238,7 @@ function afficherDetails(rdv) {
         <p><strong>Vétérinaire :</strong> Dr. ${rdv.vet_nom} ${rdv.vet_prenom}</p>
         <p><strong>Heure :</strong> ${rdv.heure_rdv.substring(0,5)}</p>
         <p><strong>Animal :</strong> ${rdv.animal_nom} (${rdv.animal_espece})</p>
+        <p><strong>Motif :</strong> ${rdv.motif || 'Non spécifié'}</p>
         <p><strong>Propriétaire :</strong> ${rdv.prop_nom} ${rdv.prop_prenom}</p>
         <p><strong>Statut :</strong> ${rdv.statut}</p>
     `;

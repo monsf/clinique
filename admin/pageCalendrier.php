@@ -320,6 +320,7 @@ if ($filtre_date !== '' && !empty($rdvs)) {
                                     <div class="hc-title"><?php echo htmlspecialchars($heure_debut . ' - ' . $heure_fin); ?></div>
                                     <div class="hc-line"><span class="hc-k">Vétérinaire: </span> <span class="hc-v"><?php echo htmlspecialchars($vet_ligne); ?></span></div>
                                     <div class="hc-line"><span class="hc-k">Animal: </span> <span class="hc-v"><?php echo htmlspecialchars($animal_nom); ?></span></div>
+                                    <div class="hc-line"><span class="hc-k">Motif: </span> <span class="hc-v"><?php echo htmlspecialchars($rdv['motif']); ?></span></div>
                                     <div class="hc-line"><span class="hc-k">Propriétaire: </span> <span class="hc-v"><?php echo htmlspecialchars($prop_ligne); ?></span></div>
                                 </div>
 
